@@ -10,6 +10,8 @@ export interface Project {
   linkLabel?: string;
   caseStudyUrl?: string;
   caseStudyLabel?: string;
+  extraUrl?: string;
+  extraLabel?: string;
   image?: string;
   featured?: boolean;
 }
@@ -34,6 +36,8 @@ export const projects: Project[] = [
     demoUrl: "/the-conversation/TheConversation/story.html",
     linkLabel: "Play Scenario",
     caseStudyUrl: "/the-conversation",
+    extraUrl: "/the-conversation-rebuilt",
+    extraLabel: "Rebuilt as custom SCORM, no Storyline",
     featured: true,
   },
   {

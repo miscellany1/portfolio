@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Conversation</title>
+    <link rel="preload" href="assets/bg-office.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="stage" class="stage" data-screen="title">
+      <div class="bg" aria-hidden="true"><img src="assets/bg-office.webp" alt="" /></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="sprite-wrap" aria-hidden="false">
+        <img class="sprite" id="spriteA" alt="" />
+        <img class="sprite" id="spriteB" alt="" />
+      </div>
+
+      <header class="hud">
+        <div class="progress" id="progress" aria-label="Progress">
+          <span class="progress-label" id="progressLabel"></span>
+          <span class="pips" id="pips"></span>
+        </div>
+        <button type="button" class="icon-btn" id="muteBtn" aria-pressed="false" aria-label="Mute music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M11 5L6 9H3v6h3l5 4V5zm4.5 3.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" /><path class="off" d="M11 5L6 9H3v6h3l5 4V5zm5 4l5 6m0-6l-5 6" /></svg>
+        </button>
+      </header>
+
+      <!-- Title -->
+      <section class="screen title-screen" id="titleScreen" aria-labelledby="titleHeading">
+        <p class="eyebrow">A branching scenario</p>
+        <h1 id="titleHeading"></h1>
+        <p class="subtitle" id="subtitle"></p>
+        <div class="title-actions">
+          <button type="button" class="btn btn-primary" id="startBtn">Start</button>
+          <button type="button" class="btn btn-ghost" id="resumeBtn" hidden>Resume</button>
+        </div>
+        <p class="hint">Press <kbd>Enter</kbd> to advance, <kbd>1</kbd>&ndash;<kbd>3</kbd> to choose.</p>
+      </section>
+
+      <!-- Dialogue -->
+      <section class="dialogue" id="dialogue" aria-live="off">
+        <div class="nameplate" id="nameplate"></div>
+        <p class="line" id="line" aria-hidden="true"></p>
+        <p class="sr-only" id="lineSr" aria-live="polite"></p>
+        <button type="button" class="advance" id="advanceBtn" aria-label="Continue">
+          <span>Continue</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+        </button>
+      </section>
+
+      <!-- Choices -->
+      <section class="choices" id="choices" aria-labelledby="prompt">
+        <p class="prompt" id="prompt"></p>
+        <div class="choice-list" id="choiceList" role="group"></div>
+      </section>
+
+      <!-- Coaching -->
+      <section class="coach" id="coach" role="dialog" aria-labelledby="coachTitle">
+        <p class="coach-eyebrow" id="coachTitle">Coach's note</p>
+        <p class="coach-text" id="coachText"></p>
+        <button type="button" class="btn btn-primary" id="coachBtn">Continue</button>
+      </section>
+
+      <!-- Debrief -->
+      <section class="screen debrief" id="debrief" aria-labelledby="debriefHeading" tabindex="-1"></section>
+    </main>
+
+    <audio id="music" src="assets/music.mp3" loop preload="none"></audio>
+
+    <script src="scorm.js"></script>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

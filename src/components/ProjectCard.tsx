@@ -105,6 +105,16 @@ export default function ProjectCard({
           </a>
         )}
       </div>
+      {project.extraUrl && (
+        <a
+          href={project.extraUrl}
+          className="group/btn mt-5 self-start inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent-hover"
+        >
+          <span className="px-1.5 py-0.5 rounded bg-accent/10 text-[10px] font-semibold uppercase tracking-wider">Before &amp; After</span>
+          {project.extraLabel?.replace(/^New: /, "")}
+          <ArrowIcon />
+        </a>
+      )}
     </div>
   );
 

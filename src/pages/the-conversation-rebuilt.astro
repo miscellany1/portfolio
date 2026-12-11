@@ -1,0 +1,351 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseStudyNav from "../components/CaseStudyNav.astro";
+import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
+import SectionReveal from "../components/SectionReveal.tsx";
+
+const stats = [
+  { value: "95%", label: "Lighter first load", detail: "4.2 MB to 201 KB" },
+  { value: "99%", label: "Less JavaScript", detail: "2.6 MB to 25 KB" },
+  { value: "17", label: "Files in the package", detail: "Down from 42" },
+  { value: "3", label: "Bugs fixed", detail: "Found during the rebuild" },
+];
+
+const rows = [
+  ["Authoring", "Storyline 360 project file, editable only with a license", "Plain HTML, CSS, and JavaScript. The script lives in one data file anyone can edit"],
+  ["Layout", "Fixed 16:9 slide, scaled down on small screens", "Responsive layouts for desktop, phone portrait, and phone landscape"],
+  ["Input", "Mouse or tap on slide buttons", "Mouse, touch, or keyboard: Enter to advance, 1 to 3 to choose"],
+  ["Accessibility", "Player defaults", "Live region for dialogue, visible focus, alt text per expression, reduced-motion support"],
+  ["Answer order", "Fixed in the slide layout", "Shuffled on every play, so position never hints at the answer"],
+  ["Results", "Separate page, data passed through URL parameters", "Built-in debrief with score, tier, choice review, and the SBI+I model"],
+  ["LMS tracking", "Web publish, no LMS reporting", "SCORM 1.2: status, score, one interaction per decision with response time, and resume"],
+];
+
+const bugs = [
+  {
+    title: "The weakest final answer broke the debrief",
+    body: "Decision 4's third option wrote to the decision 3 variable. Its own variable stayed empty, so the results page rejected the data and showed \"No Results Available\" to anyone who picked it.",
+  },
+  {
+    title: "A copied reaction that didn't fit",
+    body: "Yuki's guarded reaction at decision 2 reused decision 1's line (\"What kind of stuff? Just say what you mean.\"), which makes no sense after the manager backs down. The rebuild gives her a line that matches the moment.",
+  },
+  {
+    title: "A cut-off ending",
+    body: "The best-outcome summary ended mid-sentence because the text box was too small for the copy. Text in the rebuild flows to fit, so it can't be clipped.",
+  },
+];
+---
+
+<BaseLayout
+  title="The Conversation, Rebuilt as Custom SCORM | Liam Sheehan"
+  description="A Storyline branching scenario rebuilt from scratch as a lightweight, responsive, hand-coded SCORM 1.2 package."
+>
+  <CaseStudyNav />
+
+  <main>
+    <!-- Hero -->
+    <section class="relative bg-surface-dark text-white py-20 sm:py-28 overflow-hidden">
+      <div class="absolute inset-0 opacity-25" aria-hidden="true">
+        <img src="/the-conversation-scorm/assets/bg-office.webp" alt="" class="w-full h-full object-cover blur-sm scale-105" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-surface-dark/70 via-surface-dark/85 to-surface-dark" aria-hidden="true"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <a href="/the-conversation" class="inline-block text-sm text-gray-400 hover:text-white mb-6 transition-colors">&larr; The Conversation case study</a>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm tracking-wider text-accent-gold uppercase">Before &amp; After</span>
+          <span class="w-12 h-px bg-accent-gold/50"></span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">The Conversation, rebuilt without Storyline</h1>
+        <p class="text-gray-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-12">
+          Same script, same art, same scoring. I rebuilt my Storyline branching scenario as a hand-coded SCORM 1.2 package, using the same approach I use to build custom SCORM content in my current role. The result is lighter, responsive, keyboard-friendly, and fully trackable in an LMS.
+        </p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {stats.map((s) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5">
+              <p class="font-serif text-4xl text-accent-gold leading-none mb-2">{s.value}</p>
+              <p class="text-sm font-medium text-white">{s.label}</p>
+              <p class="text-xs text-gray-400 mt-1">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Live comparison -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Play both versions</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Switch between the original and the rebuild. While the rebuild runs, the panel on the right acts as a stand-in LMS and shows every SCORM call the module makes, live.
+          </p>
+        </SectionReveal>
+
+        <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]" data-lab>
+          <div class="rounded-2xl overflow-hidden border border-border-subtle bg-surface-dark shadow-xl">
+            <div class="flex items-center justify-between gap-3 px-3 py-2 border-b border-white/10">
+              <div class="inline-flex rounded-lg bg-white/5 p-1" role="tablist" aria-label="Version">
+                <button type="button" role="tab" aria-selected="true" data-version="after" class="px-3 sm:px-4 py-1.5 rounded-md text-sm font-medium transition-colors">After: Custom SCORM</button>
+                <button type="button" role="tab" aria-selected="false" data-version="before" class="px-3 sm:px-4 py-1.5 rounded-md text-sm font-medium transition-colors">Before: Storyline</button>
+              </div>
+              <a data-fullscreen href="/the-conversation-scorm/index.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline text-xs text-gray-400 hover:text-white px-2">Open full screen &nearr;</a>
+            </div>
+            <div class="relative aspect-[4/5] sm:aspect-[16/10] bg-black">
+              <iframe data-lab-frame title="The Conversation, custom SCORM build" class="absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen"></iframe>
+            </div>
+          </div>
+
+          <aside class="rounded-2xl border border-border-subtle bg-[#0f1722] text-gray-200 shadow-xl flex flex-col min-h-[420px] lg:min-h-0 lg:[contain:size] overflow-hidden" aria-label="Mock LMS console">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+              <p class="font-mono text-xs tracking-widest uppercase text-accent-gold">LMS console</p>
+              <span data-lms-conn class="inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>waiting</span>
+            </div>
+            <dl class="grid grid-cols-3 gap-px bg-white/5 text-center border-b border-white/10">
+              <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Status</dt><dd data-lms="status" class="font-mono text-xs text-white">-</dd></div>
+              <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Score</dt><dd data-lms="score" class="font-mono text-xs text-white">-</dd></div>
+              <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bookmark</dt><dd data-lms="location" class="font-mono text-xs text-white">-</dd></div>
+            </dl>
+            <div class="px-4 pt-3 pb-2 border-b border-white/10">
+              <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-2">Interactions</p>
+              <ul data-lms="interactions" class="space-y-1 font-mono text-[11px]"><li class="text-gray-500">None yet</li></ul>
+            </div>
+            <ol data-lms="log" class="flex-1 overflow-auto px-4 py-3 space-y-1 font-mono text-[11px] leading-relaxed text-gray-400" aria-live="off"></ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- What changed -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-8">What changed</h2>
+          <div class="rounded-2xl border border-border-subtle bg-surface-raised overflow-hidden shadow-sm">
+            <div class="hidden sm:grid grid-cols-[10rem_1fr_1fr] gap-6 px-6 py-3 bg-surface-overlay/70 border-b border-border-subtle text-[11px] font-semibold uppercase tracking-widest text-text-secondary">
+              <span></span><span>Before: Storyline</span><span>After: Custom SCORM</span>
+            </div>
+            <ul class="divide-y divide-border-subtle">
+              {rows.map(([label, before, after]) => (
+                <li class="grid sm:grid-cols-[10rem_1fr_1fr] gap-2 sm:gap-6 px-6 py-4 text-sm">
+                  <span class="font-semibold text-text-primary">{label}</span>
+                  <span class="text-text-secondary"><span class="sm:hidden text-[11px] uppercase tracking-wider text-text-secondary/70 block">Before</span>{before}</span>
+                  <span class="text-text-primary"><span class="sm:hidden text-[11px] uppercase tracking-wider text-accent block">After</span>{after}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Bugs -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">What the rebuild caught</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Storyline spreads logic across slide triggers, layers, and variables, where small slips are easy to miss. Moving everything into readable code surfaced three bugs in the original, and every one of them is fixed in the rebuild.
+          </p>
+          <div class="grid gap-4 md:grid-cols-3">
+            {bugs.map((b, i) => (
+              <article class="rounded-xl border border-border-subtle bg-surface-raised p-6 shadow-sm">
+                <p class="font-mono text-xs text-accent mb-3">Bug {i + 1}</p>
+                <h3 class="font-semibold text-text-primary mb-2">{b.title}</h3>
+                <p class="text-sm text-text-secondary leading-relaxed">{b.body}</p>
+              </article>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- How it's built -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">How it's built</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Three small files do all the work, with no framework and no build step. That keeps the package tiny and means any developer, or any designer comfortable with a text editor, can maintain it.
+          </p>
+          <div class="grid gap-4 md:grid-cols-3 mb-8">
+            {[
+              ["content.js", "The whole script: dialogue, choices, Yuki's reactions, coaching, scoring, and debrief copy. Editing the scenario never means touching the engine."],
+              ["app.js", "A small engine that turns the content into a sequence of beats: lines, choices, reactions, coaching, and the debrief."],
+              ["scorm.js", "A SCORM 1.2 wrapper that finds the LMS, reports status, score, and interactions, and saves a bookmark for resume. Without an LMS it stays silent and the module still runs."],
+            ].map(([file, text]) => (
+              <div class="rounded-xl border border-border-subtle bg-surface-raised p-5 shadow-sm">
+                <p class="font-mono text-sm text-accent mb-2">{file}</p>
+                <p class="text-sm text-text-secondary leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div class="rounded-xl bg-surface-dark text-gray-300 p-5 sm:p-6 overflow-x-auto shadow-sm">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-gray-500 mb-3">content.js, one decision point (trimmed)</p>
+<pre class="font-mono text-xs sm:text-sm leading-relaxed"><code>{`{
+  id: "dp2",
+  label: "Handling Pushback",
+  prompt: "How do you respond to her pushback?",
+  choices: {
+    A: "You're absolutely right. Your track record speaks for itself...",
+    B: "I hear you, and your contributions have been valuable. But...",
+    C: "You know what, you're right. Let's just forget I said anything."
+  },
+  reactions: {
+    warm:    { sprite: "warm",    text: "...thanks for saying that." },
+    neutral: { sprite: "guarded", text: "Fine. What do you want me to do differently?" },
+    guarded: { sprite: "guarded", text: "Oh. Okay... so I guess we're done here?" }
+  },
+  coaching: "Acknowledge the emotion before redirecting..."
+}`}</code></pre>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section class="py-16 sm:py-20 bg-surface text-center">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Take the package for a spin</h2>
+          <p class="text-text-secondary mb-8 leading-relaxed">
+            The download is a standard SCORM 1.2 zip with a manifest. Upload it to any SCORM 1.2 LMS and it reports completion, score, and each decision.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="/downloads/the-conversation-scorm12.zip" download class="inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg shadow-sm transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
+              Download SCORM 1.2 package
+            </a>
+            <a href="/the-conversation" class="inline-flex items-center gap-2 px-7 py-3.5 border border-border-subtle hover:border-text-primary/40 text-text-primary font-semibold rounded-lg transition-colors">
+              Read the original case study
+            </a>
+          </div>
+          <p class="text-xs text-text-secondary mt-4">1.4 MB zip, including the background music.</p>
+        </SectionReveal>
+      </div>
+    </section>
+  </main>
+
+  <CaseStudyFooter />
+  <CaseStudyEnhance />
+</BaseLayout>
+
+<script>
+  type Data = Record<string, string>;
+
+  function initLab() {
+    const root = document.querySelector<HTMLElement>("[data-lab]");
+    if (!root) return;
+    const frame = root.querySelector<HTMLIFrameElement>("[data-lab-frame]")!;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-version]"));
+    const full = document.querySelector<HTMLAnchorElement>("[data-fullscreen]");
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-lms="${k}"]`)!;
+    const conn = root.querySelector<HTMLElement>("[data-lms-conn]")!;
+    const srcs: Record<string, string> = {
+      after: "/the-conversation-scorm/index.html",
+      before: "/the-conversation/TheConversation/story.html",
+    };
+
+    let data: Data = {};
+    let ignore = false; // true while the old module unloads during a tab switch
+    const reset = () => {
+      data = { "cmi.core.lesson_status": "not attempted", "cmi.core.entry": "ab-initio", "cmi.interactions._count": "0" };
+      out("log").innerHTML = "";
+      render();
+    };
+
+    const setConn = (state: "waiting" | "live" | "none") => {
+      const map = {
+        waiting: ["bg-gray-500", "waiting"],
+        live: ["bg-emerald-400", "connected"],
+        none: ["bg-amber-400", "no LMS calls"],
+      } as const;
+      conn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${map[state][0]}"></span>${map[state][1]}`;
+    };
+
+    const log = (text: string, tone = "") => {
+      if (ignore) return;
+      const li = document.createElement("li");
+      li.textContent = text;
+      if (tone) li.className = tone;
+      const list = out("log");
+      list.appendChild(li);
+      while (list.children.length > 60) list.removeChild(list.firstChild!);
+      list.scrollTop = list.scrollHeight;
+    };
+
+    const render = () => {
+      out("status").textContent = data["cmi.core.lesson_status"] || "-";
+      const raw = data["cmi.core.score.raw"];
+      out("score").textContent = raw ? `${raw} / ${data["cmi.core.score.max"] || 12}` : "-";
+      out("location").textContent = data["cmi.core.lesson_location"] || "-";
+      const n = parseInt(data["cmi.interactions._count"] || "0", 10);
+      const list = out("interactions");
+      list.innerHTML = "";
+      if (!n) {
+        list.innerHTML = '<li class="text-gray-500">None yet</li>';
+        return;
+      }
+      for (let i = 0; i < n; i++) {
+        const p = `cmi.interactions.${i}.`;
+        const result = data[p + "result"];
+        const color = result === "correct" ? "text-emerald-400" : result === "wrong" ? "text-rose-400" : "text-amber-300";
+        const li = document.createElement("li");
+        li.className = "flex justify-between gap-2";
+        li.innerHTML = `<span>${data[p + "id"]} &rarr; ${data[p + "student_response"]}</span><span class="${color}">${result} &middot; ${(data[p + "latency"] || "").slice(-5)}</span>`;
+        list.appendChild(li);
+      }
+    };
+
+    // The mock SCORM 1.2 runtime the module discovers by walking up to this window.
+    (window as any).API = {
+      LMSInitialize: () => { if (ignore) return "true"; setConn("live"); log("LMSInitialize()", "text-emerald-400"); return "true"; },
+      LMSFinish: () => { log("LMSFinish()", "text-emerald-400"); return "true"; },
+      LMSGetValue: (k: string) => { log(`GetValue ${k}`); return data[k] || ""; },
+      LMSSetValue: (k: string, v: string) => {
+        if (ignore) return "true";
+        data[k] = v;
+        const m = k.match(/^cmi\.interactions\.(\d+)\.id$/);
+        if (m) data["cmi.interactions._count"] = String(Math.max(parseInt(data["cmi.interactions._count"] || "0", 10), +m[1] + 1));
+        if (k !== "cmi.suspend_data") log(`SetValue ${k} = ${v}`, "text-gray-200");
+        else log(`SetValue ${k} = ${v.length} chars`, "text-gray-200");
+        render();
+        return "true";
+      },
+      LMSCommit: () => { log("Commit()", "text-sky-300"); return "true"; },
+      LMSGetLastError: () => "0",
+      LMSGetErrorString: () => "",
+      LMSGetDiagnostic: () => "",
+    };
+
+    const select = (v: string) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.version === v;
+        t.setAttribute("aria-selected", String(on));
+        t.classList.toggle("bg-white", on);
+        t.classList.toggle("text-text-primary", on);
+        t.classList.toggle("text-gray-300", !on);
+      });
+      ignore = true;
+      frame.src = "about:blank";
+      if (full) full.href = srcs[v];
+      setTimeout(() => {
+        ignore = false;
+        reset();
+        setConn("waiting");
+        frame.src = srcs[v];
+        if (v === "before") {
+          log("Storyline web publish loaded. It doesn't report to an LMS, so this console stays quiet.", "text-amber-300");
+          setTimeout(() => setConn("none"), 1500);
+        }
+      }, 250);
+    };
+
+    tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.version!)));
+    select("after");
+    document.addEventListener("astro:before-swap", () => { delete (window as any).API; }, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", initLab);
+</script>

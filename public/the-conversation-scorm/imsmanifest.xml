@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="com.liamksheehan.the-conversation" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="org-conversation">
+    <organization identifier="org-conversation">
+      <title>The Conversation</title>
+      <item identifier="item-conversation" identifierref="res-conversation" isvisible="true">
+        <title>The Conversation: Navigating Your First Difficult Performance Discussion</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res-conversation" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="app.js" />
+      <file href="assets/bg-office.webp" />
+      <file href="assets/music.mp3" />
+      <file href="assets/yuki-guarded.webp" />
+      <file href="assets/yuki-open.webp" />
+      <file href="assets/yuki-warm.webp" />
+      <file href="content.js" />
+      <file href="fonts/cormorant-garamond-latin-500-italic.woff2" />
+      <file href="fonts/cormorant-garamond-latin-500-normal.woff2" />
+      <file href="fonts/cormorant-garamond-latin-600-normal.woff2" />
+      <file href="fonts/inter-latin-400-normal.woff2" />
+      <file href="fonts/inter-latin-500-normal.woff2" />
+      <file href="fonts/inter-latin-600-normal.woff2" />
+      <file href="index.html" />
+      <file href="scorm.js" />
+      <file href="styles.css" />
+    </resource>
+  </resources>
+</manifest>
