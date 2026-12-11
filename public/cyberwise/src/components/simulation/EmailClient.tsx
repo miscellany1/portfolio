@@ -31,11 +31,6 @@ export const EmailClient = ({ emails }: EmailClientProps) => (
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold text-slate-200">{email.from}</span>
-                {email.isPhishing && (
-                  <span className="rounded bg-red-500/10 px-1.5 py-0.5 text-xs font-bold text-red-400">
-                    SUSPICIOUS
-                  </span>
-                )}
               </div>
               <p className="text-xs text-slate-400">To: {email.to}</p>
             </div>
