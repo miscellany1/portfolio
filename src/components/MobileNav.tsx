@@ -68,6 +68,15 @@ export default function MobileNav() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href="https://www.linkedin.com/in/liam-sheehan-221b94154"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="text-text-secondary hover:text-text-primary transition-colors text-sm py-1"
+              >
+                LinkedIn
+              </a>
             </div>
           </motion.nav>
         )}

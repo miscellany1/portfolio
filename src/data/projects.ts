@@ -62,16 +62,16 @@ export const projects: Project[] = [
   },
   {
     title: "CourseEval",
-    subtitle: "Course Evaluation Framework",
+    subtitle: "Training Evaluation Framework",
     description:
-      "An interactive evaluation tool that guides reviewers through a structured rubric for assessing online courses across content alignment, instructional design, learner experience, technical quality, and standards compliance.",
+      "Built on the training evaluation framework I developed for Epic Games' Trust & Safety team. An interactive tool that walks reviewers through a structured rubric covering content alignment, instructional design, learner experience, technical quality, and standards compliance, so course quality gets judged consistently instead of by gut feel.",
     skills: [
       "Evaluation frameworks",
       "Rubric design",
       "Quality assurance",
       "Standards alignment",
     ],
-    tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    tech: ["React", "TypeScript", "Zustand", "React Router"],
     demoUrl: "/course-eval/dist/index.html",
   },
   {

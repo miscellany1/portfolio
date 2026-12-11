@@ -1,0 +1,31 @@
+---
+const orgs = [
+  "Symbotic",
+  "Epic Games",
+  "University of New Haven",
+  "Coding Dojo",
+  "Connected Camps",
+];
+---
+
+<section aria-labelledby="experience-heading" class="pb-16 -mt-12 sm:-mt-16 lg:-mt-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <h2
+      id="experience-heading"
+      class="text-center text-xs font-semibold text-text-secondary uppercase tracking-widest mb-6"
+    >
+      Where I've worked
+    </h2>
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-12 border-y border-border-subtle py-6"
+    >
+      {
+        orgs.map((org) => (
+          <li class="font-serif text-lg sm:text-xl text-text-primary/70">
+            {org}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
