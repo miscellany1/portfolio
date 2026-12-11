@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseStudyNav from "../components/CaseStudyNav.astro";
+import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
+import SectionReveal from "../components/SectionReveal.tsx";
+import ScormLab from "../components/ScormLab.astro";
+
+const stats = [
+  { value: "98%", label: "Lighter first load", detail: "7.3 MB to 136 KB" },
+  { value: "99%", label: "Less JavaScript", detail: "4.3 MB to 63 KB" },
+  { value: "232 KB", label: "Whole package", detail: "Down from 22 MB, 84 files to 13" },
+  { value: "2.69 → 3.46", label: "CourseEval score", detail: "Out of 4, same rubric" },
+];
+
+type R = 1 | 2 | 3 | 4;
+const scores: { category: string; rows: [string, R, R, string][] }[] = [
+  {
+    category: "Content Alignment and Structure",
+    rows: [
+      ["Categorization", 3, 3, "Unchanged. The outcomes lesson still sits third; moving it first is the next structural fix."],
+      ["Objective Alignment", 2, 3, "Five course objectives and a one-line objective for every lesson, each tied to a scenario or knowledge check."],
+      ["Content Accuracy", 3, 4, "Typo fixed, Canvas quiz guidance updated with a review date, and claims backed by sources."],
+    ],
+  },
+  {
+    category: "Instructional Design Quality",
+    rows: [
+      ["Scaffolding and Sequencing", 3, 3, "Same reliable lesson rhythm."],
+      ["Learner Engagement", 3, 4, "All five scenarios now have two decisions, with partial-credit paths and consequences."],
+      ["Assessment Design", 2, 3, "Distractors rewritten around real misconceptions, with feedback on every option. Still multiple choice only."],
+    ],
+  },
+  {
+    category: "Learner Experience",
+    rows: [
+      ["Navigation and Usability", 3, 4, "Lesson progress, completion checks, and resume where you left off, built rather than inherited from a template."],
+      ["Accessibility", 2, 3, "Alt text on instructional images, real radio semantics, keyboard support, a skip link, and reduced motion. Captions on the third-party videos are outside the course's control."],
+      ["Visual Design and Consistency", 3, 4, "Low-resolution logo backdrops replaced with a consistent icon system."],
+    ],
+  },
+  {
+    category: "Technical Quality",
+    rows: [
+      ["Media Quality", 3, 3, "Same third-party walkthrough videos, now linked rather than embedded."],
+      ["Functionality and Interactivity", 3, 4, "Every interaction tested end to end. No leftover template scenes."],
+    ],
+  },
+  {
+    category: "Standards and Compliance",
+    rows: [
+      ["Regulatory Compliance", 2, 3, "Research citations added, WCAG referenced, and time-sensitive guidance dated."],
+      ["Style Guide Adherence", 3, 4, "Full punctuation and voice pass. Placeholder headings removed."],
+    ],
+  },
+];
+const all = scores.flatMap((c) => c.rows);
+const avg = (i: 1 | 2) => all.reduce((s, r) => s + r[i], 0) / all.length;
+const pill: Record<R, string> = {
+  1: "bg-red-100 text-red-700 border-red-200",
+  2: "bg-amber-100 text-amber-800 border-amber-200",
+  3: "bg-sky-100 text-sky-800 border-sky-200",
+  4: "bg-emerald-100 text-emerald-800 border-emerald-200",
+};
+
+const fixes = [
+  ["Objectives", "No stated objectives anywhere.", "Five measurable course objectives on the cover, plus a one-line objective at the top of each lesson."],
+  ["Alt text", "None of the course's images had alt text.", "Every instructional image is described. Decorative logo backdrops were removed entirely."],
+  ["Knowledge checks", "Recall questions, easy-to-rule-out distractors, and no feedback.", "Distractors built from real misconceptions, and every option explains why it's right or wrong."],
+  ["Scenarios", "One decision each, with a single wrong answer.", "Two decisions each, three options per decision, and a partial-credit path."],
+  ["Sources", "Research claims with no citations.", "Short source notes where the course makes research-backed claims, and a review date on the Canvas quiz guidance."],
+  ["Tracking", "Rise default reporting.", "SCORM 1.2 status, score based on first-try knowledge checks, one interaction per check and per scenario decision, and resume."],
+];
+---
+
+<BaseLayout
+  title="TeachReady, Rebuilt and Revised | Liam Sheehan"
+  description="A Rise course converted to a hand-coded SCORM package, revised to fix every finding from a CourseEval audit, and re-scored."
+>
+  <CaseStudyNav />
+
+  <main>
+    <section class="relative bg-[#001d4a] text-white py-20 sm:py-28 overflow-hidden">
+      <div class="absolute inset-0 opacity-70" aria-hidden="true" style="background: radial-gradient(ellipse at 85% 0%, rgba(47,179,207,0.35), transparent 55%);"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <a href="/courseeval-in-practice" class="inline-block text-sm text-gray-400 hover:text-white mb-6 transition-colors">&larr; The CourseEval audit</a>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm tracking-wider text-[#2fb3cf] uppercase">Before &amp; After</span>
+          <span class="w-12 h-px bg-[#2fb3cf]/50"></span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight mb-5">TeachReady, rebuilt without Rise and revised from the audit</h1>
+        <p class="text-gray-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-12">
+          My CourseEval audit found that TeachReady taught practices it didn't model. So I converted the Rise course into a hand-coded SCORM package and used the rebuild to fix every finding. Then I scored it again with the same rubric.
+        </p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {stats.map((s) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5">
+              <p class="font-serif text-3xl sm:text-4xl text-[#2fb3cf] leading-none mb-2">{s.value}</p>
+              <p class="text-sm font-medium text-white">{s.label}</p>
+              <p class="text-xs text-gray-400 mt-1">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Take both versions</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Switch between the original Rise course and the rebuild. While the rebuild runs, the console on the right acts as a stand-in LMS and shows every call it makes.
+          </p>
+        </SectionReveal>
+        <ScormLab
+          after={{ src: "/teachready-scorm/index.html", title: "TeachReady, custom SCORM build" }}
+          before={{ src: "/teachready/launch.html", label: "Before: Rise", note: "Rise package loaded. Its own SCORM driver doesn't connect to this demo console, so it stays quiet here. In a real LMS, Rise uses that driver to report." }}
+        />
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-8">Every audit finding, fixed</h2>
+          <div class="rounded-2xl border border-border-subtle bg-surface-raised overflow-hidden shadow-sm">
+            <div class="hidden sm:grid grid-cols-[9rem_1fr_1fr] gap-6 px-6 py-3 bg-surface-overlay/70 border-b border-border-subtle text-[11px] font-semibold uppercase tracking-widest text-text-secondary">
+              <span></span><span>Before: Rise</span><span>After: Rebuild</span>
+            </div>
+            <ul class="divide-y divide-border-subtle">
+              {fixes.map(([label, before, after]) => (
+                <li class="grid sm:grid-cols-[9rem_1fr_1fr] gap-2 sm:gap-6 px-6 py-4 text-sm">
+                  <span class="font-semibold text-text-primary">{label}</span>
+                  <span class="text-text-secondary"><span class="sm:hidden text-[11px] uppercase tracking-wider text-text-secondary/70 block">Before</span>{before}</span>
+                  <span class="text-text-primary"><span class="sm:hidden text-[11px] uppercase tracking-wider text-accent block">After</span>{after}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">The re-score</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Same rubric, same scale. TeachReady moved from <strong class="text-text-primary">{avg(1).toFixed(2)}</strong> to <strong class="text-text-primary">{avg(2).toFixed(2)}</strong>, just shy of Exemplary. The remaining gaps are honest ones: the lesson order, multiple-choice-only assessment, and captions on videos the course doesn't own.
+          </p>
+          <div class="space-y-6">
+            {scores.map((cat) => (
+              <div class="rounded-xl border border-border-subtle bg-surface-raised overflow-hidden shadow-sm">
+                <h3 class="px-5 py-3 bg-surface-overlay/60 border-b border-border-subtle font-semibold text-text-primary text-sm">{cat.category}</h3>
+                <ul class="divide-y divide-border-subtle">
+                  {cat.rows.map(([name, before, after, note]) => (
+                    <li class="px-5 py-4 grid gap-2 sm:grid-cols-[13rem_auto_1fr] sm:gap-5 sm:items-start">
+                      <p class="text-sm font-medium text-text-primary">{name}</p>
+                      <p class="flex items-center gap-1.5 text-xs font-semibold">
+                        <span class={`inline-block border rounded-full px-2 py-0.5 ${pill[before]}`}>{before}</span>
+                        <span class="text-text-secondary">&rarr;</span>
+                        <span class={`inline-block border rounded-full px-2 py-0.5 ${pill[after]}`}>{after}</span>
+                      </p>
+                      <p class="text-sm text-text-secondary leading-relaxed">{note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <section class="py-16 sm:py-20 bg-surface text-center border-t border-border-subtle">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Take the package for a spin</h2>
+          <p class="text-text-secondary mb-8 leading-relaxed">
+            A standard SCORM 1.2 zip. Upload it to any SCORM 1.2 LMS and it reports completion, a score based on first-try knowledge checks, and every decision.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="/downloads/teachready-scorm12.zip" download class="inline-flex items-center gap-2 px-7 py-3.5 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg shadow-sm transition-colors">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
+              Download SCORM 1.2 package
+            </a>
+            <a href="/courseeval-in-practice" class="inline-flex items-center gap-2 px-7 py-3.5 border border-border-subtle hover:border-text-primary/40 text-text-primary font-semibold rounded-lg transition-colors">
+              Read the original audit
+            </a>
+          </div>
+          <p class="text-xs text-text-secondary mt-4">140 KB zip.</p>
+        </SectionReveal>
+      </div>
+    </section>
+  </main>
+
+  <CaseStudyFooter />
+  <CaseStudyEnhance />
+</BaseLayout>

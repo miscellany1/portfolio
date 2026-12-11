@@ -117,5 +117,7 @@ export const projects: Project[] = [
     ],
     tech: ["Articulate Rise"],
     demoUrl: "/teachready/launch.html",
+    extraUrl: "/teachready-rebuilt",
+    extraLabel: "Rebuilt without Rise and revised from the audit",
   },
 ];

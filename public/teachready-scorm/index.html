@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Best Practices for Teaching Online</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+        <div class="side-head">
+          <p class="brand"><span class="brand-mark" aria-hidden="true">DL</span><span id="brandName"></span></p>
+          <p class="side-title" id="sideTitle"></p>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <p class="progress-text" id="progressText"></p>
+        </div>
+        <nav>
+          <ol class="lesson-nav" id="lessonNav"></ol>
+        </nav>
+      </aside>
+
+      <div class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <span class="sr-only">Lessons</span>
+        </button>
+        <p class="topbar-title" id="topbarTitle"></p>
+        <p class="topbar-progress" id="topbarProgress"></p>
+      </div>
+      <div class="scrim" id="scrim" hidden></div>
+
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+
+    <script src="scorm.js"></script>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

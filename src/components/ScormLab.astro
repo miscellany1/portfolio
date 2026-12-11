@@ -1,0 +1,159 @@
+---
+interface Props {
+  after: { src: string; title: string };
+  before: { src: string; label: string; note: string };
+  aspect?: string;
+}
+const { after, before, aspect = "aspect-[4/5] sm:aspect-[16/10]" } = Astro.props;
+---
+
+<div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]" data-lab data-after={after.src} data-before={before.src} data-before-note={before.note}>
+  <div class="rounded-2xl overflow-hidden border border-border-subtle bg-surface-dark shadow-xl">
+    <div class="flex items-center justify-between gap-3 px-3 py-2 border-b border-white/10">
+      <div class="inline-flex rounded-lg bg-white/5 p-1" role="tablist" aria-label="Version">
+        <button type="button" role="tab" aria-selected="true" data-version="after" class="px-3 sm:px-4 py-1.5 rounded-md text-sm font-medium transition-colors">After: Custom SCORM</button>
+        <button type="button" role="tab" aria-selected="false" data-version="before" class="px-3 sm:px-4 py-1.5 rounded-md text-sm font-medium transition-colors">{before.label}</button>
+      </div>
+      <a data-fullscreen href={after.src} target="_blank" rel="noopener noreferrer" class="hidden sm:inline text-xs text-gray-400 hover:text-white px-2">Open full screen &nearr;</a>
+    </div>
+    <div class={`relative ${aspect} bg-black`}>
+      <iframe data-lab-frame title={after.title} class="absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen"></iframe>
+    </div>
+  </div>
+
+  <aside class="rounded-2xl border border-border-subtle bg-[#0f1722] text-gray-200 shadow-xl flex flex-col min-h-[420px] lg:min-h-0 lg:[contain:size] overflow-hidden" aria-label="Mock LMS console">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+      <p class="font-mono text-xs tracking-widest uppercase text-accent-gold">LMS console</p>
+      <span data-lms-conn class="inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-400"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>waiting</span>
+    </div>
+    <dl class="grid grid-cols-3 gap-px bg-white/5 text-center border-b border-white/10">
+      <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Status</dt><dd data-lms="status" class="font-mono text-xs text-white">-</dd></div>
+      <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Score</dt><dd data-lms="score" class="font-mono text-xs text-white">-</dd></div>
+      <div class="bg-[#0f1722] p-3"><dt class="text-[10px] uppercase tracking-wider text-gray-500 mb-1">Bookmark</dt><dd data-lms="location" class="font-mono text-xs text-white">-</dd></div>
+    </dl>
+    <div class="px-4 pt-3 pb-2 border-b border-white/10">
+      <p class="text-[10px] uppercase tracking-wider text-gray-500 mb-2">Interactions</p>
+      <ul data-lms="interactions" class="space-y-1 font-mono text-[11px]"><li class="text-gray-500">None yet</li></ul>
+    </div>
+    <ol data-lms="log" class="flex-1 overflow-auto px-4 py-3 space-y-1 font-mono text-[11px] leading-relaxed text-gray-400" aria-live="off"></ol>
+  </aside>
+</div>
+
+<script>
+  type Data = Record<string, string>;
+
+  function initLab() {
+    const root = document.querySelector<HTMLElement>("[data-lab]");
+    if (!root) return;
+    const frame = root.querySelector<HTMLIFrameElement>("[data-lab-frame]")!;
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-version]"));
+    const full = document.querySelector<HTMLAnchorElement>("[data-fullscreen]");
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-lms="${k}"]`)!;
+    const conn = root.querySelector<HTMLElement>("[data-lms-conn]")!;
+    const srcs: Record<string, string> = {
+      after: root.dataset.after!,
+      before: root.dataset.before!,
+    };
+
+    let data: Data = {};
+    let ignore = false; // true while the old module unloads during a tab switch
+    const reset = () => {
+      data = { "cmi.core.lesson_status": "not attempted", "cmi.core.entry": "ab-initio", "cmi.interactions._count": "0" };
+      out("log").innerHTML = "";
+      render();
+    };
+
+    const setConn = (state: "waiting" | "live" | "none") => {
+      const map = {
+        waiting: ["bg-gray-500", "waiting"],
+        live: ["bg-emerald-400", "connected"],
+        none: ["bg-amber-400", "no LMS calls"],
+      } as const;
+      conn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${map[state][0]}"></span>${map[state][1]}`;
+    };
+
+    const log = (text: string, tone = "") => {
+      if (ignore) return;
+      const li = document.createElement("li");
+      li.textContent = text;
+      if (tone) li.className = tone;
+      const list = out("log");
+      list.appendChild(li);
+      while (list.children.length > 60) list.removeChild(list.firstChild!);
+      list.scrollTop = list.scrollHeight;
+    };
+
+    const render = () => {
+      out("status").textContent = data["cmi.core.lesson_status"] || "-";
+      const raw = data["cmi.core.score.raw"];
+      out("score").textContent = raw ? `${raw} / ${data["cmi.core.score.max"] || 12}` : "-";
+      out("location").textContent = data["cmi.core.lesson_location"] || "-";
+      const n = parseInt(data["cmi.interactions._count"] || "0", 10);
+      const list = out("interactions");
+      list.innerHTML = "";
+      if (!n) {
+        list.innerHTML = '<li class="text-gray-500">None yet</li>';
+        return;
+      }
+      for (let i = 0; i < n; i++) {
+        const p = `cmi.interactions.${i}.`;
+        const result = data[p + "result"];
+        const color = result === "correct" ? "text-emerald-400" : result === "wrong" ? "text-rose-400" : "text-amber-300";
+        const li = document.createElement("li");
+        li.className = "flex justify-between gap-2";
+        li.innerHTML = `<span>${data[p + "id"]} &rarr; ${data[p + "student_response"]}</span><span class="${color}">${result} &middot; ${(data[p + "latency"] || "").slice(-5)}</span>`;
+        list.appendChild(li);
+      }
+    };
+
+    // The mock SCORM 1.2 runtime the module discovers by walking up to this window.
+    (window as any).API = {
+      LMSInitialize: () => { if (ignore) return "true"; setConn("live"); log("LMSInitialize()", "text-emerald-400"); return "true"; },
+      LMSFinish: () => { log("LMSFinish()", "text-emerald-400"); return "true"; },
+      LMSGetValue: (k: string) => { log(`GetValue ${k}`); return data[k] || ""; },
+      LMSSetValue: (k: string, v: string) => {
+        if (ignore) return "true";
+        data[k] = v;
+        const m = k.match(/^cmi\.interactions\.(\d+)\.id$/);
+        if (m) data["cmi.interactions._count"] = String(Math.max(parseInt(data["cmi.interactions._count"] || "0", 10), +m[1] + 1));
+        if (k !== "cmi.suspend_data") log(`SetValue ${k} = ${v}`, "text-gray-200");
+        else log(`SetValue ${k} = ${v.length} chars`, "text-gray-200");
+        render();
+        return "true";
+      },
+      LMSCommit: () => { log("Commit()", "text-sky-300"); return "true"; },
+      LMSGetLastError: () => "0",
+      LMSGetErrorString: () => "",
+      LMSGetDiagnostic: () => "",
+    };
+
+    const select = (v: string) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.version === v;
+        t.setAttribute("aria-selected", String(on));
+        t.classList.toggle("bg-white", on);
+        t.classList.toggle("text-text-primary", on);
+        t.classList.toggle("text-gray-300", !on);
+      });
+      ignore = true;
+      frame.src = "about:blank";
+      if (full) full.href = srcs[v];
+      setTimeout(() => {
+        ignore = false;
+        reset();
+        setConn("waiting");
+        frame.src = srcs[v];
+        if (v === "before") {
+          log(root.dataset.beforeNote || "The original doesn't report to an LMS here, so this console stays quiet.", "text-amber-300");
+          setTimeout(() => setConn("none"), 1500);
+        }
+      }, 250);
+    };
+
+    tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.version!)));
+    select("after");
+    document.addEventListener("astro:before-swap", () => { delete (window as any).API; }, { once: true });
+  }
+
+  document.addEventListener("astro:page-load", initLab);
+</script>

@@ -31,7 +31,7 @@ export const teachReadyExample: EvaluationSnapshot = {
   notes: {
     "objective-alignment": "No stated course or lesson objectives, despite a lesson on writing measurable outcomes.",
     "assessment-design": "Recall-level knowledge checks with weak distractors and no answer feedback.",
-    accessibility: "All 17 images ship with empty alt text, including instructional screenshots.",
+    accessibility: "None of the six images has alt text, including the two instructional screenshots.",
     regulatory: "References ADA/WCAG, but research-backed claims carry no citations.",
     engagement: "Scenarios open six of eight lessons but are single-decision.",
   },
