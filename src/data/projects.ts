@@ -64,7 +64,7 @@ export const projects: Project[] = [
     title: "CourseEval",
     subtitle: "Training Evaluation Framework",
     description:
-      "Built on the training evaluation framework I developed for Epic Games' Trust & Safety team. An interactive tool that walks reviewers through a structured rubric covering content alignment, instructional design, learner experience, technical quality, and standards compliance, so course quality gets judged consistently instead of by gut feel.",
+      "A training evaluation framework I designed from the ground up, turned into an interactive tool. Reviewers score courses across content alignment, instructional design, learner experience, technical quality, and standards compliance, so quality reviews are consistent and defensible instead of based on gut feel.",
     skills: [
       "Evaluation frameworks",
       "Rubric design",
