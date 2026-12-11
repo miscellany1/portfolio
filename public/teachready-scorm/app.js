@@ -145,6 +145,7 @@
     steps: function (b) {
       var c = el("div", "card steps");
       c.appendChild(el("p", "card-label", b.title));
+      if (b.subtitle) c.appendChild(el("p", "steps-sub", b.subtitle));
       var ol = el("ol");
       b.items.forEach(function (t) { ol.appendChild(el("li", null, t)); });
       c.appendChild(ol);
@@ -481,7 +482,7 @@
     var actions = el("div", "actions");
     if (!all) {
       var todo = C.lessons.find(function (l) { return !lessonDone(l); });
-      var a = el("a", "btn btn-light", "Go to " + todo.title); a.href = "#/lesson/" + todo.id; actions.appendChild(a);
+      var a = el("a", "btn btn-light", "Pick up where you left off"); a.href = "#/lesson/" + todo.id; a.setAttribute("aria-label", "Go to " + todo.title); actions.appendChild(a);
     }
     var back = el("a", "btn btn-ghost-light", "Back to course overview"); back.href = "#/"; actions.appendChild(back);
     inner.appendChild(actions);

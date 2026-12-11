@@ -268,7 +268,8 @@ window.COURSE = {
         },
         {
           type: "steps",
-          title: "Video discussion prompt: copy and paste this into your Canvas discussion",
+          title: "Video discussion prompt",
+          subtitle: "Copy and paste these steps into your Canvas discussion so students know how to post a video.",
           items: [
             "Click Reply to open the text editor.",
             "In the toolbar, click the Embed Kaltura Media button.",
