@@ -40,7 +40,7 @@ Best regards,
 NovaTech IT Support Team
 helpdesk@n0vatech-security.com
 © 2026 NovaTech Industries - Confidential`,
-            timestamp: '2026-02-16T08:12:00Z',
+            timestamp: '8:12 AM',
             isPhishing: true,
           },
         ],
@@ -137,7 +137,7 @@ Thanks,
 David Park
 CEO, NovaTech Industries
 Sent from my iPhone`,
-            timestamp: '2026-02-16T09:34:00Z',
+            timestamp: '9:34 AM',
             isPhishing: true,
           },
         ],
@@ -229,7 +229,7 @@ If you have any questions, please contact the HR Benefits team at ext. 4400.
 Thank you,
 NovaTech Human Resources
 Benefits Administration Team`,
-            timestamp: '2026-02-16T10:51:00Z',
+            timestamp: '10:51 AM',
             attachments: ['2026_Benefits_Enrollment_Form_v3.xlsm'],
             isPhishing: true,
           },
@@ -329,7 +329,7 @@ If you experience any issues, contact IT Security at security-team@novatechh.com
 Regards,
 NovaTech IT Security Operations
 Building 3, Floor 2 - Room 3201`,
-            timestamp: '2026-02-16T14:22:00Z',
+            timestamp: '2:22 PM',
             isPhishing: true,
           },
         ],
@@ -421,7 +421,7 @@ So I clicked that password reset link from the email you sent me and entered my 
 Did you actually send that or was it some kind of phishing thing? Should I be worried? What do I do now?
 
 - Marcus`,
-                timestamp: '2026-02-16T08:47:00Z',
+                timestamp: '8:47 AM',
                 isPhishing: false,
               },
             ],
@@ -518,7 +518,7 @@ If this was not you, your account may be compromised. Please take the following 
 3. Review your recent account activity for unauthorized changes
 
 - NovaTech Automated Security Monitoring`,
-                timestamp: '2026-02-16T08:14:00Z',
+                timestamp: '8:14 AM',
                 isPhishing: false,
               },
             ],

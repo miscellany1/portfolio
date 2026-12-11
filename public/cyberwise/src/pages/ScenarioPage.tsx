@@ -78,13 +78,13 @@ export const ScenarioPage = () => {
         </div>
       </div>
 
+      {/* Narrative sets the scene before the artifact */}
+      <NarrativePanel text={currentStep.narrative} />
+
       {/* Simulation content */}
       {currentStep.simulationContent && (
         <SimulationRenderer content={currentStep.simulationContent} />
       )}
-
-      {/* Narrative */}
-      <NarrativePanel text={currentStep.narrative} />
 
       {/* Choices or Feedback */}
       {showingFeedback && selectedChoice ? (

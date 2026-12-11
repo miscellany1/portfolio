@@ -35,3 +35,21 @@ body {
   color: var(--color-text-primary);
   min-height: 100vh;
 }
+
+/* Entrance reveal used in the hero */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent-gold) 40%, transparent);
+}

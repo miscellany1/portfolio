@@ -1,0 +1,15 @@
+---
+interface Props {
+  quote: string;
+}
+const { quote } = Astro.props;
+---
+
+<section class="py-16 sm:py-20 bg-surface-dark">
+  <figure class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <svg class="w-10 h-10 mx-auto mb-6 text-accent-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.3 4.5 10 4.5 13.4V18h6v-6H7.6c.2-2 1.4-3.6 3.2-4.4L9.6 6zm9 0c-3.1 1.3-5.1 4-5.1 7.4V18h6v-6h-2.9c.2-2 1.4-3.6 3.2-4.4L18.6 6z"/></svg>
+    <blockquote class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight text-white">
+      {quote}
+    </blockquote>
+  </figure>
+</section>

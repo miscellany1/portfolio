@@ -1,4 +1,6 @@
 export interface Project {
+  slug: string;
+  hook: string;
   title: string;
   subtitle: string;
   description: string;
@@ -14,6 +16,9 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "the-conversation",
+    hook:
+      "Sit across from a struggling employee and handle the conversation. Every choice is scored against the SBI+I feedback model.",
     title: "The Conversation",
     image: "/thumbs/the-conversation.webp",
     subtitle: "Difficult Conversations Simulation",
@@ -32,6 +37,9 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "cyberwise",
+    hook:
+      "Survive your first week at NovaTech without falling for phishing, pretexting, or careless data handling.",
     title: "CyberWise",
     image: "/thumbs/cyberwise.webp",
     subtitle: "Cybersecurity Awareness Training",
@@ -50,6 +58,9 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "mindmaze",
+    hook:
+      "A fantasy text adventure where spotting cognitive biases is the only way through the maze.",
     title: "MindMaze",
     image: "/thumbs/mindmaze.webp",
     subtitle: "Cognitive Bias Learning Game",
@@ -66,6 +77,9 @@ export const projects: Project[] = [
     linkLabel: "Play Game",
   },
   {
+    slug: "courseeval",
+    hook:
+      "A 13-criterion rubric tool that turns course reviews from gut feel into consistent, defensible scores.",
     title: "CourseEval",
     image: "/thumbs/courseeval.webp",
     subtitle: "Training Evaluation Framework",
@@ -83,6 +97,9 @@ export const projects: Project[] = [
     caseStudyLabel: "See It in Action",
   },
   {
+    slug: "teachready",
+    hook:
+      "A Rise course that gets university faculty ready to run a clear, engaging online course in Canvas.",
     title: "TeachReady",
     image: "/thumbs/teachready.webp",
     subtitle: "Online Teaching Best Practices",

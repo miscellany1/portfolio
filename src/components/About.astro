@@ -4,15 +4,16 @@ import SectionReveal from "./SectionReveal.tsx";
 import headshot from "../assets/liam.jpeg";
 ---
 
-<section id="about" class="py-20">
+<section id="about" class="py-24">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <SectionReveal client:visible>
-      <h2 class="text-2xl sm:text-3xl font-serif text-text-primary mb-8">About</h2>
+      <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">About</p>
+      <h2 class="text-3xl sm:text-4xl font-serif text-text-primary mb-10">A game designer's instincts, an instructional designer's rigor.</h2>
       <div
         class="bg-surface-raised border border-border-subtle rounded-xl p-6 sm:p-8 hover:border-accent/30 transition-colors shadow-sm"
       >
-        <div class="flex flex-col items-center sm:flex-row sm:items-start gap-6">
-          <Image src={headshot} alt="Liam Sheehan" width={128} height={128} class="w-32 h-32 rounded-full object-cover border-2 border-accent shrink-0" />
+        <div class="flex flex-col items-center sm:flex-row sm:items-start gap-8">
+          <Image src={headshot} alt="Liam Sheehan" width={448} height={448} class="w-40 h-40 sm:w-52 sm:h-52 rounded-2xl object-cover shadow-md ring-4 ring-surface-raised shrink-0" />
           <div>
             <p class="text-text-primary leading-relaxed mb-4">
               I design and build interactive learning experiences that drive

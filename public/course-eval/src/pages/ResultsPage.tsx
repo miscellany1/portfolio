@@ -1,4 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { encodeSnapshot, decodeSnapshot } from "../data/example";
 import { motion } from "framer-motion";
 import { useEvaluationStore } from "../stores/evaluationStore";
 import { RadarChart } from "../components/results/RadarChart";
@@ -14,6 +16,31 @@ export function ResultsPage() {
   const isComplete = useEvaluationStore((s) => s.isComplete);
   const resetEvaluation = useEvaluationStore((s) => s.resetEvaluation);
   const getRatedCount = useEvaluationStore((s) => s.getRatedCount);
+  const loadEvaluation = useEvaluationStore((s) => s.loadEvaluation);
+  const ratings = useEvaluationStore((s) => s.ratings);
+  const notes = useEvaluationStore((s) => s.notes);
+  const [params, setParams] = useSearchParams();
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const code = params.get("e");
+    if (!code) return;
+    const snap = decodeSnapshot(code);
+    if (snap) loadEvaluation(snap);
+    setParams({}, { replace: true });
+  }, [params, setParams, loadEvaluation]);
+
+  const copyShareLink = async () => {
+    const code = encodeSnapshot({ courseName, evaluatorName, date, ratings, notes });
+    const url = `${window.location.origin}${window.location.pathname}#/results?e=${code}`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt("Copy this link:", url);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handleNewEvaluation = () => {
     resetEvaluation();
@@ -102,6 +129,15 @@ export function ResultsPage() {
             />
           </svg>
           Export PDF
+        </button>
+        <button
+          onClick={copyShareLink}
+          className="px-5 py-2.5 bg-surface-overlay hover:bg-border-subtle text-text-primary rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-2"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+          </svg>
+          {copied ? "Link copied" : "Copy Share Link"}
         </button>
         <button
           onClick={handleNewEvaluation}

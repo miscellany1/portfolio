@@ -1,10 +1,15 @@
 ---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+
 interface Props {
   title?: string;
   description?: string;
+  bodyClass?: string;
 }
 
 const {
+  bodyClass = "",
   title = "Liam Sheehan - Learning Experience Engineer",
   description = "Portfolio showcasing interactive learning experiences, scenario-based training, and evaluation frameworks.",
 } = Astro.props;
@@ -31,12 +36,9 @@ const ogImage = `${siteUrl}/og-image.png`;
     <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <ClientRouter />
   </head>
-  <body class="min-h-screen bg-surface">
+  <body class={`min-h-screen bg-surface ${bodyClass}`}>
     <slot />
   </body>
 </html>
-
-<style is:global>
-  @import "../styles/global.css";
-</style>

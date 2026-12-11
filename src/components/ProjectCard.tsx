@@ -1,32 +1,42 @@
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
 
-const ExternalIcon = () => (
-  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-    />
+const PlayIcon = () => (
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z" />
   </svg>
 );
 
-const ChevronIcon = () => (
-  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+const ArrowIcon = () => (
+  <svg className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
   </svg>
 );
 
-function Thumbnail({ project, className }: { project: Project; className: string }) {
-  if (!project.image) return null;
-  return (
+export default function ProjectCard({
+  project,
+  index,
+  featured = false,
+  reverse = false,
+}: {
+  project: Project;
+  index: number;
+  featured?: boolean;
+  reverse?: boolean;
+}) {
+  const playUrl = `/play/${project.slug}`;
+
+  const image = project.image && (
     <a
-      href={project.demoUrl}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={playUrl}
       tabIndex={-1}
       aria-hidden="true"
-      className={`block overflow-hidden ${className}`}
+      className={
+        "relative block overflow-hidden bg-surface-overlay " +
+        (featured
+          ? "rounded-xl border border-border-subtle shadow-sm"
+          : "rounded-t-2xl border-b border-border-subtle")
+      }
     >
       <img
         src={project.image}
@@ -34,164 +44,93 @@ function Thumbnail({ project, className }: { project: Project; className: string
         loading="lazy"
         width={960}
         height={600}
-        className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+        className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        style={{ viewTransitionName: `shot-${project.slug}` }}
       />
+      <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/25 transition-colors duration-300">
+        <span className="flex items-center justify-center w-14 h-14 rounded-full bg-white/95 text-text-primary shadow-lg opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+          <PlayIcon />
+        </span>
+      </span>
     </a>
   );
-}
 
-export default function ProjectCard({
-  project,
-  index,
-  featured = false,
-}: {
-  project: Project;
-  index: number;
-  featured?: boolean;
-}) {
-  const header = (
-    <>
-      <div className="mb-4">
-        {featured && (
-          <span className="inline-block mb-3 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider bg-accent-gold/10 text-accent-gold border border-accent-gold/20 rounded-full">
-            Featured
-          </span>
-        )}
-        <h3
-          className={
-            featured
-              ? "text-2xl sm:text-3xl font-semibold text-text-primary"
-              : "text-xl font-semibold text-text-primary"
-          }
-        >
-          {project.title}
-        </h3>
-        <p
-          className={
-            featured
-              ? "text-sm sm:text-base text-text-secondary mt-1"
-              : "text-sm text-text-secondary mt-1"
-          }
-        >
-          {project.subtitle}
-        </p>
-      </div>
+  const body = (
+    <div className={featured ? "flex flex-col justify-center" : "flex flex-col flex-1 p-6"}>
+      {featured && (
+        <span className="self-start mb-4 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest bg-accent-gold/10 text-accent-gold border border-accent-gold/25 rounded-full">
+          Featured
+        </span>
+      )}
+      <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">
+        {project.subtitle}
+      </p>
+      <h3
+        className={
+          featured
+            ? "font-serif text-3xl sm:text-4xl text-text-primary mb-4"
+            : "font-serif text-2xl text-text-primary mb-3"
+        }
+        style={{ viewTransitionName: `title-${project.slug}` }}
+      >
+        {project.title}
+      </h3>
       <p
         className={
           featured
-            ? "text-text-secondary leading-relaxed mb-6 sm:text-lg sm:leading-relaxed"
-            : "text-text-secondary leading-relaxed mb-6"
+            ? "text-text-secondary leading-relaxed sm:text-lg mb-5"
+            : "text-text-secondary leading-relaxed mb-5"
         }
       >
-        {project.description}
+        {project.hook}
       </p>
-    </>
-  );
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.4, delay: index * 0.15 }}
-      className={
-        featured
-          ? "flex flex-col h-full bg-surface-raised border border-accent-gold/30 rounded-xl p-8 sm:p-10 hover:border-accent-gold/50 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md"
-          : "flex flex-col h-full bg-surface-raised border border-border-subtle rounded-xl p-5 sm:p-6 hover:border-accent/30 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md"
-      }
-    >
-      {featured ? (
-        <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_42%] lg:gap-10 lg:items-start">
-          <div>{header}</div>
-          <Thumbnail
-            project={project}
-            className="order-first lg:order-last mb-6 lg:mb-0 rounded-lg border border-border-subtle shadow-sm"
-          />
-        </div>
-      ) : (
-        <>
-          <Thumbnail
-            project={project}
-            className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl border-b border-border-subtle"
-          />
-          {header}
-        </>
-      )}
-
-      <div className={featured ? "sm:flex sm:gap-10 mb-6" : "mb-6"}>
-        <div className={featured ? "mb-6 sm:mb-0" : ""}>
-          <h4 className="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">
-            Demonstrated Skills
-          </h4>
-          <ul className="space-y-1.5">
-            {project.skills.map((skill) => (
-              <li key={skill} className="flex items-center gap-2 text-sm">
-                <svg
-                  className="w-4 h-4 text-accent-jade shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-                <span className="text-text-primary">{skill}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4
-            className={
-              featured
-                ? "text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3"
-                : "sr-only"
-            }
-          >
-            Tech
-          </h4>
-          <div className={featured ? "flex flex-wrap gap-2" : "flex flex-wrap gap-2 mt-4"}>
-            {project.tech.map((t) => (
-              <span
-                key={t}
-                className="px-2.5 py-1 text-xs font-medium font-mono bg-surface-overlay text-text-secondary border border-border-subtle rounded-md"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-auto self-start flex flex-wrap items-center gap-3">
+      <p className="text-xs font-mono text-text-secondary/80 mb-6">
+        {project.tech.join("  ·  ")}
+      </p>
+      <div className="mt-auto flex flex-wrap items-center gap-3">
         <a
-          href={project.demoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={
-            featured
-              ? "inline-flex items-center gap-2 px-6 py-3 bg-accent-gold hover:bg-accent-gold-hover text-text-primary text-sm font-medium rounded-lg transition-colors"
-              : "inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-colors"
-          }
+          href={playUrl}
+          className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg shadow-sm hover:shadow transition-all"
         >
-          {project.linkLabel ?? "View Project"}
-          <ExternalIcon />
+          <PlayIcon />
+          {project.linkLabel ?? "Open Project"}
         </a>
         {project.caseStudyUrl && (
           <a
             href={project.caseStudyUrl}
-            className={
-              featured
-                ? "inline-flex items-center gap-2 px-6 py-3 border border-accent-gold/40 hover:border-accent-gold text-accent-gold text-sm font-medium rounded-lg transition-colors"
-                : "inline-flex items-center gap-2 px-5 py-2.5 border border-border-subtle hover:border-accent text-text-secondary hover:text-text-primary text-sm font-medium rounded-lg transition-colors"
-            }
+            className="group/btn inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-lg text-text-primary border border-border-subtle hover:border-text-primary/40 bg-surface-raised transition-all"
           >
-            {project.caseStudyLabel ?? "View Process"}
-            <ChevronIcon />
+            {project.caseStudyLabel ?? "Case Study"}
+            <ArrowIcon />
           </a>
         )}
       </div>
-    </motion.div>
+    </div>
+  );
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: featured ? 0 : (index % 3) * 0.08 }}
+      className={
+        featured
+          ? "group grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center bg-surface-raised border border-border-subtle rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-accent-gold/40 transition-all duration-300"
+          : "group flex flex-col h-full bg-surface-raised border border-border-subtle rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/30 transition-all duration-300"
+      }
+    >
+      {featured ? (
+        <>
+          <div className={reverse ? "lg:order-last" : ""}>{image}</div>
+          {body}
+        </>
+      ) : (
+        <>
+          {image}
+          {body}
+        </>
+      )}
+    </motion.article>
   );
 }

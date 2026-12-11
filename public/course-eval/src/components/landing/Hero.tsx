@@ -1,7 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useEvaluationStore } from "../../stores/evaluationStore";
+import { teachReadyExample } from "../../data/example";
 import { motion } from "framer-motion";
 
 export function Hero() {
+  const navigate = useNavigate();
+  const loadEvaluation = useEvaluationStore((s) => s.loadEvaluation);
+  const openExample = () => {
+    loadEvaluation(teachReadyExample);
+    navigate("/results");
+  };
   return (
     <section className="py-20 sm:py-28 text-center">
       <motion.div
@@ -19,9 +27,10 @@ export function Hero() {
           alignment, design, learner experience, technical quality, and
           compliance.
         </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/evaluate"
-          className="mt-8 inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-colors"
         >
           Start Evaluation
           <svg
@@ -38,6 +47,14 @@ export function Hero() {
             />
           </svg>
         </Link>
+        <button
+          type="button"
+          onClick={openExample}
+          className="inline-flex items-center gap-2 px-6 py-3 border border-border-subtle hover:border-accent text-text-primary font-medium rounded-lg transition-colors cursor-pointer bg-surface-raised"
+        >
+          See a Completed Example
+        </button>
+        </div>
       </motion.div>
     </section>
   );

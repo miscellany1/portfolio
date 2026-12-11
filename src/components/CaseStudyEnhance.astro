@@ -1,0 +1,134 @@
+---
+// Reading progress bar, floating table of contents, and image lightbox for case study pages.
+---
+
+<div class="fixed top-0 left-0 right-0 h-[3px] z-[60] pointer-events-none" aria-hidden="true">
+  <div data-cs-progress class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-gold"></div>
+</div>
+
+<div class="fixed bottom-5 right-5 z-[55]" data-cs-toc-root>
+  <div
+    data-cs-toc-panel
+    class="absolute bottom-14 right-0 w-72 max-h-[60vh] overflow-auto rounded-xl border border-border-subtle bg-surface-raised/95 backdrop-blur shadow-xl p-2 opacity-0 translate-y-2 pointer-events-none transition-all duration-200"
+  >
+    <p class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-widest text-text-secondary">Contents</p>
+    <nav data-cs-toc-list class="flex flex-col"></nav>
+  </div>
+  <button
+    type="button"
+    data-cs-toc-toggle
+    aria-expanded="false"
+    class="inline-flex items-center gap-2 px-4 h-11 rounded-full bg-surface-dark text-white text-sm font-medium shadow-lg hover:bg-black transition-colors"
+  >
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h7" /></svg>
+    <span data-cs-toc-current class="max-w-[11rem] truncate">Contents</span>
+  </button>
+</div>
+
+<div
+  data-cs-lightbox
+  class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 sm:p-10 cursor-zoom-out"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Image preview"
+>
+  <img data-cs-lightbox-img alt="" class="max-w-full max-h-full rounded-lg shadow-2xl" />
+  <button type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl" aria-label="Close">&times;</button>
+</div>
+
+<script>
+  function initCaseStudy() {
+    const main = document.querySelector("main");
+    const bar = document.querySelector<HTMLElement>("[data-cs-progress]");
+    if (!main || !bar) return;
+    const ac = new AbortController();
+    const signal = ac.signal;
+    document.addEventListener("astro:before-swap", () => ac.abort(), { once: true });
+
+    // Progress
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+
+    // TOC
+    const headings = Array.from(main.querySelectorAll<HTMLHeadingElement>("h2"));
+    const list = document.querySelector<HTMLElement>("[data-cs-toc-list]");
+    const panel = document.querySelector<HTMLElement>("[data-cs-toc-panel]");
+    const toggle = document.querySelector<HTMLButtonElement>("[data-cs-toc-toggle]");
+    const current = document.querySelector<HTMLElement>("[data-cs-toc-current]");
+    const links: HTMLAnchorElement[] = [];
+    headings.forEach((h, i) => {
+      if (!h.id) h.id = "s-" + (h.textContent || String(i)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      h.style.scrollMarginTop = "5rem";
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent;
+      a.className = "px-3 py-2 rounded-lg text-sm text-text-secondary hover:text-text-primary hover:bg-surface-overlay transition-colors";
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: "smooth" });
+        setOpen(false);
+      });
+      list?.appendChild(a);
+      links.push(a);
+    });
+    const setOpen = (open: boolean) => {
+      if (!panel || !toggle) return;
+      toggle.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("opacity-0", !open);
+      panel.classList.toggle("translate-y-2", !open);
+      panel.classList.toggle("pointer-events-none", !open);
+    };
+    toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("click", (e) => {
+      if (!(e.target as HTMLElement).closest("[data-cs-toc-root]")) setOpen(false);
+    }, { signal });
+    const markActive = () => {
+      let idx = -1;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < window.innerHeight * 0.35) idx = i;
+      });
+      links.forEach((a, i) => {
+        a.classList.toggle("text-accent", i === idx);
+        a.classList.toggle("text-text-secondary", i !== idx);
+        a.classList.toggle("font-medium", i === idx);
+      });
+      if (current) current.textContent = idx >= 0 ? headings[idx].textContent || "Contents" : "Contents";
+    };
+
+    const tick = () => {
+      onScroll();
+      markActive();
+    };
+    window.addEventListener("scroll", tick, { passive: true, signal });
+    tick();
+
+    // Lightbox
+    const box = document.querySelector<HTMLElement>("[data-cs-lightbox]");
+    const boxImg = document.querySelector<HTMLImageElement>("[data-cs-lightbox-img]");
+    const close = () => {
+      box?.classList.add("hidden");
+      box?.classList.remove("flex");
+    };
+    main.querySelectorAll<HTMLImageElement>("img").forEach((img) => {
+      if (img.closest("a")) return;
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        if (!box || !boxImg) return;
+        boxImg.src = img.currentSrc || img.src;
+        boxImg.alt = img.alt;
+        box.classList.remove("hidden");
+        box.classList.add("flex");
+      });
+    });
+    box?.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        close();
+        setOpen(false);
+      }
+    }, { signal });
+  }
+  document.addEventListener("astro:page-load", initCaseStudy);
+</script>

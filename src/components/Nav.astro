@@ -15,7 +15,7 @@ const links = [
     class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between relative"
   >
     <a
-      href="#"
+      href="/"
       class="text-lg font-semibold text-text-primary hover:text-accent transition-colors"
     >
       Liam Sheehan
@@ -24,7 +24,7 @@ const links = [
       {
         links.map((link) => (
           <a
-            href={link.href}
+            href={link.href.startsWith("#") ? "/" + link.href : link.href}
             class="text-text-secondary hover:text-text-primary transition-colors"
           >
             {link.label}

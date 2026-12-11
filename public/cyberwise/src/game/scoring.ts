@@ -25,10 +25,10 @@ export const getScoreCategory = (score: number): string => {
 };
 
 export const getScoreColor = (score: number): string => {
-  if (score >= 80) return '#22c55e';
-  if (score >= 60) return '#3b82f6';
-  if (score >= 40) return '#eab308';
-  return '#ef4444';
+  if (score >= 80) return '#3F8A6E';
+  if (score >= 60) return '#D4A34A';
+  if (score >= 40) return '#E07B45';
+  return '#CC5959';
 };
 
 export const getTrustLabel = (trust: number): string => {

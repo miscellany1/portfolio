@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} | Liam Sheehan`} description={project.hook} bodyClass="overflow-hidden">
+  <div class="flex flex-col h-dvh bg-surface-dark">
+    <header class="flex items-center justify-between gap-3 h-14 px-3 sm:px-5 bg-surface-dark border-b border-white/10 text-sm shrink-0">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-gray-300 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6" /></svg>
+          <span class="hidden sm:inline">Portfolio</span>
+        </a>
+        <span class="w-px h-5 bg-white/15 shrink-0"></span>
+        <div class="min-w-0 flex items-baseline gap-2">
+          <h1 class="font-serif text-lg text-white truncate" transition:name={`title-${project.slug}`}>{project.title}</h1>
+          <span class="hidden md:inline text-gray-400 truncate">{project.subtitle}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        {project.caseStudyUrl && (
+          <a
+            href={project.caseStudyUrl}
+            class="px-3 py-1.5 rounded-md text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            {project.caseStudyLabel ?? "Case Study"}
+          </a>
+        )}
+        <a
+          href={project.demoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+          title="Open in a new tab"
+          aria-label="Open in a new tab"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" /></svg>
+          <span class="hidden sm:inline">Full screen</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="relative flex-1 min-h-0" data-player>
+      <div class="absolute inset-0 flex items-center justify-center text-gray-400 text-sm" data-player-loading>
+        <span class="inline-flex items-center gap-3">
+          <span class="w-4 h-4 rounded-full border-2 border-gray-500 border-t-accent-gold animate-spin"></span>
+          Loading {project.title}
+        </span>
+      </div>
+      <iframe
+        src={project.demoUrl}
+        title={project.title}
+        class="absolute inset-0 w-full h-full border-0 bg-white opacity-0 transition-opacity duration-500"
+        allow="autoplay; fullscreen; clipboard-write"
+        allowfullscreen
+        data-player-frame
+      ></iframe>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  function initPlayer() {
+    const frame = document.querySelector<HTMLIFrameElement>("[data-player-frame]");
+    const loading = document.querySelector<HTMLElement>("[data-player-loading]");
+    if (!frame) return;
+    const reveal = () => {
+      frame.classList.remove("opacity-0");
+      loading?.remove();
+    };
+    frame.addEventListener("load", reveal, { once: true });
+    setTimeout(reveal, 6000);
+  }
+  document.addEventListener("astro:page-load", initPlayer);
+</script>

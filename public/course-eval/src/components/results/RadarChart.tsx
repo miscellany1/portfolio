@@ -89,10 +89,10 @@ export function RadarChart() {
   });
 
   return (
-    <div className="flex justify-center" data-print-light>
+    <div className="flex justify-center w-full" data-print-light>
       <svg
         viewBox="-115 -45 535 370"
-        className="w-full"
+        className="w-full max-w-xl"
       >
         {/* Grid */}
         {gridLines.map((points, i) => (

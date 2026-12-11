@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
 import SectionReveal from "../components/SectionReveal.tsx";
 
 type Rating = 1 | 2 | 3 | 4;
@@ -140,7 +141,7 @@ const tier =
           <span class="font-mono text-sm tracking-wider text-accent-gold uppercase">Case Study</span>
           <span class="w-12 h-px bg-accent-gold/50"></span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-4 leading-tight">
+        <h1 transition:name="title-courseeval" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-4 leading-tight">
           CourseEval in Practice: Auditing My Own Course
         </h1>
         <p class="text-text-secondary text-base sm:text-lg max-w-3xl leading-relaxed mb-10">
@@ -334,4 +335,5 @@ const tier =
   </main>
 
   <CaseStudyFooter />
+  <CaseStudyEnhance />
 </BaseLayout>

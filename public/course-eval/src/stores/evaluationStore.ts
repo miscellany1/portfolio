@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { type RatingValue, categories } from "../data/framework";
+import type { EvaluationSnapshot } from "../data/example";
 
 interface EvaluationState {
   courseName: string;
@@ -14,6 +15,7 @@ interface EvaluationState {
   setRating: (criterionId: string, value: RatingValue) => void;
   setNote: (criterionId: string, note: string) => void;
   resetEvaluation: () => void;
+  loadEvaluation: (snapshot: EvaluationSnapshot) => void;
 
   // Computed helpers
   getRatedCount: () => number;
@@ -59,6 +61,15 @@ export const useEvaluationStore = create<EvaluationState>()(
         set({
           ...initialState,
           date: new Date().toISOString().split("T")[0],
+        }),
+
+      loadEvaluation: (snapshot) =>
+        set({
+          courseName: snapshot.courseName,
+          evaluatorName: snapshot.evaluatorName,
+          date: snapshot.date,
+          ratings: { ...snapshot.ratings },
+          notes: { ...snapshot.notes },
         }),
 
       getRatedCount: () => {

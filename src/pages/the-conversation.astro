@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
+import PullQuote from "../components/PullQuote.astro";
 import SectionReveal from "../components/SectionReveal.tsx";
 
 const imgBase = "/the-conversation/process_images";
@@ -24,7 +26,7 @@ const imgBase = "/the-conversation/process_images";
       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30"></div>
       <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-12 pt-32 w-full">
         <a href="/" class="inline-block text-sm text-gray-300 hover:text-white mb-6 transition-colors">&larr; Back to Portfolio</a>
-        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white mb-4 leading-tight">
+        <h1 transition:name="title-the-conversation" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white mb-4 leading-tight">
           The Conversation: Building a Branching Scenario from Concept to Deploy in One Day
         </h1>
         <p class="text-gray-300 text-base sm:text-lg max-w-3xl leading-relaxed mb-10">
@@ -89,6 +91,8 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
       </div>
     </section>
+
+    <PullQuote quote="Real conversations don't have game-over screens." />
 
     <!-- Section 2: Instructional Design Approach -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
@@ -520,4 +524,5 @@ const imgBase = "/the-conversation/process_images";
   </main>
 
   <CaseStudyFooter />
+  <CaseStudyEnhance />
 </BaseLayout>

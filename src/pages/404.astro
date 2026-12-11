@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="Off the map | Liam Sheehan">
+  <Nav />
+  <main class="min-h-[70vh] flex items-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center py-24">
+      <p class="font-mono text-sm tracking-widest text-accent-gold uppercase mb-6">Error 404 &middot; Area not found</p>
+      <h1 class="font-serif text-5xl sm:text-7xl text-text-primary mb-6">You've wandered off the map.</h1>
+      <p class="text-lg text-text-secondary max-w-xl mx-auto mb-10">
+        This level hasn't been built yet. Your progress is saved, and the way back is right here.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg shadow-sm transition-colors">
+          Return to start
+        </a>
+        <a href="/#projects" class="inline-flex items-center gap-2 px-6 py-3 border border-border-subtle hover:border-text-primary/40 text-text-primary font-medium rounded-lg transition-colors">
+          Choose a level
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

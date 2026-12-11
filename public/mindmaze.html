@@ -8,7 +8,7 @@
 </style>
 </head>
 <body>
-<div id="mm-frame"><span><b>MINDMAZE</b><span class="mm-ctx">A cognitive bias adventure built in Twine for a university philosophy course. The &ldquo;Tome of Knowledge&rdquo; refers to the course reading.</span></span><a href="/">&larr; Portfolio</a></div>
+<div id="mm-frame"><span><b>MINDMAZE</b><span class="mm-ctx">A cognitive bias adventure built in Twine for a university philosophy course. The &ldquo;Tome of Knowledge&rdquo; refers to the course reading.</span></span><a href="/" target="_top">&larr; Portfolio</a></div>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Critical Thinking Text Adventure.</tw-noscript></noscript></tw-story>
 <tw-storydata name="Critical Thinking Text Adventure" startnode="1" creator="Twine" creator-version="2.8.1" format="Harlowe" format-version="3.3.8" ifid="62D06D0D-3739-4759-A7C6-7EC23910074B" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">
 @font-face{font-family:'Cinzel';font-weight:500;font-style:normal;font-display:swap;src:url(/fonts/cinzel-latin-500-normal.woff2) format('woff2')}
@@ -30,8 +30,85 @@ tw-icon:hover{opacity:1}
 #mm-frame{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1.2rem;background:rgba(20,17,13,.94);border-bottom:1px solid #4d3d27;font-family:'Cormorant Garamond',Georgia,serif;color:#b8a888;font-size:1rem}
 #mm-frame b{font-family:'Cinzel',serif;color:#e6b35a;font-weight:700;letter-spacing:.06em;margin-right:.6rem}
 #mm-frame a{color:#e6b35a;text-decoration:none;white-space:nowrap;font-family:'Cinzel',serif;font-size:.85rem}
-@media (max-width:640px){tw-story{font-size:1.15rem;padding:6.5rem 1rem 3rem}tw-passage{padding:1.6rem 1.3rem}#mm-frame{font-size:.85rem}#mm-frame .mm-ctx{display:none}tw-sidebar{display:none !important}tw-passage::first-letter{font-size:2.2em}}
-</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Intro: The Mind Maze" tags="" position="550,250" size="100,100">Welcome, adventurer, to the Mind Maze. Completing this journey will yield a grand reward- the ability to differentiate between different cognitive biases introduced in the Hanscomb&#39;s Tome of Knowledge that accompanies this course. The maze is complex and labyrinthine, nuanced and unforgiving. You must use your sharpest critical thinking faculties to find success. Are you ready to challenge your mind and uncover the hidden biases that shape our thoughts and decisions?
+
+tw-hook[name="mmname"]{display:none}
+#mm-progress{position:fixed;left:50%;transform:translateX(-50%);top:3.6rem;z-index:90;display:flex;align-items:center;gap:.7rem;padding:.4rem .9rem;border-radius:999px;background:rgba(20,17,13,.9);border:1px solid #4d3d27;font-family:'Cinzel',serif;font-size:.8rem;letter-spacing:.08em;color:#b8a888;transition:opacity .3s}
+#mm-progress .pips{display:flex;gap:.35rem}
+#mm-progress .pip{width:.6rem;height:.6rem;border-radius:50%;border:1px solid #6b5536;background:transparent;transition:all .3s}
+#mm-progress .pip.done{background:#e6b35a;border-color:#e6b35a}
+#mm-progress .pip.now{border-color:#e6b35a;box-shadow:0 0 0 3px rgba(230,179,90,.18)}
+#mm-progress.hide{opacity:0;pointer-events:none}
+tw-story{padding-top:7rem}
+.mm-embedded #mm-frame{display:none}
+.mm-embedded #mm-progress{top:1rem}
+.mm-embedded tw-story{padding-top:4.5rem}
+.mm-recap{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid #4d3d27}
+.mm-recap h3{font-family:'Cinzel',serif;color:#e6b35a;font-size:1rem;letter-spacing:.1em;margin:0 0 .9rem}
+.mm-recap ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mm-recap li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem .8rem;border:1px solid rgba(107,85,54,.6);border-radius:4px;font-size:1.05rem}
+.mm-recap li span:last-child{font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.06em;color:#b8a888;white-space:nowrap;align-self:center}
+.mm-recap li.first span:last-child{color:#e6b35a}
+.mm-recap .mm-score{margin-top:1rem;font-style:italic;color:#b8a888}
+.mm-recap .mm-again{margin-top:1.2rem}
+
+@media (max-width:640px){#mm-progress{top:3.3rem;font-size:.7rem}tw-story{font-size:1.15rem;padding:6.5rem 1rem 3rem}tw-passage{padding:1.6rem 1.3rem}#mm-frame{font-size:.85rem}#mm-frame .mm-ctx{display:none}tw-sidebar{display:none !important}tw-passage::first-letter{font-size:2.2em}}
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">
+(function(){
+  if (window.self !== window.top) document.documentElement.classList.add('mm-embedded');
+  var STAGES = [
+    {bias:'Confirmation Bias', q:["I'm ready. Send me to the maze!","Move on","Listen in","Continue"], ok:['Confirmation Bias']},
+    {bias:'Social Proof', q:['Continue in the Mind Maze'], ok:['Social Proof']},
+    {bias:'Self-Serving Bias', q:['Continue Forward'], ok:['Self-Serving Bias']},
+    {bias:'Availability Heuristic', q:['Onward!'], ok:['Yes','No'], reflect:true},
+    {bias:'Cognitive Dissonance', q:['To the end of the market!'], ok:['Confront the contradiction'], wrong:['Embrace the decadence','Justify the indulgence']}
+  ];
+  var WRONG = ['Anchoring Bias',"Gambler's Fallacy",'Availability Heuristic','The Availability Heuristic'];
+  var state = {stage:-1, done:{}, misses:{}};
+  var bar = document.createElement('div'); bar.id='mm-progress'; bar.className='hide';
+  bar.innerHTML = '<span class="lbl"></span><span class="pips">' + STAGES.map(function(){return '<span class="pip"></span>';}).join('') + '</span>';
+  document.body.appendChild(bar);
+  function render(){
+    var pips = bar.querySelectorAll('.pip');
+    STAGES.forEach(function(st,i){ pips[i].className = 'pip' + (state.done[i] ? ' done' : (i===state.stage ? ' now' : '')); });
+    var n = Object.keys(state.done).length;
+    bar.querySelector('.lbl').textContent = n === STAGES.length ? 'Maze complete' : 'Bias ' + Math.max(1, state.stage+1) + ' of ' + STAGES.length;
+    bar.classList.toggle('hide', state.stage < 0);
+  }
+  function recap(passage){
+    if (passage.querySelector('.mm-recap')) return;
+    var firstTry = 0, graded = 0;
+    var items = STAGES.map(function(st,i){
+      var m = state.misses[i] || 0, label, cls = '';
+      if (st.reflect) { label = 'Reflected'; }
+      else { graded++; if (m === 0) { label = 'First try'; cls = 'first'; firstTry++; } else { label = m + (m === 1 ? ' retry' : ' retries'); } }
+      return '<li class="' + cls + '"><span>' + st.bias + '</span><span>' + label + '</span></li>';
+    }).join('');
+    var div = document.createElement('div'); div.className = 'mm-recap';
+    div.innerHTML = '<h3>YOUR JOURNEY</h3><ul>' + items + '</ul><p class="mm-score">You identified ' + firstTry + ' of ' + graded + ' biases on the first try.</p>' +
+      '<a class="mm-again enchantment-link" href="#" role="button">Walk the maze again</a>';
+    div.querySelector('.mm-again').addEventListener('click', function(e){ e.preventDefault(); try { sessionStorage.clear(); } catch(_){} location.reload(); });
+    passage.appendChild(div);
+  }
+  function onPassage(){
+    var hook = document.querySelector('tw-hook[name="mmname"]');
+    var passage = document.querySelector('tw-passage');
+    if (!hook || !passage) return;
+    var name = hook.textContent.trim();
+    if (passage.dataset.mmSeen === name) return;
+    passage.dataset.mmSeen = name;
+    STAGES.forEach(function(st,i){
+      if (st.q.indexOf(name) > -1 && !state.done[i]) state.stage = i;
+      if (st.ok.indexOf(name) > -1) { state.done[i] = true; state.stage = i; }
+      if (st.wrong && st.wrong.indexOf(name) > -1) state.misses[i] = (state.misses[i]||0) + 1;
+    });
+    if (WRONG.indexOf(name) > -1 && state.stage > -1) state.misses[state.stage] = (state.misses[state.stage]||0) + 1;
+    if (name === 'Finish up') { STAGES.forEach(function(_,i){ state.done[i] = true; }); recap(passage); }
+    render();
+  }
+  new MutationObserver(onPassage).observe(document.documentElement, {childList:true, subtree:true});
+  onPassage();
+})();
+</script><tw-passagedata pid="1" name="Intro: The Mind Maze" tags="" position="550,250" size="100,100">Welcome, adventurer, to the Mind Maze. Completing this journey will yield a grand reward- the ability to differentiate between different cognitive biases introduced in the Hanscomb&#39;s Tome of Knowledge that accompanies this course. The maze is complex and labyrinthine, nuanced and unforgiving. You must use your sharpest critical thinking faculties to find success. Are you ready to challenge your mind and uncover the hidden biases that shape our thoughts and decisions?
 
 [[I&#39;m ready. Send me to the maze!]]
 
@@ -167,7 +244,7 @@ As you confront the contradiction, you may uncover deeper insights into your bel
 
 [[Finish up]] </tw-passagedata><tw-passagedata pid="24" name="Finish up" tags="" position="612.5,1875" size="100,100">You emerge from the maze, victorious over the various challenges you encountered. Your reward is an increased awareness of the pitfalls of cognitive biases. 
 
-Through this experience, you learned about confirmation bias, self-serving bias, cognitive dissonance, availability heuristic, and social proof. Great job!</tw-passagedata></tw-storydata>
+Through this experience, you learned about confirmation bias, self-serving bias, cognitive dissonance, availability heuristic, and social proof. Great job!</tw-passagedata><tw-passagedata pid="25" name="mm-header" tags="header" position="900,100" size="100,100">|mmname&gt;[(print: (passage:)&#39;s name)]</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim

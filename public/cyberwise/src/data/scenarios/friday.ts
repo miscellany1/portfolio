@@ -28,7 +28,7 @@ export const fridayScenario: Scenario = {
                 to: 'you@company.com',
                 subject: 'CRITICAL: Anomalous Data Exfiltration Detected - custdb-prod-01',
                 body: 'Priority: CRITICAL\n\nTimestamp: 2025-06-13 02:14:00 UTC - 05:03:00 UTC\nSource: custdb-prod-01 (10.0.12.45)\nDestination: 203.0.113.77 (unregistered external IP)\nVolume: 12.4 GB outbound\n\nDetails:\n- 47 SELECT * queries against `customers` table (columns: name, email, ssn_encrypted, payment_token)\n- Queries originated from service account `svc_reporting` which has not been used since 2024-11-01\n- No corresponding scheduled ETL or reporting jobs found\n- Firewall egress rule match: allow-all (legacy rule, flagged for removal in Q1 audit)\n\nRecommended Action: Investigate immediately. This pattern is consistent with credential compromise and data exfiltration.\n\nSIEM Reference: INC-2025-0613-0042',
-                timestamp: '2025-06-13T06:15:00Z',
+                timestamp: '6:15 AM',
               },
             ],
           },
@@ -210,25 +210,25 @@ export const fridayScenario: Scenario = {
                 sender: 'Maria Chen (DevOps Lead)',
                 message:
                   'Hey, I noticed the svc_reporting account got disabled and a firewall rule changed. Our monitoring dashboards are showing the changes. What is going on?',
-                timestamp: '2025-06-13T08:22:00Z',
+                timestamp: '8:22 AM',
               },
               {
                 sender: 'Jake Powell (Junior Developer)',
                 message:
                   'Is the customer DB down? I am getting connection warnings on the reporting microservice.',
-                timestamp: '2025-06-13T08:24:00Z',
+                timestamp: '8:24 AM',
               },
               {
                 sender: 'Aisha Rahman (Privacy Officer)',
                 message:
                   'I heard there might be a data incident. If customer PII is involved, we have regulatory notification obligations. Please loop me in ASAP.',
-                timestamp: '2025-06-13T08:27:00Z',
+                timestamp: '8:27 AM',
               },
               {
                 sender: 'Tom Bradley (CISO)',
                 message:
                   'I have seen the incident ticket. Let us get the IR team assembled. What is the current status and what do you need?',
-                timestamp: '2025-06-13T08:30:00Z',
+                timestamp: '8:30 AM',
               },
             ],
           },
@@ -398,13 +398,13 @@ export const fridayScenario: Scenario = {
                     sender: 'Maria Chen (DevOps Lead)',
                     message:
                       'We have 23 other service accounts in production. Given that svc_reporting was compromised, should we disable all of them as a precaution? That would break several critical integrations.',
-                    timestamp: '2025-06-13T09:15:00Z',
+                    timestamp: '9:15 AM',
                   },
                   {
                     sender: 'Tom Bradley (CISO)',
                     message:
                       'I wish we had the forensic image to analyze the attack vector more thoroughly. Let us work with what we have. What is your recommendation for scoping the rest of the environment?',
-                    timestamp: '2025-06-13T09:18:00Z',
+                    timestamp: '9:18 AM',
                   },
                 ],
               },
@@ -489,7 +489,7 @@ export const fridayScenario: Scenario = {
                     to: 'incident-response@company.com',
                     subject: 'Forensic Analysis Complete - INC-2025-0613-0042',
                     body: 'Summary of Findings:\n\n1. Attack Vector: Credential stuffing using credentials from HRConnect platform breach (March 2025 dark web dump)\n2. Entry Point: svc_reporting account - password unchanged since November 2024\n3. Attacker Origin: VPN exit node 203.0.113.77, traced to commercial VPN provider (Eastern European exit)\n4. Data Accessed: 52,347 customer records (name, email, encrypted SSN, payment token)\n5. Encryption Keys: NOT accessed - stored in separate HSM, no access attempts detected\n6. Dwell Time: Single session, 02:14 - 05:03 UTC (2 hours 49 minutes)\n7. Lateral Movement: None detected\n8. Additional Indicators: No persistence mechanisms, no malware deployed\n\nAssessment: Opportunistic smash-and-grab attack, not an APT. Attacker likely automated credential testing against multiple targets from the HRConnect dump.',
-                    timestamp: '2025-06-13T14:00:00Z',
+                    timestamp: '2:00 PM',
                   },
                 ],
               },

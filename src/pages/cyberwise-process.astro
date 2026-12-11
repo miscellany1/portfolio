@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
+import PullQuote from "../components/PullQuote.astro";
 import SectionReveal from "../components/SectionReveal.tsx";
 ---
 
@@ -23,7 +25,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
           <span class="font-mono text-sm tracking-wider text-accent-gold uppercase">Case Study</span>
           <span class="w-12 h-px bg-accent-gold/50"></span>
         </div>
-        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-4 leading-tight">
+        <h1 transition:name="title-cyberwise" class="font-serif text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-4 leading-tight">
           CyberWise: Building a Gamified Cybersecurity Training from Scratch
         </h1>
         <p class="text-text-secondary text-base sm:text-lg max-w-3xl leading-relaxed mb-10">
@@ -81,6 +83,8 @@ import SectionReveal from "../components/SectionReveal.tsx";
         </SectionReveal>
       </div>
     </section>
+
+    <PullQuote quote="Game design isn't a novelty layer you add on top of training. It's a design discipline." />
 
     <!-- Section 2: Instructional Design Approach -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
@@ -489,4 +493,5 @@ import SectionReveal from "../components/SectionReveal.tsx";
   </main>
 
   <CaseStudyFooter />
+  <CaseStudyEnhance />
 </BaseLayout>
