@@ -1,6 +1,45 @@
 import { motion } from "framer-motion";
 import type { Project } from "../data/projects";
 
+const ExternalIcon = () => (
+  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+    />
+  </svg>
+);
+
+const ChevronIcon = () => (
+  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+  </svg>
+);
+
+function Thumbnail({ project, className }: { project: Project; className: string }) {
+  if (!project.image) return null;
+  return (
+    <a
+      href={project.demoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      className={`block overflow-hidden ${className}`}
+    >
+      <img
+        src={project.image}
+        alt=""
+        loading="lazy"
+        width={960}
+        height={600}
+        className="w-full aspect-[16/10] object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+      />
+    </a>
+  );
+}
+
 export default function ProjectCard({
   project,
   index,
@@ -10,25 +49,14 @@ export default function ProjectCard({
   index: number;
   featured?: boolean;
 }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.4, delay: index * 0.15 }}
-      className={
-        featured
-          ? "flex flex-col h-full bg-surface-raised border border-accent-gold/30 rounded-xl p-8 sm:p-10 hover:border-accent-gold/50 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md relative overflow-hidden"
-          : "flex flex-col h-full bg-surface-raised border border-border-subtle rounded-xl p-5 sm:p-6 hover:border-accent/30 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md"
-      }
-    >
-      {featured && (
-        <span className="absolute top-4 right-4 sm:top-6 sm:right-6 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider bg-accent-gold/10 text-accent-gold border border-accent-gold/20 rounded-full">
-          Featured
-        </span>
-      )}
-
+  const header = (
+    <>
       <div className="mb-4">
+        {featured && (
+          <span className="inline-block mb-3 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider bg-accent-gold/10 text-accent-gold border border-accent-gold/20 rounded-full">
+            Featured
+          </span>
+        )}
         <h3
           className={
             featured
@@ -48,16 +76,47 @@ export default function ProjectCard({
           {project.subtitle}
         </p>
       </div>
-
       <p
         className={
           featured
-            ? "text-text-secondary leading-relaxed mb-6 sm:text-lg sm:leading-relaxed max-w-2xl"
+            ? "text-text-secondary leading-relaxed mb-6 sm:text-lg sm:leading-relaxed"
             : "text-text-secondary leading-relaxed mb-6"
         }
       >
         {project.description}
       </p>
+    </>
+  );
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.4, delay: index * 0.15 }}
+      className={
+        featured
+          ? "flex flex-col h-full bg-surface-raised border border-accent-gold/30 rounded-xl p-8 sm:p-10 hover:border-accent-gold/50 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md"
+          : "flex flex-col h-full bg-surface-raised border border-border-subtle rounded-xl p-5 sm:p-6 hover:border-accent/30 transition-all hover:-translate-y-1 shadow-sm hover:shadow-md"
+      }
+    >
+      {featured ? (
+        <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_42%] lg:gap-10 lg:items-start">
+          <div>{header}</div>
+          <Thumbnail
+            project={project}
+            className="order-first lg:order-last mb-6 lg:mb-0 rounded-lg border border-border-subtle shadow-sm"
+          />
+        </div>
+      ) : (
+        <>
+          <Thumbnail
+            project={project}
+            className="-mx-5 -mt-5 sm:-mx-6 sm:-mt-6 mb-5 rounded-t-xl border-b border-border-subtle"
+          />
+          {header}
+        </>
+      )}
 
       <div className={featured ? "sm:flex sm:gap-10 mb-6" : "mb-6"}>
         <div className={featured ? "mb-6 sm:mb-0" : ""}>
@@ -74,11 +133,7 @@ export default function ProjectCard({
                   stroke="currentColor"
                   strokeWidth={2}
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
                 <span className="text-text-primary">{skill}</span>
               </li>
@@ -121,19 +176,7 @@ export default function ProjectCard({
           }
         >
           {project.linkLabel ?? "View Project"}
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            />
-          </svg>
+          <ExternalIcon />
         </a>
         {project.caseStudyUrl && (
           <a
@@ -144,20 +187,8 @@ export default function ProjectCard({
                 : "inline-flex items-center gap-2 px-5 py-2.5 border border-border-subtle hover:border-accent text-text-secondary hover:text-text-primary text-sm font-medium rounded-lg transition-colors"
             }
           >
-            View Process
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
+            {project.caseStudyLabel ?? "View Process"}
+            <ChevronIcon />
           </a>
         )}
       </div>

@@ -67,7 +67,7 @@ export const ScenarioPage = () => {
             {scenario.title}
           </motion.h1>
           <p className="text-sm text-text-secondary">
-            {scenario.dayLabel} — Step {stepNumber} of {totalSteps} — {scenario.bloomsLevel}
+            {scenario.dayLabel} - Step {stepNumber} of {totalSteps} - {scenario.bloomsLevel}
           </p>
         </div>
         <div className="flex items-center gap-6">

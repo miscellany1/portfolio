@@ -23,7 +23,7 @@ You've been invited to join NovaTech's Security Ambassador program, where you'll
 
 Your manager scheduled a brief follow-up meeting. "You've got good instincts," they said, "but there are some areas where additional training would be beneficial. I'm signing you up for our advanced security awareness course next month."
 
-It's clear you care about doing the right thing — with a bit more practice, you'll be a security-conscious team member.`,
+It's clear you care about doing the right thing - with a bit more practice, you'll be a security-conscious team member.`,
     outcome: 'Survived the week with some stumbles. Enrolled in additional security training.',
     trustPenaltyNarrative: `While your security decisions were middling, the real concern was the erosion of trust among your colleagues. Multiple team members flagged concerns about your judgment to management. You've been placed on a performance improvement plan that addresses both security awareness and professional conduct.`,
   },

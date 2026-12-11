@@ -21,7 +21,7 @@ export const learningObjectives: LearningObjective[] = [
     bloomsVerb: 'Explain',
     objective: 'Explain how social engineering attacks exploit human psychology.',
     description:
-      'Learners will understand the tactics used in social engineering — authority, urgency, reciprocity, and trust — and explain why these techniques are effective.',
+      'Learners will understand the tactics used in social engineering - authority, urgency, reciprocity, and trust - and explain why these techniques are effective.',
   },
   {
     day: 'Wednesday',

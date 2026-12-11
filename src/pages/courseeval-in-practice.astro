@@ -1,0 +1,337 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseStudyNav from "../components/CaseStudyNav.astro";
+import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import SectionReveal from "../components/SectionReveal.tsx";
+
+type Rating = 1 | 2 | 3 | 4;
+const labels: Record<Rating, string> = {
+  1: "Does Not Meet",
+  2: "Partially Meets",
+  3: "Meets",
+  4: "Exceeds",
+};
+const pill: Record<Rating, string> = {
+  1: "bg-red-100 text-red-700 border-red-200",
+  2: "bg-amber-100 text-amber-800 border-amber-200",
+  3: "bg-sky-100 text-sky-800 border-sky-200",
+  4: "bg-emerald-100 text-emerald-800 border-emerald-200",
+};
+
+const evaluation: {
+  category: string;
+  criteria: { name: string; score: Rating; note: string }[];
+}[] = [
+  {
+    category: "Content Alignment and Structure",
+    criteria: [
+      {
+        name: "Categorization",
+        score: 3,
+        note: "Eight focused lessons, each on one teaching practice. The order works, though the outcomes lesson would be a stronger opener, since everything after it should trace back to outcomes.",
+      },
+      {
+        name: "Objective Alignment",
+        score: 2,
+        note: "The course never states its own learning objectives. A course with a full lesson on writing measurable outcomes should model them up front.",
+      },
+      {
+        name: "Content Accuracy",
+        score: 3,
+        note: "Guidance is sound and practical. One typo slipped through, and the Classic vs. New Quizzes section is time-sensitive and needs a review date.",
+      },
+    ],
+  },
+  {
+    category: "Instructional Design Quality",
+    criteria: [
+      {
+        name: "Scaffolding and Sequencing",
+        score: 3,
+        note: "A consistent rhythm in every lesson: hook, scenario, best practices, knowledge check, bridge to the next lesson. Predictable in a good way for busy faculty.",
+      },
+      {
+        name: "Learner Engagement",
+        score: 3,
+        note: "Six of eight lessons open with a consequence-driven scenario, plus how-to videos and a copy-paste discussion prompt. The scenarios are single-decision, so they set up the problem more than they let faculty practice it.",
+      },
+      {
+        name: "Assessment Design",
+        score: 2,
+        note: "Knowledge checks are recall-level, with distractors that are easy to rule out (\"It makes the syllabus longer\"). None give feedback, even though the quiz lesson tells faculty not to stop at right or wrong.",
+      },
+    ],
+  },
+  {
+    category: "Learner Experience",
+    criteria: [
+      {
+        name: "Navigation and Usability",
+        score: 3,
+        note: "Clear lesson sidebar, progress tracking, and continue gates. Solid, but this is mostly Rise doing its job.",
+      },
+      {
+        name: "Accessibility",
+        score: 2,
+        note: "All 17 images have empty alt text, including instructional screenshots. The accessibility lesson tells faculty to always add alt text, so the course needs to practice what it teaches.",
+      },
+      {
+        name: "Visual Design and Consistency",
+        score: 3,
+        note: "Consistent theme and layouts throughout. A low-resolution logo used as a scenario backdrop is the weakest visual moment.",
+      },
+    ],
+  },
+  {
+    category: "Technical Quality",
+    criteria: [
+      {
+        name: "Media Quality",
+        score: 3,
+        note: "How-to videos are clear and short. They are third-party recordings, so their captions and upkeep sit outside the course's control.",
+      },
+      {
+        name: "Functionality and Interactivity",
+        score: 3,
+        note: "Every scenario, knowledge check, and embed works. Unused template scenes remain in the scenario source files and should be cleaned out.",
+      },
+    ],
+  },
+  {
+    category: "Standards and Compliance",
+    criteria: [
+      {
+        name: "Regulatory Compliance",
+        score: 2,
+        note: "References ADA and WCAG and points faculty to Ally, but research-backed claims (like low-stakes quizzing reducing test anxiety) carry no citations.",
+      },
+      {
+        name: "Style Guide Adherence",
+        score: 3,
+        note: "Voice is consistent, friendly, and direct. Punctuation is inconsistent in places, which a style pass would fix quickly.",
+      },
+    ],
+  },
+];
+
+const all = evaluation.flatMap((c) => c.criteria.map((x) => x.score));
+const overall = all.reduce((a, b) => a + b, 0) / all.length;
+const avg = (c: (typeof evaluation)[number]) =>
+  c.criteria.reduce((a, b) => a + b.score, 0) / c.criteria.length;
+const tier =
+  overall >= 3.5 ? "Exemplary" : overall >= 2.5 ? "Proficient" : overall >= 1.5 ? "Developing" : "Needs Significant Revision";
+---
+
+<BaseLayout
+  title="CourseEval in Practice | Liam Sheehan"
+  description="Running my own course evaluation framework against TeachReady, a Rise course I built, and turning the results into a revision plan."
+>
+  <CaseStudyNav />
+
+  <main>
+    <!-- Hero -->
+    <section class="relative bg-surface-overlay py-20 sm:py-28 border-b border-border-subtle">
+      <div class="absolute inset-0 opacity-[0.03]">
+        <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, var(--color-text-primary) 1px, transparent 0); background-size: 40px 40px;"></div>
+      </div>
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+        <a href="/" class="inline-block text-sm text-text-secondary hover:text-text-primary mb-6 transition-colors">&larr; Back to Portfolio</a>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="font-mono text-sm tracking-wider text-accent-gold uppercase">Case Study</span>
+          <span class="w-12 h-px bg-accent-gold/50"></span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-text-primary mb-4 leading-tight">
+          CourseEval in Practice: Auditing My Own Course
+        </h1>
+        <p class="text-text-secondary text-base sm:text-lg max-w-3xl leading-relaxed mb-10">
+          A rubric only proves its worth when it finds something. I ran CourseEval against TeachReady, a Rise course I built for university faculty, scored it honestly, and turned the results into a revision plan.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-surface-raised border border-border-subtle rounded-lg p-4 text-center shadow-sm">
+            <p class="text-xs text-text-secondary uppercase tracking-wider mb-1">Framework</p>
+            <p class="text-text-primary font-semibold text-sm">5 Categories, 13 Criteria</p>
+          </div>
+          <div class="bg-surface-raised border border-border-subtle rounded-lg p-4 text-center shadow-sm">
+            <p class="text-xs text-text-secondary uppercase tracking-wider mb-1">Course Reviewed</p>
+            <p class="text-text-primary font-semibold text-sm">TeachReady (Rise)</p>
+          </div>
+          <div class="bg-surface-raised border border-border-subtle rounded-lg p-4 text-center shadow-sm">
+            <p class="text-xs text-text-secondary uppercase tracking-wider mb-1">Overall Score</p>
+            <p class="text-text-primary font-semibold text-sm">{overall.toFixed(2)} / 4</p>
+          </div>
+          <div class="bg-surface-raised border border-border-subtle rounded-lg p-4 text-center shadow-sm">
+            <p class="text-xs text-text-secondary uppercase tracking-wider mb-1">Tier</p>
+            <p class="text-text-primary font-semibold text-sm">{tier}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Why Evaluate My Own Work</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
+            <p>
+              Most course reviews run on gut feel. Two reviewers look at the same module and come back with different verdicts, and neither can point to why. CourseEval exists to fix that: every criterion has a definition, every rating sits on the same four-point scale, and the output is a profile of strengths and gaps instead of a single thumbs up or down.
+            </p>
+            <p>
+              Building the tool was half the job. The other half is showing the framework does what it claims, which means pointing it at real work and reporting what it found. I picked my own course because it's the hardest test: I know every shortcut I took, and nobody wants to publish a mediocre score on their own portfolio. If the framework catches real problems in work I already considered finished, it earns its place.
+            </p>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Framework -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">How the Framework Scores</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Each criterion gets one of four ratings. Category scores and the overall score are plain averages, and the overall score maps to a tier so stakeholders get a fast read before digging into the detail.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
+            <div class="bg-surface-raised border border-border-subtle rounded-xl p-6">
+              <h4 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Rating Scale</h4>
+              <ul class="space-y-2 text-sm text-text-secondary">
+                {([4, 3, 2, 1] as Rating[]).map((r) => (
+                  <li class="flex items-center gap-3">
+                    <span class={`inline-block w-6 text-center font-semibold rounded border px-1 ${pill[r]}`}>{r}</span>
+                    {labels[r]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="bg-surface-raised border border-border-subtle rounded-xl p-6">
+              <h4 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Overall Tiers</h4>
+              <ul class="space-y-2 text-sm text-text-secondary">
+                <li><span class="text-accent-jade font-semibold">Exemplary:</span> 3.5 and up</li>
+                <li><span class="text-accent font-semibold">Proficient:</span> 2.5 to 3.49</li>
+                <li><span class="text-amber-600 font-semibold">Developing:</span> 1.5 to 2.49</li>
+                <li><span class="text-red-600 font-semibold">Needs Significant Revision:</span> below 1.5</li>
+              </ul>
+            </div>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Evaluation</h2>
+          <p class="text-text-secondary leading-relaxed mb-10 max-w-3xl">
+            TeachReady landed at <strong class="text-text-primary">{overall.toFixed(2)}, Proficient</strong>. Nothing scored below Partially Meets, and nothing reached Exceeds. That's an honest picture of a solid course built fast: the structure and delivery hold up, and the gaps cluster in the places that take the most deliberate effort.
+          </p>
+          <div class="space-y-8">
+            {evaluation.map((cat) => (
+              <div class="bg-surface-raised border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+                <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-border-subtle bg-surface-overlay/60">
+                  <h3 class="font-semibold text-text-primary">{cat.category}</h3>
+                  <span class="font-mono text-sm text-text-secondary whitespace-nowrap">{avg(cat).toFixed(2)} avg</span>
+                </div>
+                <ul class="divide-y divide-border-subtle">
+                  {cat.criteria.map((c) => (
+                    <li class="px-6 py-5 sm:flex sm:gap-6">
+                      <div class="sm:w-56 shrink-0 mb-2 sm:mb-0">
+                        <p class="text-text-primary font-medium text-sm mb-2">{c.name}</p>
+                        <span class={`inline-block text-xs font-semibold border rounded-full px-2.5 py-0.5 ${pill[c.score]}`}>
+                          {c.score} &middot; {labels[c.score]}
+                        </span>
+                      </div>
+                      <p class="text-sm text-text-secondary leading-relaxed">{c.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Pattern -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Pattern the Framework Surfaced</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
+            <p>
+              Scored one at a time, the low ratings look like unrelated misses. Side by side, they tell one story: <strong class="text-text-primary">TeachReady teaches practices it doesn't model.</strong> It has a lesson on measurable outcomes but states none of its own. It tells faculty to always add alt text, and every image ships without it. It tells them to give meaningful quiz feedback, and its knowledge checks give none.
+            </p>
+            <p>
+              For a faculty audience, that matters more than any single defect. Instructors learn as much from how a course is built as from what it says, and a course that skips its own advice quietly signals that the advice is optional. This is exactly the kind of finding a structured rubric is for. It's easy to miss in a walkthrough and obvious once every criterion is scored on the same scale.
+            </p>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Revision plan -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Revision Plan</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Prioritized by impact against effort. The first three fixes close the model-what-you-teach gap and would move the course toward Exemplary on their own.
+          </p>
+          <ol class="space-y-4 max-w-3xl">
+            {[
+              ["State objectives up front", "Add three to four measurable course objectives on the opening screen and a one-line objective at the top of each lesson, written to the standard the outcomes lesson teaches."],
+              ["Add alt text to every instructional image", "Describe what each screenshot shows and why it matters. Mark the purely decorative images as decorative."],
+              ["Give every knowledge check real feedback", "Explain why the right answer works and why each distractor doesn't, and rewrite distractors to reflect real misconceptions faculty hold."],
+              ["Deepen the scenarios", "Extend each scenario to two or three decisions so faculty practice the skill instead of just seeing the problem."],
+              ["Cite the research", "Add short source notes for claims about low-stakes quizzing, chunking, and video discussions, and a review date on the Canvas quiz guidance."],
+              ["Run a style and asset pass", "Fix punctuation and the remaining typo, swap the low-resolution backdrop, and clear unused template scenes from the source."],
+            ].map(([title, body], i) => (
+              <li class="flex gap-4 bg-surface-raised border border-border-subtle rounded-xl p-5 shadow-sm">
+                <span class="shrink-0 w-8 h-8 rounded-full bg-accent text-white font-semibold flex items-center justify-center text-sm">{i + 1}</span>
+                <div>
+                  <p class="text-text-primary font-medium mb-1">{title}</p>
+                  <p class="text-sm text-text-secondary leading-relaxed">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- What it says about the framework -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What This Taught Me About the Framework</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
+            <p>
+              The framework did its job: it found real, fixable problems in a course I'd already shipped, and it explained them in terms a stakeholder could act on. It also showed me where it can improve. Navigation scored well largely because Rise handles it, which tells me the framework should separate what the designer built from what the authoring tool provides. And the most useful insight came from comparing criteria against each other, so a future version should flag cross-criterion patterns automatically instead of leaving that to the reviewer.
+            </p>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 sm:py-20 bg-surface text-center">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">See Both Sides</h2>
+          <p class="text-text-secondary mb-8 max-w-xl mx-auto">Walk through the framework yourself, or open the course it evaluated and check my scores.</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="/course-eval/dist/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors text-lg">
+              Try CourseEval
+            </a>
+            <a href="/teachready/launch.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 border border-border-subtle hover:border-accent text-text-primary font-semibold rounded-lg transition-colors text-lg">
+              Open TeachReady
+            </a>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+  </main>
+
+  <CaseStudyFooter />
+</BaseLayout>

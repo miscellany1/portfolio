@@ -6,7 +6,7 @@ import { Card } from '../components/common/Card.tsx';
 const sections = [
   {
     title: 'Design Rationale',
-    content: `Cyberwise uses a branching scenario simulation model — an evidence-based approach where learners make decisions in realistic contexts and receive immediate, specific feedback. This design pattern is well-supported by research in situated cognition and experiential learning.`,
+    content: `Cyberwise uses a branching scenario simulation model - an evidence-based approach where learners make decisions in realistic contexts and receive immediate, specific feedback. This design pattern is well-supported by research in situated cognition and experiential learning.`,
   },
   {
     title: 'Bloom\'s Taxonomy Integration',
@@ -14,7 +14,7 @@ const sections = [
   },
   {
     title: 'Gamification Framework',
-    content: `The game mechanics — Security Score, Trust Level, Achievements, and multiple endings — leverage intrinsic motivation through competence feedback, autonomy in decision-making, and narrative engagement. The scoring system provides both formative assessment (per-choice feedback) and summative assessment (final report card).`,
+    content: `The game mechanics - Security Score, Trust Level, Achievements, and multiple endings - leverage intrinsic motivation through competence feedback, autonomy in decision-making, and narrative engagement. The scoring system provides both formative assessment (per-choice feedback) and summative assessment (final report card).`,
   },
   {
     title: 'Feedback Design',
@@ -22,7 +22,7 @@ const sections = [
   },
   {
     title: 'Technical Implementation',
-    content: `Built with React, TypeScript, Tailwind CSS, Framer Motion, and Zustand. The architecture separates pure game data and logic from UI components, making content easy to update without touching code. State persists to localStorage for session continuity. Fully static — no backend required.`,
+    content: `Built with React, TypeScript, Tailwind CSS, Framer Motion, and Zustand. The architecture separates pure game data and logic from UI components, making content easy to update without touching code. State persists to localStorage for session continuity. Fully static - no backend required.`,
   },
 ];
 

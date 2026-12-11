@@ -38,7 +38,7 @@ export const evaluateAchievements = (
   }
 
   // Perfect Day: ALL choices in a completed day were optimal
-  // Group by day — only consider days with 4+ choices (a full day)
+  // Group by day - only consider days with 4+ choices (a full day)
   if (shouldUnlock('perfect_day')) {
     const dayChoices = new Map<DayId, ChoiceRecord[]>();
     for (const choice of choiceHistory) {

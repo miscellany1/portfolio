@@ -26,8 +26,8 @@ export const fridayScenario: Scenario = {
               {
                 from: 'siem-alerts@company.com',
                 to: 'you@company.com',
-                subject: 'CRITICAL: Anomalous Data Exfiltration Detected — custdb-prod-01',
-                body: 'Priority: CRITICAL\n\nTimestamp: 2025-06-13 02:14:00 UTC — 05:03:00 UTC\nSource: custdb-prod-01 (10.0.12.45)\nDestination: 203.0.113.77 (unregistered external IP)\nVolume: 12.4 GB outbound\n\nDetails:\n- 47 SELECT * queries against `customers` table (columns: name, email, ssn_encrypted, payment_token)\n- Queries originated from service account `svc_reporting` which has not been used since 2024-11-01\n- No corresponding scheduled ETL or reporting jobs found\n- Firewall egress rule match: allow-all (legacy rule, flagged for removal in Q1 audit)\n\nRecommended Action: Investigate immediately. This pattern is consistent with credential compromise and data exfiltration.\n\nSIEM Reference: INC-2025-0613-0042',
+                subject: 'CRITICAL: Anomalous Data Exfiltration Detected - custdb-prod-01',
+                body: 'Priority: CRITICAL\n\nTimestamp: 2025-06-13 02:14:00 UTC - 05:03:00 UTC\nSource: custdb-prod-01 (10.0.12.45)\nDestination: 203.0.113.77 (unregistered external IP)\nVolume: 12.4 GB outbound\n\nDetails:\n- 47 SELECT * queries against `customers` table (columns: name, email, ssn_encrypted, payment_token)\n- Queries originated from service account `svc_reporting` which has not been used since 2024-11-01\n- No corresponding scheduled ETL or reporting jobs found\n- Firewall egress rule match: allow-all (legacy rule, flagged for removal in Q1 audit)\n\nRecommended Action: Investigate immediately. This pattern is consistent with credential compromise and data exfiltration.\n\nSIEM Reference: INC-2025-0613-0042',
                 timestamp: '2025-06-13T06:15:00Z',
               },
             ],
@@ -36,7 +36,7 @@ export const fridayScenario: Scenario = {
             type: 'desktop',
             notifications: [
               {
-                title: 'Security Alert — Severity: Critical',
+                title: 'Security Alert - Severity: Critical',
                 message:
                   'Anomalous outbound data transfer detected from custdb-prod-01. 12.4 GB sent to external IP 203.0.113.77 using dormant service account svc_reporting. Immediate investigation recommended.',
                 type: 'error',
@@ -124,7 +124,7 @@ export const fridayScenario: Scenario = {
                 type: 'warning',
               },
               {
-                title: 'System Status — custdb-prod-01',
+                title: 'System Status - custdb-prod-01',
                 message:
                   'Current status: ONLINE. Active connections: 14 (all from known application servers). svc_reporting account: ACTIVE (last login 05:03 UTC). No current anomalous traffic detected.',
                 type: 'info',
@@ -487,8 +487,8 @@ export const fridayScenario: Scenario = {
                   {
                     from: 'forensics-team@company.com',
                     to: 'incident-response@company.com',
-                    subject: 'Forensic Analysis Complete — INC-2025-0613-0042',
-                    body: 'Summary of Findings:\n\n1. Attack Vector: Credential stuffing using credentials from HRConnect platform breach (March 2025 dark web dump)\n2. Entry Point: svc_reporting account — password unchanged since November 2024\n3. Attacker Origin: VPN exit node 203.0.113.77, traced to commercial VPN provider (Eastern European exit)\n4. Data Accessed: 52,347 customer records (name, email, encrypted SSN, payment token)\n5. Encryption Keys: NOT accessed — stored in separate HSM, no access attempts detected\n6. Dwell Time: Single session, 02:14 — 05:03 UTC (2 hours 49 minutes)\n7. Lateral Movement: None detected\n8. Additional Indicators: No persistence mechanisms, no malware deployed\n\nAssessment: Opportunistic smash-and-grab attack, not an APT. Attacker likely automated credential testing against multiple targets from the HRConnect dump.',
+                    subject: 'Forensic Analysis Complete - INC-2025-0613-0042',
+                    body: 'Summary of Findings:\n\n1. Attack Vector: Credential stuffing using credentials from HRConnect platform breach (March 2025 dark web dump)\n2. Entry Point: svc_reporting account - password unchanged since November 2024\n3. Attacker Origin: VPN exit node 203.0.113.77, traced to commercial VPN provider (Eastern European exit)\n4. Data Accessed: 52,347 customer records (name, email, encrypted SSN, payment token)\n5. Encryption Keys: NOT accessed - stored in separate HSM, no access attempts detected\n6. Dwell Time: Single session, 02:14 - 05:03 UTC (2 hours 49 minutes)\n7. Lateral Movement: None detected\n8. Additional Indicators: No persistence mechanisms, no malware deployed\n\nAssessment: Opportunistic smash-and-grab attack, not an APT. Attacker likely automated credential testing against multiple targets from the HRConnect dump.',
                     timestamp: '2025-06-13T14:00:00Z',
                   },
                 ],
@@ -533,7 +533,7 @@ export const fridayScenario: Scenario = {
               feedback: {
                 title: 'Missed Improvement Opportunity',
                 explanation:
-                  'Closing an incident without a formal after-action review and remediation plan virtually guarantees that the same type of attack will succeed again. The root cause — credential reuse and lack of rotation — remains unaddressed, leaving 23 other service accounts potentially vulnerable.',
+                  'Closing an incident without a formal after-action review and remediation plan virtually guarantees that the same type of attack will succeed again. The root cause - credential reuse and lack of rotation - remains unaddressed, leaving 23 other service accounts potentially vulnerable.',
                 realWorldContext:
                   'Organizations that skip post-incident reviews are statistically more likely to suffer repeat breaches. The Ponemon Institute found that companies without formal incident response processes (including post-incident review) spend an average of $1.5 million more per breach than those with mature IR programs.',
               },

@@ -109,7 +109,7 @@ export const useGameStore = create<GameStore>()(
             securityScore: clampScore(state.securityScore + scoreChange),
             trustLevel: newTrust,
             choiceHistory: [...state.choiceHistory, record],
-            // Don't apply branch yet — store it as pending so feedback
+            // Don't apply branch yet - store it as pending so feedback
             // can still reference the current step. Applied in advanceStep.
             pendingBranch: nextBranch ?? null,
             showingFeedback: true,

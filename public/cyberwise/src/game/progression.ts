@@ -30,7 +30,7 @@ export const getCurrentStep = (
     if (branch) {
       return branch.steps[stepIndex] ?? null;
     }
-    // Branch doesn't exist in this scenario — fall back to main steps
+    // Branch doesn't exist in this scenario - fall back to main steps
   }
   return scenario.steps[stepIndex] ?? null;
 };

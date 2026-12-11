@@ -42,7 +42,7 @@ export const LandingPage = () => {
             animate={{ scale: 1 }}
             transition={{ type: 'spring', damping: 15, delay: 0.2 }}
           >
-            <span className="text-4xl">🛡️</span>
+            <svg className="h-10 w-10 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V6l7-3z" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" /></svg>
           </motion.div>
           <h1 className="text-4xl font-bold tracking-tight text-text-primary md:text-5xl">
             Cyber<span className="text-accent">wise</span>
@@ -61,7 +61,7 @@ export const LandingPage = () => {
         >
           <p className="text-sm leading-relaxed text-text-primary">
             Welcome to your first week at <span className="font-semibold text-accent">NovaTech</span>.
-            As a new employee, you'll face real-world cybersecurity threats across five days — from phishing
+            As a new employee, you'll face real-world cybersecurity threats across five days - from phishing
             emails to incident response scenarios.
           </p>
           <p className="text-sm text-text-secondary">
@@ -79,12 +79,12 @@ export const LandingPage = () => {
           transition={{ delay: 0.4 }}
         >
           {[
-            { icon: '📧', label: '5 Scenarios' },
-            { icon: '🎯', label: '20+ Decisions' },
-            { icon: '🏆', label: '10 Achievements' },
+            { icon: 'M4 6h16v12H4z M4 7l8 6 8-6', label: '5 Scenarios' },
+            { icon: 'M6 4v16 M6 6c4-2 6 2 12 0v8c-6 2-8-2-12 0', label: '20+ Decisions' },
+            { icon: 'M8 4h8v5a4 4 0 01-8 0V4z M8 6H5a3 3 0 003 4 M16 6h3a3 3 0 01-3 4 M12 13v4 M8 20h8', label: '10 Achievements' },
           ].map((feat) => (
             <div key={feat.label} className="rounded-lg border border-border-subtle bg-surface-raised p-3 shadow-sm">
-              <span className="text-2xl">{feat.icon}</span>
+              <svg className="mx-auto h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d={feat.icon} /></svg>
               <p className="mt-1 text-xs font-medium text-text-secondary">{feat.label}</p>
             </div>
           ))}
