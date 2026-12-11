@@ -3,7 +3,8 @@
  * Everything a designer would edit lives here. The engine (app.js) never hard-codes story text.
  *
  * Scoring per decision: A = 3 (+1 rapport), B = 2 (0 rapport), C = 1 (-1 rapport).
- * Yuki's reaction is chosen from her rapport after each choice: >= 1 warm, 0 neutral, < 0 guarded.
+ * Rapport accumulates across the conversation. Yuki's reaction comes from the running total:
+ * >= 1 warm, 0 neutral, < 0 guarded. While it's negative she also enters each decision guarded.
  */
 window.CONVERSATION = {
   id: "the-conversation",

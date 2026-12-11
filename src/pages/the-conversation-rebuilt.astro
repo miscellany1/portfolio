@@ -17,6 +17,7 @@ const rows = [
   ["Layout", "Fixed 16:9 slide, scaled down on small screens", "Responsive layouts for desktop, phone portrait, and phone landscape"],
   ["Input", "Mouse or tap on slide buttons", "Mouse, touch, or keyboard: Enter to advance, 1 to 3 to choose"],
   ["Accessibility", "Player defaults", "Live region for dialogue, visible focus, alt text per expression, reduced-motion support"],
+  ["Yuki's mood", "Resets at every decision, so she only reacts to your latest choice", "Builds across the conversation. One misstep is recoverable, but a pattern keeps her guarded"],
   ["Answer order", "Fixed in the slide layout", "Shuffled on every play, so position never hints at the answer"],
   ["Results", "Separate page, data passed through URL parameters", "Built-in debrief with score, tier, choice review, and the SBI+I model"],
   ["LMS tracking", "Web publish, no LMS reporting", "SCORM 1.2: status, score, one interaction per decision with response time, and resume"],
@@ -197,6 +198,7 @@ const bugs = [
     neutral: { sprite: "guarded", text: "Fine. What do you want me to do differently?" },
     guarded: { sprite: "guarded", text: "Oh. Okay... so I guess we're done here?" }
   },
+  // Which reaction plays depends on rapport built across the whole conversation
   coaching: "Acknowledge the emotion before redirecting..."
 }`}</code></pre>
           </div>

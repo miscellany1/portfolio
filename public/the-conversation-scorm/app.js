@@ -43,8 +43,14 @@
     return C.scoring.tiers[C.scoring.tiers.length - 1];
   }
 
-  function reactionTone(pick) {
-    var r = C.scoring.rapport[pick];
+  // Rapport accumulates across the whole conversation: one misstep can be recovered from,
+  // but a pattern of poor choices keeps Yuki guarded.
+  function rapport() {
+    return Object.keys(state.picks).reduce(function (sum, k) { return sum + C.scoring.rapport[state.picks[k]]; }, 0);
+  }
+
+  function reactionTone() {
+    var r = rapport();
     return r >= 1 ? "warm" : r === 0 ? "neutral" : "guarded";
   }
 
@@ -139,7 +145,8 @@
 
     if (b.type === "line") {
       stage.dataset.screen = "line";
-      setSprite(b.sprite);
+      // If rapport has gone negative, Yuki stays guarded going into the next decision.
+      setSprite(b.dp != null && rapport() < 0 ? "guarded" : b.sprite);
       els.nameplate.textContent = b.speaker || "";
       els.dialogue.classList.toggle("narration", !b.speaker);
       show("dialogue");
@@ -151,7 +158,7 @@
       show("choices");
     } else if (b.type === "reaction") {
       var dp = C.decisions[b.dp];
-      var r = dp.reactions[reactionTone(state.picks[dp.id])];
+      var r = dp.reactions[reactionTone()];
       stage.dataset.screen = "line";
       setSprite(r.sprite);
       els.nameplate.textContent = C.character.name;
