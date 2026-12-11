@@ -92,21 +92,23 @@ export const projects: Project[] = [
   {
     slug: "mindmaze",
     hook:
-      "A fantasy text adventure where spotting cognitive biases is the only way through the maze.",
+      "A fantasy cognitive bias game, rebuilt from Twine as custom SCORM so learners have to spot the bias before they can name it.",
     title: "MindMaze",
     image: "/thumbs/mindmaze.webp",
     subtitle: "Cognitive Bias Learning Game",
     description:
-      "An interactive fiction game set in a fantasy world where players encounter cognitive biases through narrative choices. Built in Twine, it turns abstract psychological concepts into tangible decision points that reveal how biases shape thinking.",
+      "Six rooms in a fantasy market, each hiding a cognitive bias. Learners first spot what's going wrong in a character's thinking in plain language, then name the bias, with feedback written for every option. Originally a Twine game for a university philosophy course, rebuilt as a tracked SCORM 1.2 package after I audited my own design.",
     skills: [
       "Gamification",
-      "Interactive narrative",
-      "Cognitive psychology application",
-      "Engagement design",
+      "Scenario-based assessment",
+      "Distractor design",
+      "Transfer to the workplace",
     ],
-    tech: ["Twine", "HTML", "CSS"],
-    demoUrl: "/mindmaze.html",
+    tech: ["SCORM 1.2", "JavaScript", "HTML/CSS", "Twine (original)"],
+    demoUrl: "/mindmaze-scorm/index.html",
     linkLabel: "Play Game",
+    caseStudyUrl: "/mindmaze-rebuilt",
+    caseStudyLabel: "Case Study & Before/After",
   },
   {
     slug: "courseeval",

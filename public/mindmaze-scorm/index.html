@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Mind Maze</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <span class="brand">Mind Maze</span>
+      <ol class="map" id="map" aria-label="Rooms"></ol>
+      <span class="insight-count" id="insightCount" aria-live="polite"></span>
+    </header>
+
+    <main class="stage" id="stage" tabindex="-1"></main>
+  </div>
+
+  <script src="scorm.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

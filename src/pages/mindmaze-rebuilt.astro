@@ -1,0 +1,265 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CaseStudyNav from "../components/CaseStudyNav.astro";
+import CaseStudyFooter from "../components/CaseStudyFooter.astro";
+import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
+import SectionReveal from "../components/SectionReveal.tsx";
+import PullQuote from "../components/PullQuote.astro";
+import ScormLab from "../components/ScormLab.astro";
+
+const stats = [
+  { value: "12", label: "Graded steps", detail: "Spot it, then name it, in six rooms" },
+  { value: "0 → 12", label: "Tracked interactions", detail: "The Twine version reported nothing" },
+  { value: "69%", label: "Smaller", detail: "494 KB to 152 KB, fonts included" },
+  { value: "2", label: "Content errors fixed", detail: "Found when I audited my own game" },
+];
+
+const findings = [
+  {
+    title: "The answers were the bias names.",
+    body: "Every question was \"Which bias is the customer displaying?\" with four bias names as buttons. That tests whether you recognize a label, not whether you can see the pattern. A learner can guess their way through on vocabulary alone.",
+  },
+  {
+    title: "Wrong answers cost nothing and taught little.",
+    body: "A wrong pick showed the dictionary definition of the bias you chose and an undo link. It never said why that bias didn't fit this scene, and since retries were free and nothing was scored, there was no signal for me or the learner about what actually landed.",
+  },
+  {
+    title: "One scene taught the wrong bias.",
+    body: "The self-serving bias scene showed a customer blaming greedy vendors for rising prices. That's not self-serving bias, which is about how we explain our own successes and failures. It's closer to attribution error. The scene and the definition didn't match, and I'd shipped it.",
+  },
+  {
+    title: "One question had no wrong answer.",
+    body: "The availability heuristic scene asked whether a vivid thunderstorm felt more likely than finding a rare gem. Both Yes and No got praise and the same explanation, so the learner never had to apply the concept.",
+  },
+  {
+    title: "No objectives, no transfer, no tracking.",
+    body: "The game never said what you'd be able to do afterward, every example stayed in the fantasy market, and a Twine file can't report anything to an LMS.",
+  },
+];
+
+const decisions = [
+  {
+    title: "Spot it before you name it.",
+    body: "Each room now has two steps. First, the learner picks the plain-language description of what's going wrong in the character's thinking, with no bias names anywhere. Then they name the bias. Separating the two means I can see whether someone understands the pattern or just knows the vocabulary, and the debrief tells them which one they're missing.",
+  },
+  {
+    title: "Distractors are the nearest neighbors.",
+    body: "Wrong options aren't random. Each one is the bias most likely to be confused with the right answer in that specific scene: social proof next to confirmation bias, availability next to the gambler's fallacy. That's where real misunderstandings live, so that's where the practice should be.",
+  },
+  {
+    title: "Feedback is written for the scene, not the term.",
+    body: "Every option has its own feedback that explains why it does or doesn't fit this moment. Picking confirmation bias in the crowd scene tells you that the push is coming from the crowd, not from a belief he walked in with. That's the distinction the learner actually needs.",
+  },
+  {
+    title: "Retries are free. Scores aren't.",
+    body: "I kept the forgiving feel of the original. You can always try again and keep moving. But only the first answer counts toward the score and gets sent to the LMS as an interaction, so the data reflects what the learner knew, not how many buttons they tried.",
+  },
+  {
+    title: "Every bias leaves the market.",
+    body: "After each room, an insight card gives the definition, a one-line tell for spotting it, and a workplace example: the vendor quote that anchors a budget, the pilot that's \"due\" to work. The debrief collects all six into a field guide and flags the ones to review.",
+  },
+  {
+    title: "The last room is a reflection, not a quiz.",
+    body: "The original ended on cognitive dissonance, which isn't really a bias, and only one of three choices let you finish. Now it's an ungraded reflection that ties the whole maze together: rationalizing is the move that protects every bias you just saw.",
+  },
+];
+
+const fixes = [
+  ["Question design", "Pick the bias name from four buttons", "Spot the flaw in plain language, then name the bias"],
+  ["Feedback", "Definition of whichever bias you clicked", "Written per option, explaining why it does or doesn't fit this scene"],
+  ["Self-serving bias", "A customer blaming vendors (actually attribution error)", "A merchant who credits himself for good days and blames the rain for bad ones"],
+  ["Availability heuristic", "Yes and No both counted as right", "A caravan leader picks a road by a vivid ballad instead of the loss ledger"],
+  ["Objectives", "None stated", "Three objectives on the title screen"],
+  ["Transfer", "Fantasy examples only", "A workplace example for every bias, plus a field guide at the end"],
+  ["Tracking", "None", "SCORM 1.2: status, score, 12 interactions with latency, and resume"],
+];
+---
+
+<BaseLayout
+  title="MindMaze: Auditing and Rebuilding a Cognitive Bias Game | Liam Sheehan"
+  description="How I audited my own Twine cognitive bias game, found the design flaws, and rebuilt it as a tracked custom SCORM package."
+>
+  <CaseStudyNav />
+
+  <main>
+    <!-- Hero -->
+    <section class="relative bg-[#14110d] text-white pt-10 sm:pt-14 pb-14 sm:pb-16 overflow-hidden">
+      <div class="absolute inset-0" aria-hidden="true" style="background: radial-gradient(ellipse at 70% 0%, rgba(230,179,90,0.16), transparent 60%);"></div>
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="font-mono text-sm tracking-wider text-accent-gold uppercase">Case Study &middot; Before &amp; After</span>
+          <span class="w-12 h-px bg-accent-gold/50"></span>
+        </div>
+        <h1 transition:name="title-mindmaze" class="font-serif text-4xl sm:text-5xl leading-[1.1] mb-5">MindMaze: Auditing My Own Game</h1>
+        <p class="text-gray-300 text-lg sm:text-xl max-w-3xl leading-relaxed mb-9">
+          I built MindMaze in Twine for a university philosophy course: a fantasy market where every stall hides a cognitive bias. Coming back to it later with fresh eyes, I found real problems in how it tested learners, and rebuilt it as a tracked custom SCORM package.
+        </p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {stats.map((s) => (
+            <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-5">
+              <p class="font-serif text-4xl text-accent-gold leading-none mb-2">{s.value}</p>
+              <p class="text-sm font-medium text-white">{s.label}</p>
+              <p class="text-xs text-gray-400 mt-1">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- The original -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Original</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
+            <p>
+              The brief was simple: help students tell cognitive biases apart instead of just memorizing definitions from the course reading. Cognitive biases are abstract on a page and obvious in a story, so I wrote one. You wander a fantasy marketplace, watch a customer get talked into a suspicious Youth Elixir, and identify the bias at work in each moment.
+            </p>
+            <p>
+              It did what a portfolio piece is supposed to do. The setting was fun and the writing had personality. But I've spent a lot of time since then building and evaluating training, and I kept coming back to one question: did it actually teach anyone to spot a bias, or did it teach them to recognize six words?
+            </p>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Audit -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I Found When I Played It Again</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            I went through it the way I'd review anyone else's course, and it didn't hold up as well as I remembered. Some of this is the design, and some of it is just mistakes I'd missed.
+          </p>
+          <div class="space-y-6 max-w-3xl">
+            {findings.map((f) => (
+              <div class="border-l-2 border-accent pl-4">
+                <p class="font-semibold text-text-primary mb-1">{f.title}</p>
+                <p class="text-text-secondary leading-relaxed">{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <PullQuote quote="Did it teach anyone to spot a bias, or did it teach them to recognize six words?" />
+
+    <!-- Redesign -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Redesign</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            I kept what worked: the market, the tone, the forgiving pace, and most of the original scenes. Everything about how learners prove what they know got rebuilt.
+          </p>
+          <div class="space-y-6 max-w-3xl">
+            {decisions.map((d) => (
+              <div class="border-l-2 border-accent-gold pl-4">
+                <p class="font-semibold text-text-primary mb-1">{d.title}</p>
+                <p class="text-text-secondary leading-relaxed">{d.body}</p>
+              </div>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Play both -->
+    <section id="play-both" class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Play Both Versions</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Switch between the rebuild and the original Twine game. While the rebuild runs, the panel on the right acts as a stand-in LMS and shows every SCORM call it makes. Try getting one wrong on purpose and watch what gets recorded.
+          </p>
+        </SectionReveal>
+        <ScormLab
+          after={{ src: "/mindmaze-scorm/index.html", title: "MindMaze, custom SCORM build" }}
+          before={{ src: "/mindmaze.html", label: "Before: Twine", note: "Original Twine game loaded. It's a standalone web page with no LMS connection, so this console stays quiet." }}
+        />
+      </div>
+    </section>
+
+    <!-- What changed -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What Changed</h2>
+          <div class="bg-surface-raised border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+            <div class="hidden sm:grid grid-cols-[11rem_1fr_1fr] gap-6 px-6 py-3 border-b border-border-subtle bg-surface-overlay/60 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+              <span></span><span>Before: Twine</span><span>After: Custom SCORM</span>
+            </div>
+            <ul class="divide-y divide-border-subtle">
+              {fixes.map(([label, before, after]) => (
+                <li class="px-6 py-4 grid gap-2 sm:grid-cols-[11rem_1fr_1fr] sm:gap-6">
+                  <p class="text-sm font-semibold text-text-primary">{label}</p>
+                  <p class="text-sm text-text-secondary"><span class="sm:hidden text-xs font-semibold uppercase tracking-wide mr-1.5">Before</span>{before}</p>
+                  <p class="text-sm text-text-primary"><span class="sm:hidden text-xs font-semibold uppercase tracking-wide text-accent mr-1.5">After</span>{after}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- How it's built -->
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">How It's Built</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Same approach as my other SCORM rebuilds: no framework, no build step, and the content kept completely separate from the engine.
+          </p>
+          <div class="grid gap-4 sm:grid-cols-3 max-w-4xl">
+            {[
+              ["content.js", "Every scene, option, and line of feedback, plus the objectives and the field guide. Rewriting a room never means touching code."],
+              ["app.js", "Renders rooms, shuffles options every play, handles keyboard controls, scores first attempts, and builds the debrief."],
+              ["scorm.js", "The same SCORM 1.2 wrapper I use across my builds: status, score, one interaction per step with latency, and resume."],
+            ].map(([file, text]) => (
+              <div class="bg-surface-raised border border-border-subtle rounded-xl p-5 shadow-sm">
+                <p class="font-mono text-sm text-accent mb-2">{file}</p>
+                <p class="text-sm text-text-secondary leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I Took Away</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
+            <p>
+              The original MindMaze looked like a game, but the learning sat on top of it as a vocabulary quiz. The fantasy setting wasn't the problem. The problem was that the game mechanics and the assessment were doing different jobs. In the rebuild, the thing you do to move forward is the skill itself: look at someone's reasoning and figure out what's off.
+            </p>
+            <p>
+              It's also a little humbling. I had a scene teaching the wrong bias in a course about thinking clearly, and I didn't catch it until I came back with the same critical eye I'd use on anyone else's work. That's the habit I want to bring to every project now, my own included.
+            </p>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 sm:py-20 bg-surface-overlay text-center">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Want to see it running in an LMS?</h2>
+          <p class="text-text-secondary mb-8 max-w-xl mx-auto">I build custom SCORM packages like this for real courses. I'm happy to walk through the code, the tracking, or a live LMS demo.</p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="/#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors text-lg">Get in touch</a>
+            <a href="/play/mindmaze" class="inline-flex items-center gap-2 px-8 py-4 border border-border-subtle hover:border-accent text-text-primary font-semibold rounded-lg transition-colors text-lg">Play MindMaze</a>
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+  </main>
+
+  <CaseStudyFooter />
+  <CaseStudyEnhance />
+</BaseLayout>
