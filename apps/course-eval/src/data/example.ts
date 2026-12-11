@@ -37,6 +37,34 @@ export const teachReadyExample: EvaluationSnapshot = {
   },
 };
 
+// A second, fictional reviewer used to demo calibration. Clearly labeled in the UI.
+export const sampleSecondReviewer: EvaluationSnapshot = {
+  courseName: "TeachReady: Best Practices for Teaching Online",
+  evaluatorName: "Sample Reviewer (demo)",
+  date: "2026-12-11",
+  ratings: {
+    categorization: 3,
+    "objective-alignment": 1,
+    "content-accuracy": 3,
+    scaffolding: 3,
+    engagement: 2,
+    "assessment-design": 2,
+    navigation: 4,
+    accessibility: 2,
+    "visual-design": 3,
+    "media-quality": 3,
+    functionality: 3,
+    regulatory: 4,
+    "style-guide": 3,
+  },
+  notes: {
+    "objective-alignment": "No objectives anywhere. Fails the criterion outright.",
+    engagement: "Scenarios are one click deep, so they read as decoration.",
+    navigation: "Menu, progress and lesson order are very clear.",
+    regulatory: "Accessibility law is covered accurately.",
+  },
+};
+
 export function encodeSnapshot(s: EvaluationSnapshot): string {
   const json = JSON.stringify(s);
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

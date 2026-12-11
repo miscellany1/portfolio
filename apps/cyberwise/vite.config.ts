@@ -4,5 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: './',
+  build: { outDir: '../../public/cyberwise', emptyOutDir: true },
   plugins: [react(), tailwindcss()],
 })

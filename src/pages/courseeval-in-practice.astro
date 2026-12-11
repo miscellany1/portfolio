@@ -121,6 +121,25 @@ const avg = (c: (typeof evaluation)[number]) =>
   c.criteria.reduce((a, b) => a + b.score, 0) / c.criteria.length;
 const tier =
   overall >= 3.5 ? "Exemplary" : overall >= 2.5 ? "Proficient" : overall >= 1.5 ? "Developing" : "Needs Significant Revision";
+// Second audit: The Conversation, Storyline original vs. custom SCORM rebuild.
+const convo: { name: string; before: Rating; after: Rating; note: string }[] = [
+  { name: "Categorization", before: 3, after: 3, note: "Four decisions with a clear arc from opening to action plan. Unchanged." },
+  { name: "Objective Alignment", before: 2, after: 2, note: "Neither version states its objectives. The debrief teaches SBI+I, but the learner never sees the goal up front. Still open." },
+  { name: "Content Accuracy", before: 3, after: 3, note: "The feedback model is sound in both. Same script." },
+  { name: "Scaffolding and Sequencing", before: 3, after: 3, note: "Setup, decision, reaction, coaching, repeated four times. Unchanged." },
+  { name: "Learner Engagement", before: 3, after: 4, note: "Yuki's mood now builds across the conversation instead of resetting at every decision, so choices feel like they add up." },
+  { name: "Assessment Design", before: 2, after: 3, note: "Answer order is shuffled so position never hints at the answer, and the debrief reviews every choice. The original's results page could break." },
+  { name: "Navigation and Usability", before: 3, after: 4, note: "Responsive layouts, keyboard controls, and resume where you left off." },
+  { name: "Accessibility", before: 2, after: 3, note: "Live region for dialogue, alt text per expression, visible focus, reduced motion. Player defaults before." },
+  { name: "Visual Design and Consistency", before: 3, after: 3, note: "Same art and palette in both." },
+  { name: "Media Quality", before: 3, after: 3, note: "Same sprites, background, and music, recompressed to a fraction of the size." },
+  { name: "Functionality and Interactivity", before: 2, after: 4, note: "One choice in the original wrote to the wrong variable and broke the results page. Fixed, and every path is now tested end to end." },
+  { name: "Regulatory Compliance", before: 2, after: 3, note: "The original was a web publish with no LMS reporting. The rebuild is a conformant SCORM 1.2 package with status, score, and interactions." },
+  { name: "Style Guide Adherence", before: 2, after: 3, note: "A duplicated line and truncated tier text are gone." },
+];
+const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const convoBefore = mean(convo.map((c) => c.before));
+const convoAfter = mean(convo.map((c) => c.after));
 ---
 
 <BaseLayout
@@ -312,6 +331,47 @@ const tier =
       </div>
     </section>
 
+    <!-- Second audit -->
+    <section class="py-16 sm:py-20 bg-surface">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">A Second Audit: The Conversation</h2>
+          <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl mb-10">
+            <p>
+              One audit could be a fluke, so I ran the framework again on The Conversation, scoring my original Storyline build and the custom SCORM rebuild side by side. Same rubric, same reviewer, same honesty.
+            </p>
+            <p>
+              The rebuild moved from <strong class="text-text-primary">{convoBefore.toFixed(2)} to {convoAfter.toFixed(2)}</strong>. Most of that came from functionality, tracking, and accessibility, which is what you'd expect from leaving an authoring tool. The part I like most is the row that didn't move: neither version states its objectives. A rebuild fixes what you build, not what you forgot to design, and the rubric caught that both times.
+            </p>
+          </div>
+          <div class="bg-surface-raised border border-border-subtle rounded-xl overflow-hidden shadow-sm">
+            <div class="hidden sm:grid grid-cols-[13rem_5.5rem_5.5rem_1fr] gap-4 px-6 py-3 border-b border-border-subtle bg-surface-overlay/60 text-xs font-semibold uppercase tracking-wide text-text-secondary">
+              <span>Criterion</span><span class="text-center">Storyline</span><span class="text-center">Custom</span><span>What changed</span>
+            </div>
+            <ul class="divide-y divide-border-subtle">
+              {convo.map((c) => (
+                <li class="px-6 py-4 grid gap-2 sm:grid-cols-[13rem_5.5rem_5.5rem_1fr] sm:gap-4 sm:items-center">
+                  <p class="text-text-primary font-medium text-sm">{c.name}</p>
+                  <div class="flex sm:contents gap-2 items-center">
+                    <span class="sm:hidden text-xs text-text-secondary">Storyline</span>
+                    <span class={`sm:justify-self-center inline-flex w-8 h-8 items-center justify-center rounded-md border text-sm font-semibold ${pill[c.before]}`} title={labels[c.before]}>{c.before}</span>
+                    <span class="sm:hidden text-xs text-text-secondary ml-2">Custom</span>
+                    <span class={`sm:justify-self-center inline-flex w-8 h-8 items-center justify-center rounded-md border text-sm font-semibold ${pill[c.after]} ${c.after > c.before ? "ring-2 ring-offset-1 ring-emerald-300" : ""}`} title={labels[c.after]}>{c.after}</span>
+                  </div>
+                  <p class="text-sm text-text-secondary leading-relaxed">{c.note}</p>
+                </li>
+              ))}
+            </ul>
+            <div class="flex items-center justify-between gap-4 px-6 py-4 border-t border-border-subtle bg-surface-overlay/60">
+              <span class="text-sm font-semibold text-text-primary">Overall</span>
+              <span class="font-mono text-sm text-text-primary">{convoBefore.toFixed(2)} &rarr; {convoAfter.toFixed(2)}</span>
+            </div>
+          </div>
+          <a href="/the-conversation-rebuilt" class="inline-flex items-center gap-2 mt-6 text-sm font-medium text-accent hover:underline">See the before and after <span>&rarr;</span></a>
+        </SectionReveal>
+      </div>
+    </section>
+
     <!-- What it says about the framework -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -320,6 +380,9 @@ const tier =
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
               The framework did its job: it found real, fixable problems in a course I'd already shipped, and it explained them in terms a stakeholder could act on. It also showed me where it can improve. Navigation scored well largely because Rise handles it, which tells me the framework should separate what the designer built from what the authoring tool provides. And the most useful insight came from comparing criteria against each other, so a future version should flag cross-criterion patterns automatically instead of leaving that to the reviewer.
+            </p>
+            <p>
+              The other gap was one reviewer. A rubric is only defensible if two people using it land in the same place, so I added a calibration mode: two reviewers score the same course on their own, and CourseEval shows where they agree, where they're a point apart, and where they split on whether a criterion meets the standard at all. Those splits are where the criteria need sharper wording, and evaluations now export to CSV so the results can live wherever the team tracks quality.
             </p>
           </div>
         </SectionReveal>
@@ -333,7 +396,7 @@ const tier =
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">See Both Sides</h2>
           <p class="text-text-secondary mb-8 max-w-xl mx-auto">Walk through the framework yourself, or open the course it evaluated and check my scores.</p>
           <div class="flex flex-wrap justify-center gap-3">
-            <a href="/course-eval/dist/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors text-lg">
+            <a href="/courseeval/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-lg transition-colors text-lg">
               Try CourseEval
             </a>
             <a href="/teachready/launch.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-4 border border-border-subtle hover:border-accent text-text-primary font-semibold rounded-lg transition-colors text-lg">

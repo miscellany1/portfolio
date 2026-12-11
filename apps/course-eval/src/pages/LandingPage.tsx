@@ -36,7 +36,7 @@ export function LandingPage() {
             This evaluation framework was designed to provide a comprehensive,
             systematic approach to assessing instructional quality. It organizes
             assessment into five distinct categories that together cover the full
-            spectrum of course quality — from content accuracy to regulatory
+            spectrum of course quality, from content accuracy to regulatory
             compliance.
           </p>
           <div>
@@ -59,7 +59,7 @@ export function LandingPage() {
             </h3>
             <p>
               A 4-point scale eliminates the "safe middle" that 5-point scales
-              encourage. Every rating is a real assessment — the evaluator must
+              encourage. Every rating is a real assessment, the evaluator must
               decide whether a criterion falls below or above the meets-standard
               threshold. This produces more actionable data and clearer
               improvement priorities.
@@ -70,7 +70,7 @@ export function LandingPage() {
               Designed for action
             </h3>
             <p>
-              The framework doesn't just produce a score — it identifies
+              The framework doesn't just produce a score, it identifies
               specific strengths and areas for improvement, giving course
               developers clear, prioritized feedback they can act on
               immediately.

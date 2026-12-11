@@ -43,6 +43,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 Results
               </Link>
+              <Link
+                to="/calibrate"
+                className={`transition-colors ${
+                  location.pathname === "/calibrate"
+                    ? "text-accent"
+                    : "text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                Calibrate
+              </Link>
             </nav>
           )}
         </div>
