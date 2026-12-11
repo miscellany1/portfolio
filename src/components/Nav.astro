@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 import MobileNav from "./MobileNav.tsx";
 
 const links = [
@@ -14,12 +15,7 @@ const links = [
   <div
     class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between relative"
   >
-    <a
-      href="/"
-      class="text-lg font-semibold text-text-primary hover:text-accent transition-colors"
-    >
-      Liam Sheehan
-    </a>
+    <Logo />
     <nav class="hidden sm:flex items-center gap-6 text-sm">
       {
         links.map((link) => (
