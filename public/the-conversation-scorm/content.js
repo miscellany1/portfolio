@@ -4,7 +4,9 @@
  *
  * Scoring per decision: A = 3 (+1 rapport), B = 2 (0 rapport), C = 1 (-1 rapport).
  * Rapport accumulates across the conversation. Yuki's reaction comes from the running total:
- * >= 1 warm, 0 neutral, < 0 guarded. While it's negative she also enters each decision guarded.
+ * >= 1 warm, 0 neutral, < 0 guarded. The latest choice always counts: a best answer lifts a
+ * guarded reaction to neutral, and a weak answer drops a warm reaction to neutral.
+ * While rapport is negative she also enters each decision guarded.
  */
 window.CONVERSATION = {
   id: "the-conversation",

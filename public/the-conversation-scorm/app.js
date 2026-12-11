@@ -49,9 +49,14 @@
     return Object.keys(state.picks).reduce(function (sum, k) { return sum + C.scoring.rapport[state.picks[k]]; }, 0);
   }
 
-  function reactionTone() {
+  // History sets how warm Yuki is, but the latest choice always counts:
+  // a best answer never gets her coldest reaction, and a weak one never gets her warmest.
+  function reactionTone(latestPick) {
     var r = rapport();
-    return r >= 1 ? "warm" : r === 0 ? "neutral" : "guarded";
+    var tone = r >= 1 ? "warm" : r === 0 ? "neutral" : "guarded";
+    if (latestPick === "A" && tone === "guarded") return "neutral";
+    if (latestPick === "C" && tone === "warm") return "neutral";
+    return tone;
   }
 
   function shuffle(arr) {
@@ -158,7 +163,7 @@
       show("choices");
     } else if (b.type === "reaction") {
       var dp = C.decisions[b.dp];
-      var r = dp.reactions[reactionTone()];
+      var r = dp.reactions[reactionTone(state.picks[dp.id])];
       stage.dataset.screen = "line";
       setSprite(r.sprite);
       els.nameplate.textContent = C.character.name;
