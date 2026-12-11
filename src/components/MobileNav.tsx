@@ -14,7 +14,7 @@ export default function MobileNav() {
     <div className="sm:hidden">
       <button
         onClick={() => setOpen(!open)}
-        className="text-text-secondary hover:text-text-primary transition-colors p-1"
+        className="text-text-primary hover:text-accent transition-colors p-1"
         aria-label={open ? "Close menu" : "Open menu"}
       >
         {open ? (
@@ -63,7 +63,7 @@ export default function MobileNav() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="text-text-secondary hover:text-text-primary transition-colors text-sm py-1"
+                  className="text-text-primary hover:text-accent font-medium transition-colors text-sm py-1"
                 >
                   {link.label}
                 </a>
@@ -73,7 +73,7 @@ export default function MobileNav() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="text-text-secondary hover:text-text-primary transition-colors text-sm py-1"
+                className="text-text-primary hover:text-accent font-medium transition-colors text-sm py-1"
               >
                 LinkedIn
               </a>

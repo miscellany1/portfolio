@@ -12,6 +12,7 @@ export interface Project {
   caseStudyLabel?: string;
   extraUrl?: string;
   extraLabel?: string;
+  extraBadge?: string;
   image?: string;
   featured?: boolean;
 }
@@ -20,24 +21,51 @@ export const projects: Project[] = [
   {
     slug: "the-conversation",
     hook:
-      "Sit across from a struggling employee and handle the conversation. Every choice is scored against the SBI+I feedback model.",
+      "Sit across from a struggling employee and handle the conversation. First built in Storyline, now a hand-coded SCORM package that's 95% lighter and fully trackable.",
     title: "The Conversation",
     image: "/thumbs/the-conversation.webp",
-    subtitle: "Difficult Conversations Simulation",
+    subtitle: "Branching Scenario \u00B7 Custom SCORM",
     description:
-      "An Articulate Storyline branching scenario where learners practice navigating a tough performance conversation. Four decision points test empathy, pushback handling, root-cause exploration, and action planning, with a dynamic results page that reviews every choice against best practice using the SBI+I framework.",
+      "A branching scenario where learners practice navigating a tough performance conversation, scored against the SBI+I feedback model. Originally built in Articulate Storyline, then rebuilt as a hand-coded SCORM 1.2 package.",
     skills: [
       "Branching scenario design",
       "Simulation-based assessment",
       "Feedback frameworks (SBI+I)",
-      "Storyline development",
+      "Custom SCORM development",
     ],
-    tech: ["Articulate Storyline", "HTML", "CSS", "JavaScript"],
-    demoUrl: "/the-conversation/TheConversation/story.html",
+    tech: ["Custom SCORM 1.2", "JavaScript", "Storyline (original)"],
+    demoUrl: "/the-conversation-scorm/index.html",
     linkLabel: "Play Scenario",
-    caseStudyUrl: "/the-conversation",
-    extraUrl: "/the-conversation-rebuilt",
-    extraLabel: "Rebuilt as custom SCORM, no Storyline",
+    caseStudyUrl: "/the-conversation-rebuilt",
+    caseStudyLabel: "Before & After",
+    extraUrl: "/the-conversation",
+    extraBadge: "Process",
+    extraLabel: "How I designed the scenario",
+    featured: true,
+  },
+  {
+    slug: "teachready",
+    hook:
+      "A faculty course I audited, rebuilt without Rise, and revised. Same rubric, score up from 2.69 to 3.46, and 98% lighter to load.",
+    title: "TeachReady",
+    image: "/thumbs/teachready.webp",
+    subtitle: "Faculty Course \u00B7 Custom SCORM",
+    description:
+      "An online teaching course for university faculty, first built in Articulate Rise. After a CourseEval audit, I rebuilt it as a hand-coded SCORM 1.2 course and fixed every finding.",
+    skills: [
+      "Faculty development",
+      "Course evaluation and revision",
+      "Assessment design",
+      "Custom SCORM development",
+    ],
+    tech: ["Custom SCORM 1.2", "JavaScript", "Rise (original)"],
+    demoUrl: "/teachready-scorm/index.html",
+    linkLabel: "Take the Course",
+    caseStudyUrl: "/teachready-rebuilt",
+    caseStudyLabel: "Before & After",
+    extraUrl: "/courseeval-in-practice",
+    extraBadge: "Audit",
+    extraLabel: "The audit that drove the rebuild",
     featured: true,
   },
   {
@@ -99,25 +127,5 @@ export const projects: Project[] = [
     demoUrl: "/course-eval/dist/index.html",
     caseStudyUrl: "/courseeval-in-practice",
     caseStudyLabel: "See It in Action",
-  },
-  {
-    slug: "teachready",
-    hook:
-      "A Rise course that gets university faculty ready to run a clear, engaging online course in Canvas.",
-    title: "TeachReady",
-    image: "/thumbs/teachready.webp",
-    subtitle: "Online Teaching Best Practices",
-    description:
-      "An Articulate Rise course designed for university faculty transitioning to online instruction. Covers course structure, asynchronous engagement strategies, accessible content design, and meaningful assessment in digital environments.",
-    skills: [
-      "Faculty development",
-      "Online pedagogy",
-      "Higher ed training",
-      "Rapid authoring",
-    ],
-    tech: ["Articulate Rise"],
-    demoUrl: "/teachready/launch.html",
-    extraUrl: "/teachready-rebuilt",
-    extraLabel: "Rebuilt without Rise and revised from the audit",
   },
 ];
