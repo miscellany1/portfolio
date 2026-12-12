@@ -14,6 +14,12 @@ window.CONVERSATION = {
   subtitle: "Navigating Your First Difficult Performance Discussion",
   character: { name: "Yuki", fullName: "Yuki Tanaka" },
 
+  objectives: [
+    "Open a hard conversation with specific observations and real concern",
+    "Acknowledge pushback and find the root cause before solving",
+    "Close with a specific plan you build together"
+  ],
+
   sprites: {
     open: { src: "assets/yuki-open.webp", alt: "Yuki, sitting upright and attentive" },
     guarded: { src: "assets/yuki-guarded.webp", alt: "Yuki, arms crossed, guarded" },
@@ -29,7 +35,7 @@ window.CONVERSATION = {
   decisions: [
     {
       id: "dp1",
-      label: "Opening the Conversation",
+      label: "Opening the Conversation", short: "Opening", moment: "the opening",
       sprite: "open",
       setup: [{ speaker: "Yuki", text: "Hey, what's up? Your calendar invite just said 'Check-in'. Is this about the Henderson project?" }],
       prompt: "What should you say?",
@@ -53,7 +59,7 @@ window.CONVERSATION = {
     },
     {
       id: "dp2",
-      label: "Handling Pushback",
+      label: "Handling Pushback", short: "Pushback", moment: "her pushback",
       sprite: "guarded",
       setup: [{ speaker: "Yuki", text: "Honestly? I've been one of the strongest people on this team for two years. I stayed late finishing Sarah's projects when she left. One rough stretch and I'm getting called in for a talk?" }],
       prompt: "How do you respond to her pushback?",
@@ -77,7 +83,7 @@ window.CONVERSATION = {
     },
     {
       id: "dp3",
-      label: "Exploring Root Cause",
+      label: "Exploring Root Cause", short: "Root cause", moment: "the root cause",
       sprite: "warm",
       setup: [
         { speaker: "Yuki", text: "Look... after Sarah left, I just picked up her work because nobody else was going to. That was five months ago. Nobody backfilled the role, nobody adjusted my workload." },
@@ -104,7 +110,7 @@ window.CONVERSATION = {
     },
     {
       id: "dp4",
-      label: "Setting Next Steps",
+      label: "Setting Next Steps", short: "Next steps", moment: "the wrap-up",
       sprite: "open",
       setup: [{ speaker: null, text: "Yuki looks at you, waiting to hear what happens next." }],
       prompt: "The conversation is winding down. What do you say?",
@@ -136,6 +142,17 @@ window.CONVERSATION = {
       { min: 10, label: "Supportive Leader", tone: "good", text: "Yuki leaves the conversation feeling heard, supported, and clear on expectations. The working relationship is strengthened, and the performance issue now has a real path forward." },
       { min: 6, label: "Mixed Signals", tone: "mixed", text: "Yuki understands there's a problem but isn't sure you're in her corner. Improvement may happen, but engagement has taken a hit." },
       { min: 0, label: "Missed Opportunity", tone: "poor", text: "The conversation either never happened or made things worse. Expect no improvement and possible attrition." }
+    ]
+  },
+
+  // Prompts for the "plan your own conversation" builder at the end of the debrief.
+  builder: {
+    intro: "Think of someone you need to give feedback to, at work or anywhere else. Draft what you'd say using SBI+I. Nothing you type leaves this page.",
+    fields: [
+      { key: "situation", label: "Situation", prompt: "When and where did it happen?", placeholder: "In Tuesday's client call..." },
+      { key: "behavior", label: "Behavior", prompt: "What exactly did they do or say? Describe it like a camera would.", placeholder: "you answered the budget question before I could..." },
+      { key: "impact", label: "Impact", prompt: "What effect did it have, on you, the team, or the work?", placeholder: "the client heard two different numbers and asked which was right." },
+      { key: "intent", label: "Intent", prompt: "What do you want for them, or what do you want to understand?", placeholder: "I want us to look aligned in front of clients. Can we agree who answers what next time?" }
     ]
   },
 
