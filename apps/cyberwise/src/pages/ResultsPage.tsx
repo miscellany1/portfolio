@@ -9,12 +9,14 @@ import { AchievementGrid } from '../components/results/AchievementGrid.tsx';
 import { EndingNarrative } from '../components/results/EndingNarrative.tsx';
 import { Button } from '../components/common/Button.tsx';
 import { determineEnding } from '../game/endings.ts';
+import { SkillsReport } from '../components/results/SkillsReport.tsx';
 
 export const ResultsPage = () => {
   const navigate = useNavigate();
   const securityScore = useGameStore((s) => s.securityScore);
   const trustLevel = useGameStore((s) => s.trustLevel);
   const choiceHistory = useGameStore((s) => s.choiceHistory);
+  const triageHistory = useGameStore((s) => s.triageHistory);
   const unlockedAchievements = useGameStore((s) => s.unlockedAchievements);
   const gameCompleted = useGameStore((s) => s.gameCompleted);
   const resetGame = useGameStore((s) => s.resetGame);
@@ -68,6 +70,9 @@ export const ResultsPage = () => {
 
       {/* Ending narrative */}
       <EndingNarrative ending={ending} trustPenalized={trustPenalized} originalEndingNarrative={trustPenaltyNarrative} />
+
+      {/* Calibration and triage */}
+      <SkillsReport choiceHistory={choiceHistory} triageHistory={triageHistory} />
 
       {/* Score breakdown */}
       <ScoreBreakdown choiceHistory={choiceHistory} />

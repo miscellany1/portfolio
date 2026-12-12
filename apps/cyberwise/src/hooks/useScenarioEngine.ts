@@ -80,7 +80,7 @@ export const useScenarioEngine = () => {
   }, [store]);
 
   const handleChoice = useCallback(
-    (choice: Choice) => {
+    (choice: Choice, confidence?: 1 | 2 | 3) => {
       if (!currentStep) return;
       store.makeChoice(
         store.currentDay,
@@ -90,7 +90,8 @@ export const useScenarioEngine = () => {
         choice.securityScoreChange,
         choice.trustChange,
         choice.nextBranch,
-        choice.achievementTrigger
+        choice.achievementTrigger,
+        confidence
       );
     },
     [store, currentStep]

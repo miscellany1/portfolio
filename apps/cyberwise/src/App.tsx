@@ -7,6 +7,7 @@ import { DayTransitionPage } from './pages/DayTransitionPage.tsx';
 import { ResultsPage } from './pages/ResultsPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { DaySelectPage } from './pages/DaySelectPage.tsx';
+import { TriagePage } from './pages/TriagePage.tsx';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/objectives" element={<ObjectivesPage />} />
         <Route path="/scenario/:dayId" element={<ScenarioPage />} />
+        <Route path="/triage/:dayId" element={<TriagePage />} />
         <Route path="/transition/:dayId" element={<DayTransitionPage />} />
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/days" element={<DaySelectPage />} />

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { DayId, ChoiceRecord, ChoiceQuality } from '../data/scenarios/types.ts';
+import type { DayId, ChoiceRecord, ChoiceQuality, TriageRecord } from '../data/scenarios/types.ts';
+import { TRIAGE_START_LEVEL, TRIAGE_MAX_LEVEL } from '../data/triage.ts';
 import { INITIAL_SECURITY_SCORE, INITIAL_TRUST_LEVEL, clampScore } from '../game/scoring.ts';
 
 interface GameStore {
@@ -21,6 +22,9 @@ interface GameStore {
   pendingAchievement: string | null;
   trustWarningShown: boolean;
   pendingTrustWarning: boolean;
+  triageLevel: number;
+  triageStreak: number;
+  triageHistory: TriageRecord[];
 
   // Actions
   startGame: () => void;
@@ -32,8 +36,10 @@ interface GameStore {
     scoreChange: number,
     trustChange: number,
     nextBranch?: string,
-    achievementTrigger?: string
+    achievementTrigger?: string,
+    confidence?: 1 | 2 | 3
   ) => void;
+  recordTriage: (record: TriageRecord) => void;
   advanceStep: () => void;
   goBackStep: () => void;
   completeDay: () => void;
@@ -66,6 +72,9 @@ export const useGameStore = create<GameStore>()(
       pendingAchievement: null,
       trustWarningShown: false,
       pendingTrustWarning: false,
+      triageLevel: TRIAGE_START_LEVEL,
+      triageStreak: 0,
+      triageHistory: [],
 
       startGame: () =>
         set({
@@ -85,9 +94,12 @@ export const useGameStore = create<GameStore>()(
           pendingAchievement: null,
           trustWarningShown: false,
           pendingTrustWarning: false,
+          triageLevel: TRIAGE_START_LEVEL,
+          triageStreak: 0,
+          triageHistory: [],
         }),
 
-      makeChoice: (dayId, stepId, choiceId, quality, scoreChange, trustChange, nextBranch, achievementTrigger) =>
+      makeChoice: (dayId, stepId, choiceId, quality, scoreChange, trustChange, nextBranch, achievementTrigger, confidence) =>
         set((state) => {
           const record: ChoiceRecord = {
             dayId,
@@ -96,6 +108,7 @@ export const useGameStore = create<GameStore>()(
             quality,
             scoreChange,
             trustChange,
+            confidence,
           };
           const newAchievements = [...state.unlockedAchievements];
           let pending: string | null = null;
@@ -211,6 +224,21 @@ export const useGameStore = create<GameStore>()(
 
       completeGame: () => set({ gameCompleted: true }),
 
+      // Adaptive difficulty: two right in a row moves up a level, a miss moves down one.
+      recordTriage: (record) =>
+        set((state) => {
+          const streak = record.correct ? state.triageStreak + 1 : 0;
+          let level = state.triageLevel;
+          if (!record.correct) level = Math.max(1, level - 1);
+          else if (streak >= 2) level = Math.min(TRIAGE_MAX_LEVEL, level + 1);
+          return {
+            triageHistory: [...state.triageHistory, record],
+            triageLevel: level,
+            triageStreak: record.correct && streak >= 2 ? 0 : streak,
+            securityScore: clampScore(state.securityScore + record.points),
+          };
+        }),
+
       jumpToDay: (day) =>
         set((state) => {
           // Reverse score/trust changes from any previous choices on this day
@@ -221,6 +249,7 @@ export const useGameStore = create<GameStore>()(
             scoreAdjust -= c.scoreChange;
             trustAdjust -= c.trustChange;
           }
+          for (const t of state.triageHistory) if (t.dayId === day) scoreAdjust -= t.points;
           const newTrust = clampScore(state.trustLevel + trustAdjust);
           return {
             gameStarted: true,
@@ -233,6 +262,7 @@ export const useGameStore = create<GameStore>()(
             securityScore: clampScore(state.securityScore + scoreAdjust),
             trustLevel: newTrust,
             choiceHistory: state.choiceHistory.filter((c) => c.dayId !== day),
+            triageHistory: state.triageHistory.filter((t) => t.dayId !== day),
             completedDays: state.completedDays.filter((d) => d !== day),
             // Re-evaluate whether warning should have been shown based on new trust
             trustWarningShown: newTrust < 20 ? state.trustWarningShown : false,
@@ -258,6 +288,9 @@ export const useGameStore = create<GameStore>()(
           pendingAchievement: null,
           trustWarningShown: false,
           pendingTrustWarning: false,
+          triageLevel: TRIAGE_START_LEVEL,
+          triageStreak: 0,
+          triageHistory: [],
         }),
 
       setShowingFeedback: (showing) => set({ showingFeedback: showing }),

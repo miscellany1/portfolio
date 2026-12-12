@@ -21,6 +21,14 @@ const sections = [
     content: `Every choice triggers a three-part feedback panel: quality rating with score impact, instructional explanation of why the choice matters, and real-world context connecting the scenario to actual cybersecurity practice. This approach follows Merrill's First Principles of Instruction by integrating new knowledge with real-world application.`,
   },
   {
+    title: 'Confidence and Calibration',
+    content: `Before seeing the outcome of any decision, learners rate how sure they are. The report card turns this into a calibration score: how well confidence matched accuracy. In security, the dangerous learner isn't the one who's unsure, it's the one who's certain and wrong, so the game makes that pattern visible instead of hiding it inside a single score.`,
+  },
+  {
+    title: 'Adaptive Inbox Triage',
+    content: `Each day ends with three emails to Trust, Delete, or Report. Two correct calls in a row raise the threat level, from obvious scams to thread hijacks and lookalike domains. A miss eases it back down. Reporting phishing scores higher than quietly deleting it, because reporting is the behavior that protects everyone else.`,
+  },
+  {
     title: 'Technical Implementation',
     content: `Built with React, TypeScript, Tailwind CSS, Framer Motion, and Zustand. The architecture separates pure game data and logic from UI components, making content easy to update without touching code. State persists to localStorage for session continuity. Fully static - no backend required.`,
   },

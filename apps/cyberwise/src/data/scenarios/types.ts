@@ -120,4 +120,18 @@ export interface ChoiceRecord {
   quality: ChoiceQuality;
   scoreChange: number;
   trustChange: number;
+  /** 1 = guessing, 2 = fairly sure, 3 = certain */
+  confidence?: 1 | 2 | 3;
+}
+
+export interface TriageRecord {
+  dayId: DayId;
+  emailId: string;
+  level: number;
+  isPhishing: boolean;
+  action: 'trust' | 'delete' | 'report';
+  correct: boolean;
+  best: boolean;
+  points: number;
+  confidence: 1 | 2 | 3;
 }

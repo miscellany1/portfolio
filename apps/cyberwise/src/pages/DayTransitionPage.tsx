@@ -15,6 +15,7 @@ export const DayTransitionPage = () => {
   const securityScore = useGameStore((s) => s.securityScore);
   const trustLevel = useGameStore((s) => s.trustLevel);
   const choiceHistory = useGameStore((s) => s.choiceHistory);
+  const triageHistory = useGameStore((s) => s.triageHistory);
   const advanceToNextDay = useGameStore((s) => s.advanceToNextDay);
   const completeGame = useGameStore((s) => s.completeGame);
 
@@ -69,6 +70,14 @@ export const DayTransitionPage = () => {
             </p>
             <p className="text-2xl font-bold font-mono text-text-primary">{dayScore}%</p>
           </div>
+          {triageHistory.some((t) => t.dayId === day) && (
+            <div className="rounded-lg border border-border-subtle bg-surface-raised p-3 shadow-sm">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">Inbox Triage</p>
+              <p className="text-2xl font-bold font-mono text-text-primary">
+                {triageHistory.filter((t) => t.dayId === day && t.correct).length}/{triageHistory.filter((t) => t.dayId === day).length}
+              </p>
+            </div>
+          )}
         </div>
       </motion.div>
 

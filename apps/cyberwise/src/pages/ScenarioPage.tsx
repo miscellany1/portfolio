@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useScenarioEngine } from '../hooks/useScenarioEngine.ts';
@@ -12,6 +12,9 @@ import { ConsequenceScene } from '../components/scenario/ConsequenceScene.tsx';
 import { SimulationRenderer } from '../components/simulation/SimulationRenderer.tsx';
 import { Button } from '../components/common/Button.tsx';
 import { TrustWarningModal } from '../components/scenario/TrustWarningModal.tsx';
+import { ConfidencePicker, CalibrationNote } from '../components/scenario/ConfidencePicker.tsx';
+import { calibrationMessage, isRight } from '../game/calibration.ts';
+import type { Choice } from '../data/scenarios/types.ts';
 
 export const ScenarioPage = () => {
   const { dayId } = useParams<{ dayId: string }>();
@@ -38,6 +41,11 @@ export const ScenarioPage = () => {
     handleGoBack,
   } = useScenarioEngine();
 
+  // A picked answer waits here until the learner says how sure they are.
+  const [pending, setPending] = useState<Choice | null>(null);
+  const choiceHistory = useGameStore((s) => s.choiceHistory);
+  useEffect(() => setPending(null), [currentStep?.id]);
+
   // Redirect if game not started
   useEffect(() => {
     if (!gameStarted) navigate('/');
@@ -46,13 +54,18 @@ export const ScenarioPage = () => {
   // Navigate to transition when day is complete
   useEffect(() => {
     if (isDayComplete) {
-      navigate(`/transition/${dayId}`);
+      navigate(`/triage/${dayId}`);
     }
   }, [isDayComplete, dayId, navigate]);
 
   if (!currentStep || !dayId) return null;
 
   const stepNumber = useGameStore.getState().currentStepIndex + 1;
+  const lastRecord = choiceHistory[choiceHistory.length - 1];
+  const calibration =
+    showingFeedback && selectedChoice && lastRecord?.confidence
+      ? calibrationMessage(lastRecord.confidence, isRight(selectedChoice.quality))
+      : null;
 
   return (
     <div className="space-y-6">
@@ -90,6 +103,7 @@ export const ScenarioPage = () => {
       {showingFeedback && selectedChoice ? (
         <>
           <ConsequenceScene quality={selectedChoice.quality} visible={true} />
+          {calibration && <CalibrationNote tone={calibration.tone} text={calibration.text} />}
           <FeedbackPanel
             choice={selectedChoice}
             optimalChoice={currentStep.choices.find((c) => c.quality === 'optimal') ?? null}
@@ -113,12 +127,21 @@ export const ScenarioPage = () => {
               key={choice.id}
               choice={choice}
               index={i}
-              onSelect={handleChoice}
+              onSelect={(c) => setPending(c)}
               disabled={showingFeedback}
-              selected={choice.id === selectedChoice?.id}
+              selected={choice.id === pending?.id}
               locked={lockedChoiceIds.has(choice.id)}
             />
           ))}
+          {pending && (
+            <ConfidencePicker
+              onPick={(c) => {
+                const picked = pending;
+                setPending(null);
+                handleChoice(picked, c);
+              }}
+            />
+          )}
           {canGoBack && (
             <div className="pt-2">
               <Button variant="ghost" size="sm" onClick={handleGoBack}>
