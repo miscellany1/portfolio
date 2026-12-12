@@ -8,9 +8,9 @@ import PullQuote from "../components/PullQuote.astro";
 import ScormLab from "../components/ScormLab.astro";
 
 const stats = [
-  { value: "12", label: "Graded steps", detail: "Spot it, then name it, in six rooms" },
-  { value: "0 → 12", label: "Tracked interactions", detail: "The Twine version reported nothing" },
-  { value: "69%", label: "Smaller", detail: "494 KB to 152 KB, fonts included" },
+  { value: "15", label: "Graded steps", detail: "Six rooms on a skill tree, plus a capstone" },
+  { value: "0 → 15", label: "Tracked interactions", detail: "The Twine version reported nothing" },
+  { value: "66%", label: "Smaller", detail: "494 KB to 169 KB, fonts included" },
   { value: "2", label: "Content errors fixed", detail: "Found when I audited my own game" },
 ];
 
@@ -51,6 +51,14 @@ const decisions = [
     body: "Every option has its own feedback that explains why it does or doesn't fit this moment. Picking confirmation bias in the crowd scene tells you that the push is coming from the crowd, not from a belief he walked in with. That's the distinction the learner actually needs.",
   },
   {
+    title: "Progression is a skill tree, not a hallway.",
+    body: "The original walked you through the biases in a fixed order. Now the six rooms sit on three branches grouped by how the bias works: what we believe, numbers and odds, and the stories we tell ourselves. You pick where to start, clearing a room unlocks the next one on its branch, and a room only turns solid gold when you got both steps right on the first try. The tree does real work: it shows learners how the biases relate, and it makes mastery visible instead of just completion.",
+  },
+  {
+    title: "The capstone tests the hard part.",
+    body: "Clearing all six rooms opens the Hall of Mirrors, three new scenes where each bias is paired with its closest look-alike: confirmation bias against availability, anchoring against the gambler's fallacy, self-serving bias against social proof. Naming a bias in its own room is one skill. Telling it apart from its twin with nothing labeled is the one that transfers.",
+  },
+  {
     title: "Retries are free. Scores aren't.",
     body: "I kept the forgiving feel of the original. You can always try again and keep moving. But only the first answer counts toward the score and gets sent to the LMS as an interaction, so the data reflects what the learner knew, not how many buttons they tried.",
   },
@@ -65,13 +73,14 @@ const decisions = [
 ];
 
 const fixes = [
+  ["Structure", "A fixed sequence of scenes", "A skill tree with three branches, unlocks, mastery states, and a capstone"],
   ["Question design", "Pick the bias name from four buttons", "Spot the flaw in plain language, then name the bias"],
   ["Feedback", "Definition of whichever bias you clicked", "Written per option, explaining why it does or doesn't fit this scene"],
   ["Self-serving bias", "A customer blaming vendors (actually attribution error)", "A merchant who credits himself for good days and blames the rain for bad ones"],
   ["Availability heuristic", "Yes and No both counted as right", "A caravan leader picks a road by a vivid ballad instead of the loss ledger"],
   ["Objectives", "None stated", "Three objectives on the title screen"],
   ["Transfer", "Fantasy examples only", "A workplace example for every bias, plus a field guide at the end"],
-  ["Tracking", "None", "SCORM 1.2: status, score, 12 interactions with latency, and resume"],
+  ["Tracking", "None", "SCORM 1.2: status, score, 15 interactions with latency, and resume"],
 ];
 ---
 
@@ -214,8 +223,8 @@ const fixes = [
           </p>
           <div class="grid gap-4 sm:grid-cols-3 max-w-4xl">
             {[
-              ["content.js", "Every scene, option, and line of feedback, plus the objectives and the field guide. Rewriting a room never means touching code."],
-              ["app.js", "Renders rooms, shuffles options every play, handles keyboard controls, scores first attempts, and builds the debrief."],
+              ["content.js", "Every scene, option, and line of feedback, plus the tree layout, objectives, and field guide. Moving a room to another branch is a one-line change."],
+              ["app.js", "Runs the skill tree and unlock rules, renders rooms, shuffles options every play, scores first attempts, and builds the debrief."],
               ["scorm.js", "The same SCORM 1.2 wrapper I use across my builds: status, score, one interaction per step with latency, and resume."],
             ].map(([file, text]) => (
               <div class="bg-surface-raised border border-border-subtle rounded-xl p-5 shadow-sm">

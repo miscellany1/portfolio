@@ -18,8 +18,8 @@ window.MAZE = {
 
   intro: [
     "Welcome, adventurer, to the Mind Maze. It winds through a bustling market where every stall hides a trap for the mind.",
-    "In each room you'll watch someone make a decision. First, spot what's going wrong in their thinking. Then name the bias behind it. Get both right on the first try to earn the room's full insight.",
-    "Wrong answers aren't dead ends. Read the feedback, try again, and keep moving."
+    "The maze has three branches, and you choose your path. In each room you'll watch someone make a decision. First, spot what's going wrong in their thinking. Then name the bias behind it. Get both right on the first try to master the room.",
+    "Clear a room to unlock the next one on its branch. Clear all six to open the Hall of Mirrors, where the biases start to look alike."
   ],
 
   biases: [
@@ -281,9 +281,82 @@ window.MAZE = {
     }
   ],
 
+  // Skill tree: each branch opens with its first room; the second unlocks when the first is cleared.
+  tree: [
+    { name: "What We Believe", blurb: "How beliefs form and protect themselves", rooms: ["confirmation", "social-proof"] },
+    { name: "Numbers and Odds", blurb: "How first numbers and streaks bend judgment", rooms: ["anchoring", "gamblers-fallacy"] },
+    { name: "Stories We Tell", blurb: "How memory and ego rewrite what happened", rooms: ["availability", "self-serving"] }
+  ],
+
+  // Capstone: unlocks when all six rooms are cleared. Each mirror pits a bias against its closest look-alike.
+  capstone: {
+    id: "mirrors",
+    rune: "VII",
+    place: "The Hall of Mirrors",
+    intro: "At the heart of the maze is a hall of warped mirrors. Each one shows a scene where two biases look almost identical. Telling them apart is the real test.",
+    items: [
+      {
+        scene: [
+          "A guard captain is certain the north gate is the city's weak point. He reads every north gate report closely and skims the rest.",
+          "When a south gate report mentions a breach, he decides it must be a clerical error."
+        ],
+        prompt: "Which bias is driving the captain?",
+        options: [
+          { text: "Confirmation bias", correct: true,
+            feedback: "Right. He started with a belief and is filtering reports to protect it, reading closely what fits and explaining away what doesn't." },
+          { text: "Availability heuristic",
+            feedback: "This is the look-alike. Availability would be judging the risk by whichever breach story is most vivid. The captain isn't recalling a memorable example, he's discounting evidence that contradicts him." },
+          { text: "Anchoring bias",
+            feedback: "There's no starting number or first impression he's adjusting from. He's defending a conclusion." },
+          { text: "Social proof",
+            feedback: "Nobody else's opinion comes into it. This is about how he treats evidence." }
+        ]
+      },
+      {
+        scene: [
+          "All season, saffron has sold for fifty silver an ounce. This week a merchant offers it at thirty, and a spice trader buys his whole stock, calling it a steal.",
+          "What she hasn't checked: the harvest was triple last year's, and every other stall in the city is selling it for twenty."
+        ],
+        prompt: "Which bias led to the purchase?",
+        options: [
+          { text: "Anchoring bias", correct: true,
+            feedback: "Right. Fifty silver became her reference point, so thirty felt cheap, even though the actual market had moved to twenty." },
+          { text: "Gambler's fallacy",
+            feedback: "This is the look-alike. The gambler's fallacy is about thinking a streak changes the odds of a random event. She isn't betting on a streak, she's measuring the price against an old number." },
+          { text: "Availability heuristic",
+            feedback: "She's not judging likelihood from a vivid memory. A single remembered price is setting her sense of value." },
+          { text: "Confirmation bias",
+            feedback: "She isn't defending a belief against evidence. She just never looked past the first number." }
+        ]
+      },
+      {
+        scene: [
+          "After the guild's festival stall sells almost nothing, the guildmaster tells the council: \"Every other guild's stall was empty too. Festivals just aren't what they used to be.\"",
+          "Two weeks earlier, when the spring fair stall sold out, he gave a long speech about his own planning."
+        ],
+        prompt: "Which bias is the guildmaster showing?",
+        options: [
+          { text: "Self-serving bias", correct: true,
+            feedback: "Right. The sellout was his planning. The flop was the festival. Credit lands on him and blame lands everywhere else." },
+          { text: "Social proof",
+            feedback: "This is the look-alike. He mentions the other guilds, but he isn't following them. He's using them to move the blame off himself." },
+          { text: "Confirmation bias",
+            feedback: "He isn't weighing evidence for a belief. The pattern is in how he explains his own wins and losses." },
+          { text: "Anchoring bias",
+            feedback: "No reference point is shaping his judgment here. Compare how he explains the good result and the bad one." }
+        ]
+      }
+    ],
+    insight: {
+      definition: "Biases rarely show up alone or labeled. The skill isn't remembering six definitions, it's noticing which mechanism is actually at work when two of them look alike.",
+      tell: "Ask what the person is doing with information: filtering it (confirmation), recalling it (availability), measuring from it (anchoring), reading a streak in it (gambler's fallacy), following others (social proof), or assigning credit (self-serving).",
+      atWork: "In a project retro, \"the stakeholders never read the brief\" could be self-serving bias, or it could be true. Asking which mechanism might be at play is how you find out."
+    }
+  },
+
   reflection: {
     id: "dissonance",
-    rune: "VII",
+    rune: "VIII",
     place: "The Sweet Stall",
     scene: [
       "Your last stop is a stall of pastries glazed so thick they shine. You care about your health, and you know these are the opposite of that. You buy one anyway.",
@@ -306,8 +379,8 @@ window.MAZE = {
   },
 
   tiers: [
-    { min: 11, title: "Master of the Maze", text: "You saw through nearly every trap on the first try. You can tell these biases apart, not just name them." },
-    { min: 8, title: "Seasoned Wanderer", text: "You found your way through most rooms cleanly. Review the ones marked below, especially any you named but didn't spot." },
+    { min: 14, title: "Master of the Maze", text: "You saw through nearly every trap on the first try, mirrors included. You can tell these biases apart, not just name them." },
+    { min: 10, title: "Seasoned Wanderer", text: "You found your way through most rooms cleanly. Review the ones marked below, especially any you named but didn't spot." },
     { min: 0, title: "Still Finding the Way", text: "The maze got the better of you a few times, which is exactly what it's for. Review the field guide below and run it again." }
   ]
 };
