@@ -26,7 +26,7 @@ export const projects: Project[] = [
     image: "/thumbs/the-conversation.webp",
     subtitle: "Branching Scenario \u00B7 Custom SCORM",
     description:
-      "A branching scenario where learners practice navigating a tough performance conversation, scored against the SBI+I feedback model. Originally built in Articulate Storyline, then rebuilt as a hand-coded SCORM 1.2 package.",
+      "A branching scenario where learners practice navigating a tough performance conversation, scored against the SBI+I feedback model. The debrief charts Yuki's mood across the conversation, lets learners replay any decision to see how she would have reacted, and ends with a builder for drafting a real SBI+I conversation. Originally built in Articulate Storyline, then rebuilt as a hand-coded SCORM 1.2 package.",
     skills: [
       "Branching scenario design",
       "Simulation-based assessment",
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     image: "/thumbs/teachready.webp",
     subtitle: "Faculty Course \u00B7 Custom SCORM",
     description:
-      "An online teaching course for university faculty, first built in Articulate Rise. After a CourseEval audit, I rebuilt it as a hand-coded SCORM 1.2 course and fixed every finding.",
+      "An online teaching course for university faculty, first built in Articulate Rise. After a CourseEval audit, I rebuilt it as a hand-coded SCORM 1.2 course and fixed every finding. Experienced faculty can now test out of lessons, a capstone scenario pulls the whole course together, and a mixed final review shows growth against the pre-check.",
     skills: [
       "Faculty development",
       "Course evaluation and revision",
@@ -76,11 +76,12 @@ export const projects: Project[] = [
     image: "/thumbs/cyberwise.webp",
     subtitle: "Cybersecurity Awareness Training",
     description:
-      "A scenario-based cybersecurity training experience that teaches employees to recognize phishing, social engineering, and data handling risks through realistic, branching decision scenarios with immediate corrective feedback.",
+      "A scenario-based cybersecurity training experience that teaches employees to recognize phishing, social engineering, and data handling risks through realistic, branching decision scenarios with immediate corrective feedback. Learners rate their confidence before every call, and each day ends with an adaptive inbox triage that rewards reporting phishing over quietly deleting it.",
     skills: [
       "Scenario-based learning",
       "Branching narratives",
-      "Corrective feedback design",
+      "Confidence calibration",
+      "Adaptive difficulty",
       "Risk awareness training",
     ],
     tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],

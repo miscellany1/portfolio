@@ -136,8 +136,33 @@ const bugs = [
       </div>
     </section>
 
-    <!-- How it's built -->
+    <!-- New in the rebuild -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">What the rebuild made possible</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            Once the scenario was code instead of slides, the debrief stopped being a score screen and became the part where most of the learning happens. None of this would have been practical in Storyline.
+          </p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {[
+              ["Objectives up front", "The title screen now says what you'll practice. It was the one gap my own audit flagged in both versions."],
+              ["Yuki's mood, charted", "The debrief plots how Yuki felt after every decision. Rapport was always tracked behind the scenes. Now learners can see the consequences add up."],
+              ["What if I'd said something else?", "Any decision can be opened to show how Yuki would have reacted to each option at that exact moment. Seeing the road not taken is the strongest feedback a soft-skills scenario can give."],
+              ["Plan a real one", "The debrief ends with an SBI+I builder for a conversation the learner actually needs to have. Live hints flag judgment words in the behavior and nudge the intent toward a question. Nothing typed leaves the page."],
+            ].map(([t, b]) => (
+              <article class="rounded-xl border border-border-subtle bg-surface-raised p-6 shadow-sm">
+                <h3 class="font-semibold text-text-primary mb-2">{t}</h3>
+                <p class="text-sm text-text-secondary leading-relaxed">{b}</p>
+              </article>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
+    <!-- How it's built -->
+    <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <SectionReveal client:visible>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">How it's built</h2>
@@ -181,7 +206,7 @@ const bugs = [
     </section>
 
     <!-- Download -->
-    <section class="py-16 sm:py-20 bg-surface text-center">
+    <section class="py-16 sm:py-20 bg-surface-overlay text-center">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
         <SectionReveal client:visible>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Want to see it running in an LMS?</h2>

@@ -124,7 +124,7 @@ const tier =
 // Second audit: The Conversation, Storyline original vs. custom SCORM rebuild.
 const convo: { name: string; before: Rating; after: Rating; note: string }[] = [
   { name: "Categorization", before: 3, after: 3, note: "Four decisions with a clear arc from opening to action plan. Unchanged." },
-  { name: "Objective Alignment", before: 2, after: 2, note: "Neither version states its objectives. The debrief teaches SBI+I, but the learner never sees the goal up front. Still open." },
+  { name: "Objective Alignment", before: 2, after: 3, note: "The one gap this audit found in both versions. The rebuild now states three objectives on the title screen, added after scoring." },
   { name: "Content Accuracy", before: 3, after: 3, note: "The feedback model is sound in both. Same script." },
   { name: "Scaffolding and Sequencing", before: 3, after: 3, note: "Setup, decision, reaction, coaching, repeated four times. Unchanged." },
   { name: "Learner Engagement", before: 3, after: 4, note: "Yuki's mood now builds across the conversation instead of resetting at every decision, so choices feel like they add up." },
@@ -341,7 +341,7 @@ const convoAfter = mean(convo.map((c) => c.after));
               One audit could be a fluke, so I ran the framework again on The Conversation, scoring my original Storyline build and the custom SCORM rebuild side by side. Same rubric, same reviewer, same honesty.
             </p>
             <p>
-              The rebuild moved from <strong class="text-text-primary">{convoBefore.toFixed(2)} to {convoAfter.toFixed(2)}</strong>. Most of that came from functionality, tracking, and accessibility, which is what you'd expect from leaving an authoring tool. The part I like most is the row that didn't move: neither version states its objectives. A rebuild fixes what you build, not what you forgot to design, and the rubric caught that both times.
+              The rebuild moved from <strong class="text-text-primary">{convoBefore.toFixed(2)} to {convoAfter.toFixed(2)}</strong>. Most of that came from functionality, tracking, and accessibility, which is what you'd expect from leaving an authoring tool. The row I learned the most from is objective alignment: on the first pass it didn't move, because neither version stated its objectives. A rebuild fixes what you build, not what you forgot to design. The rubric caught it both times, so I went back and added them.
             </p>
           </div>
           <div class="bg-surface-raised border border-border-subtle rounded-xl overflow-hidden shadow-sm">

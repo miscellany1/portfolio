@@ -172,6 +172,29 @@ const fixes = [
       </div>
     </section>
 
+    <section class="py-16 sm:py-20 bg-surface-overlay">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <SectionReveal client:visible>
+          <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Beyond the audit</h2>
+          <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
+            The re-score left two honest gaps: one fixed path through the lessons, and assessment that never asked faculty to put it all together. So I kept going.
+          </p>
+          <div class="grid gap-4 md:grid-cols-3">
+            {[
+              ["Test out of what you know", "An optional pre-check asks one question per lesson. Answer it correctly and that lesson is marked as tested out. Experienced faculty skip what they already know, and the lessons stay open if they want a refresher."],
+              ["A capstone that pulls it together", "Jordan, a student who was doing well, has missed two assignments and is lost. Six decisions, each drawing on a different lesson, ask faculty to help Jordan and fix the course so the next student doesn't slip."],
+              ["A mixed final review", "The pre-check questions come back at the end, shuffled across lessons. Retrieving earlier material is what makes it stick, and learners who took the pre-check see their own before and after."],
+            ].map(([t, b]) => (
+              <article class="rounded-xl border border-border-subtle bg-surface-raised p-6 shadow-sm">
+                <h3 class="font-semibold text-text-primary mb-2">{t}</h3>
+                <p class="text-sm text-text-secondary leading-relaxed">{b}</p>
+              </article>
+            ))}
+          </div>
+        </SectionReveal>
+      </div>
+    </section>
+
     <section class="py-16 sm:py-20 bg-surface text-center border-t border-border-subtle">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
         <SectionReveal client:visible>
