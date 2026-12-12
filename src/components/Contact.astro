@@ -2,54 +2,44 @@
 import SectionReveal from "./SectionReveal.tsx";
 ---
 
-<section id="contact" class="py-24 bg-surface-overlay">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+<section id="contact" class="relative overflow-hidden bg-surface-dark text-white">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute -top-32 -right-24 w-[32rem] h-[32rem] rounded-full bg-accent/20 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-24 w-[28rem] h-[28rem] rounded-full bg-accent-gold/10 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
     <SectionReveal client:visible>
-      <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Contact</p>
-      <h2 class="text-3xl sm:text-4xl font-serif text-text-primary mb-2">
-        Let's build something people want to play.
-      </h2>
-      <div
-        class="bg-surface-raised border border-border-subtle rounded-xl p-6 sm:p-8 hover:border-accent/30 transition-colors mt-8 shadow-sm"
-      >
-        <p class="text-text-primary leading-relaxed mb-2">
-          I'm always interested in collaborating on interactive learning projects,
-          scenario-based training, or anything that blends instructional design with
-          creative technology.
-        </p>
-        <p class="text-text-secondary mb-6">
-          If you have a project in mind or just want to connect, drop me a line.
-        </p>
-        <div class="flex flex-wrap gap-3">
-        <a
-          href="mailto:lsheehan27@gmail.com"
-          class="inline-flex items-center gap-3 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg transition-colors"
-        >
-          <svg
-            class="w-5 h-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.5"
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-accent-gold mb-4">Contact</p>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[1.08] mb-6">
+            Let's build something people want to play.
+          </h2>
+          <p class="text-lg text-white/70 leading-relaxed max-w-xl">
+            I'm always up for interactive learning projects, scenario-based training, or anything that
+            blends instructional design with creative technology. Got a project in mind? Drop me a line.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 lg:justify-end">
+          <a
+            href="mailto:lsheehan27@gmail.com"
+            class="inline-flex items-center gap-3 px-6 py-3.5 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg shadow-lg shadow-accent/20 transition-colors"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-            ></path>
-          </svg>
-          Send Me an Email
-        </a>
-        <a
-          href="https://www.linkedin.com/in/liam-sheehan-221b94154"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-3 px-6 py-3 border border-border-subtle hover:border-accent text-text-primary font-medium rounded-lg transition-colors"
-        >
-          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          Connect on LinkedIn
-        </a>
-      </div>
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            Send Me an Email
+          </a>
+          <a
+            href="https://www.linkedin.com/in/liam-sheehan-221b94154"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 px-6 py-3.5 border border-white/20 hover:border-white/50 hover:bg-white/5 text-white font-medium rounded-lg transition-colors"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            Connect on LinkedIn
+          </a>
+        </div>
       </div>
     </SectionReveal>
   </div>

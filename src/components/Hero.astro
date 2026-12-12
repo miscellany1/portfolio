@@ -17,25 +17,25 @@ const stackItems = projects
     ></div>
   </div>
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-24 sm:pt-28 lg:pt-32 lg:pb-32 grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center">
-    <div class="text-center lg:text-left">
+  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20 grid gap-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center">
+    <div>
       <p class="reveal text-accent font-semibold text-xs tracking-widest uppercase mb-5" style="--d:0ms">
         Learning Experience Engineer
       </p>
       <h1 class="reveal font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-text-primary mb-7" style="--d:80ms">
         Where game design meets <span class="relative whitespace-nowrap"><span class="relative z-10">learning design.</span><span class="absolute left-0 right-0 bottom-1 h-3 sm:h-[1.1rem] bg-accent-gold/70 -z-0 rounded-sm" aria-hidden="true"></span></span>
       </h1>
-      <p class="reveal text-lg sm:text-xl text-text-secondary max-w-xl mx-auto lg:mx-0 mb-5" style="--d:160ms">
+      <p class="reveal text-lg sm:text-xl text-text-secondary max-w-xl mb-5" style="--d:160ms">
         I design scenario-based training and engineer it as custom SCORM:
         lighter, fully tracked, and never locked to an authoring tool.
         Storyline and Rise when they're the right fit.
       </p>
-      <p class="reveal text-sm sm:text-base text-text-secondary max-w-xl mx-auto lg:mx-0 mb-10" style="--d:220ms">
+      <p class="reveal text-sm sm:text-base text-text-secondary max-w-xl mb-10" style="--d:220ms">
         <span class="block sm:inline lg:block">Now building field learning at <span class="text-text-primary font-medium">Symbotic</span></span>
         <span class="hidden sm:inline lg:hidden mx-2 text-accent-gold" aria-hidden="true">&middot;</span>
         <span class="block sm:inline lg:block">Previously <span class="text-text-primary font-medium">Epic Games</span> Trust &amp; Safety</span>
       </p>
-      <div class="reveal flex flex-wrap items-center justify-center lg:justify-start gap-3" style="--d:300ms">
+      <div class="reveal flex flex-wrap items-center gap-3" style="--d:300ms">
         <a
           href="/#projects"
           class="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent-hover text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all"
@@ -53,7 +53,7 @@ const stackItems = projects
       </div>
     </div>
 
-    <div class="reveal" style="--d:200ms">
+    <div class="reveal hidden lg:block" style="--d:200ms">
       <HeroStack client:load items={stackItems} />
     </div>
   </div>

@@ -57,11 +57,6 @@ export default function ProjectCard({
 
   const body = (
     <div className={featured ? "flex flex-col justify-center" : "flex flex-col flex-1 p-6"}>
-      {featured && (
-        <span className="self-start mb-4 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest bg-accent-gold/10 text-accent-gold border border-accent-gold/25 rounded-full">
-          Featured
-        </span>
-      )}
       <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-2">
         {project.subtitle}
       </p>

@@ -106,7 +106,7 @@ export const projects: Project[] = [
       "Distractor design",
       "Transfer to the workplace",
     ],
-    tech: ["SCORM 1.2", "JavaScript", "HTML/CSS", "Twine (original)"],
+    tech: ["Custom SCORM 1.2", "JavaScript", "HTML/CSS", "Twine (original)"],
     demoUrl: "/mindmaze-scorm/index.html",
     linkLabel: "Play Game",
     caseStudyUrl: "/mindmaze-rebuilt",
