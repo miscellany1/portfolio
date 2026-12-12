@@ -233,3 +233,49 @@ figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Pre-check, capstone, review ---------- */
+.lesson-nav .extra { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.lesson-nav .extra + .extra { border-top: 0; }
+.lesson-nav .extra .status { font-size: 0.78rem; }
+.lesson-nav .nav-tag { grid-column: 2; justify-self: start; margin-top: 0.2rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+.lesson-nav .tested .status { background: transparent; border-color: var(--teal); color: var(--teal); }
+
+.precheck-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.6rem; padding: 1rem 1.2rem; border-radius: var(--radius); border: 1px dashed rgba(47, 179, 207, 0.5); background: rgba(47, 179, 207, 0.08); }
+.precheck-cta p { margin: 0; flex: 1 1 18rem; color: #dfe7f5; font-size: 0.98rem; }
+
+.tested-banner { margin: 0 0 1.6rem; padding: 0.85rem 1.1rem; border-radius: 10px; background: rgba(47, 179, 207, 0.1); border: 1px solid rgba(47, 179, 207, 0.35); color: var(--teal-dark); font-weight: 500; font-size: 0.95rem; }
+.step-ref { margin: 0 0 0.5rem; display: inline-block; padding: 0.15rem 0.6rem; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--teal-dark); }
+.lesson-body .quote { font-family: var(--head); font-weight: 600; font-size: 1.15rem; color: var(--ink); border-left: 4px solid var(--teal); padding: 0.3rem 0 0.3rem 1rem; }
+
+.qset .activity + .activity { margin-top: 1.25rem; }
+.qset .lesson-foot { align-items: center; }
+
+.pc-results .lead { margin-bottom: 1.25rem; }
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1.25rem; }
+.pc-item { display: grid; grid-template-columns: 1.8rem 1fr auto; gap: 0.7rem; align-items: center; padding: 0.75rem 0.9rem; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; font-size: 0.93rem; font-weight: 500; transition: border-color 0.2s; }
+.pc-item:hover { border-color: var(--navy); }
+.pc-num { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--bg); font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.pc-tag { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 99px; white-space: nowrap; }
+.pc-item.is-skip .pc-tag { background: var(--good-bg); color: var(--good); }
+.pc-item.is-skip .pc-num { background: var(--good-bg); color: var(--good); }
+.pc-item.is-take .pc-tag { background: var(--mid-bg); color: var(--mid); }
+
+.rv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+.rv-stats div { padding: 1rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+.rv-stats b { display: block; font-family: var(--head); font-size: 1.6rem; color: var(--navy); }
+.rv-stats span { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.rv-item { padding: 1rem 1.2rem; border-radius: 12px; background: var(--card); border: 1px solid var(--line); border-left-width: 4px; margin-bottom: 0.75rem; }
+.rv-item.good { border-left-color: var(--good); }
+.rv-item.bad { border-left-color: var(--bad); }
+.rv-item p { margin: 0 0 0.35rem; }
+.rv-from { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-dark); }
+.rv-q { font-weight: 600; color: var(--ink); }
+.rv-yours { color: var(--bad); font-size: 0.93rem; }
+.rv-best { color: var(--good); font-size: 0.93rem; font-weight: 500; }
+.rv-why { color: var(--body); font-size: 0.93rem; }
+.rv-link { font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+
+@media (max-width: 720px) {
+  .pc-grid { grid-template-columns: 1fr; }
+}

@@ -18,10 +18,13 @@
     });
   });
 
-  var state = { visited: {}, checks: {}, scen: {}, lesson: null };
+  scenarios.push({ id: C.capstone.id, lesson: "capstone" });
+  var state = { visited: {}, checks: {}, scen: {}, lesson: null, testedOut: {}, pre: null, review: null };
+  var TOTAL_UNITS = C.lessons.length + 2; // lessons + capstone + final review
 
   // ---------- Progress ----------
   function lessonDone(lesson) {
+    if (state.testedOut[lesson.id]) return true;
     if (!state.visited[lesson.id]) return false;
     return lesson.blocks.every(function (b) {
       if (b.type === "check") return state.checks[b.id] && state.checks[b.id].solved;
@@ -30,15 +33,26 @@
     });
   }
   function doneCount() { return C.lessons.filter(lessonDone).length; }
+  function capstoneDone() { return !!(state.scen[C.capstone.id] && state.scen[C.capstone.id].done); }
+  function reviewDone() { return !!(state.review && state.review.done); }
+  function unitsDone() { return doneCount() + (capstoneDone() ? 1 : 0) + (reviewDone() ? 1 : 0); }
+  function reviewCorrect() {
+    if (!reviewDone()) return 0;
+    return C.precheck.filter(function (q) { return state.review.correct[q.lesson]; }).length;
+  }
+  // Score: knowledge checks right on the first try (a tested-out lesson counts as right),
+  // plus the mixed final review.
   function score() {
-    var correct = checks.filter(function (c) { return state.checks[c.id] && state.checks[c.id].first === "correct"; }).length;
-    return Math.round((correct / checks.length) * 100);
+    var kc = checks.filter(function (c) {
+      return state.testedOut[c.lesson] || (state.checks[c.id] && state.checks[c.id].first === "correct");
+    }).length;
+    return Math.round(((kc + reviewCorrect()) / (checks.length + C.precheck.length)) * 100);
   }
   function persist() {
     SCORM.save(state, state.lesson || "cover");
-    var answered = checks.filter(function (c) { return state.checks[c.id]; }).length;
+    var answered = checks.filter(function (c) { return state.checks[c.id]; }).length + Object.keys(state.testedOut).length + (reviewDone() ? 1 : 0);
     if (answered) SCORM.setScore(score());
-    if (doneCount() === C.lessons.length) SCORM.complete(score(), true);
+    if (unitsDone() === TOTAL_UNITS) SCORM.complete(score(), true);
     renderNav();
   }
 
@@ -54,11 +68,28 @@
       if (state.lesson === l.id) a.setAttribute("aria-current", "page");
       a.innerHTML = '<span class="status" aria-hidden="true"><span>' + (i + 1) + "</span></span><span></span>";
       a.lastChild.textContent = l.title;
-      if (lessonDone(l)) a.setAttribute("aria-label", l.title + ", complete");
+      if (state.testedOut[l.id]) {
+        li.classList.add("tested");
+        var tag = el("span", "nav-tag", "Tested out");
+        a.appendChild(tag);
+        a.setAttribute("aria-label", l.title + ", tested out");
+      } else if (lessonDone(l)) a.setAttribute("aria-label", l.title + ", complete");
       li.appendChild(a);
       nav.appendChild(li);
     });
-    var pct = Math.round((doneCount() / C.lessons.length) * 100);
+    [["capstone", "Capstone: " + C.capstone.title, capstoneDone(), "\u2605"], ["review", "Final review", reviewDone(), "\u21BA"]].forEach(function (x) {
+      var li = document.createElement("li");
+      li.className = "extra" + (x[2] ? " done" : "");
+      var a = document.createElement("a");
+      a.href = "#/" + x[0];
+      if (state.lesson === x[0]) a.setAttribute("aria-current", "page");
+      a.innerHTML = '<span class="status" aria-hidden="true"><span>' + x[3] + "</span></span><span></span>";
+      a.lastChild.textContent = x[1];
+      if (x[2]) a.setAttribute("aria-label", x[1] + ", complete");
+      li.appendChild(a);
+      nav.appendChild(li);
+    });
+    var pct = Math.round((unitsDone() / TOTAL_UNITS) * 100);
     $("progressBar").style.width = pct + "%";
     $("progressText").textContent = pct + "% complete";
     $("topbarProgress").textContent = pct + "%";
@@ -300,6 +331,7 @@
       var body = el("div", "activity-body");
       box.appendChild(body);
       var step = b.steps[stepIdx];
+      if (step.ref) body.appendChild(el("p", "step-ref", step.ref));
       body.appendChild(el("p", "prompt", step.prompt));
       var opts = el("div", "options");
       body.appendChild(opts);
@@ -399,7 +431,7 @@
   // ---------- Pages ----------
   function cover() {
     state.lesson = null;
-    var started = Object.keys(state.visited).length > 0;
+    var started = Object.keys(state.visited).length > 0 || !!state.pre;
     var s = el("section", "cover");
     var inner = el("div", "cover-inner");
     inner.innerHTML = '<p class="eyebrow"><span class="brand-mark" aria-hidden="true">DL</span></p>';
@@ -414,8 +446,9 @@
     inner.appendChild(obj);
     var actions = el("div", "actions");
     var first = C.lessons.find(function (l) { return !lessonDone(l); }) || C.lessons[0];
+    var resumeHref = C.lessons.some(function (l) { return !lessonDone(l); }) ? "#/lesson/" + first.id : !capstoneDone() ? "#/capstone" : "#/review";
     var go = el("a", "btn btn-light", started ? "Continue where you left off" : "Start the course");
-    go.href = "#/lesson/" + (started ? first.id : C.lessons[0].id);
+    go.href = started ? resumeHref : "#/lesson/" + C.lessons[0].id;
     actions.appendChild(go);
     if (started) {
       var restart = el("a", "btn btn-ghost-light", "Start from lesson 1");
@@ -423,7 +456,15 @@
       actions.appendChild(restart);
     }
     inner.appendChild(actions);
-    inner.appendChild(el("p", "cover-meta", C.lessons.length + " lessons · About 45 minutes · Includes scenarios and knowledge checks"));
+    if (!state.pre) {
+      var pc = el("div", "precheck-cta");
+      pc.appendChild(el("p", null, "Already teaching online? Take the 3-minute pre-check and skip what you already know."));
+      var pa = el("a", "btn btn-ghost-light", "Take the pre-check");
+      pa.href = "#/precheck";
+      pc.appendChild(pa);
+      inner.appendChild(pc);
+    }
+    inner.appendChild(el("p", "cover-meta", C.lessons.length + " lessons, a capstone, and a final review · About 50 minutes"));
     s.appendChild(inner);
     return s;
   }
@@ -444,6 +485,9 @@
     h.appendChild(hi);
     frag.appendChild(h);
     var body = el("div", "lesson-body");
+    if (state.testedOut[lesson.id]) {
+      body.appendChild(el("p", "tested-banner", "You tested out of this lesson in the pre-check. It's here if you want a refresher, and nothing in it is required."));
+    }
     lesson.blocks.forEach(function (b) { body.appendChild(render[b.type](b)); });
 
     var foot = el("div", "lesson-foot");
@@ -452,8 +496,8 @@
     foot.appendChild(prev);
     var hint = el("span", "hint");
     foot.appendChild(hint);
-    var next = el("a", "btn btn-primary", i < C.lessons.length - 1 ? "Next lesson →" : "Finish course →");
-    next.href = i < C.lessons.length - 1 ? "#/lesson/" + C.lessons[i + 1].id : "#/finish";
+    var next = el("a", "btn btn-primary", i < C.lessons.length - 1 ? "Next lesson →" : "Capstone →");
+    next.href = i < C.lessons.length - 1 ? "#/lesson/" + C.lessons[i + 1].id : "#/capstone";
     foot.appendChild(next);
     body.appendChild(foot);
     var updateHint = function () { hint.textContent = lessonDone(lesson) ? "✓ Lesson complete" : "Complete the activities to finish this lesson"; };
@@ -463,26 +507,255 @@
     return frag;
   }
 
+
+  // ---------- Pre-check and final review ----------
+  function lessonById(id) { return C.lessons.find(function (l) { return l.id === id; }); }
+
+  // Renders a set of questions on one page. onSubmit receives { lessonId: optionIndex }.
+  function questionSet(questions, opts) {
+    var wrap = el("div", "qset");
+    var answers = {};
+    var submit = el("button", "btn btn-primary", opts.submitLabel); submit.type = "button"; submit.disabled = true;
+    var count = el("span", "hint");
+    var update = function () {
+      var n = Object.keys(answers).length;
+      count.textContent = n + " of " + questions.length + " answered";
+      submit.disabled = n < questions.length;
+    };
+    questions.forEach(function (q, qi) {
+      var box = el("section", "activity");
+      box.appendChild(head(opts.kind, opts.labelFor(q, qi), "check"));
+      var body = el("div", "activity-body");
+      var qid = "pq-" + opts.prefix + "-" + q.lesson;
+      var p = el("p", "prompt", q.question); p.id = qid;
+      body.appendChild(p);
+      var group = el("div", "options");
+      group.setAttribute("role", "radiogroup");
+      group.setAttribute("aria-labelledby", qid);
+      var order = opts.orderFor(q);
+      var buttons = order.map(function (idx, pos) {
+        var b = el("button", "opt"); b.type = "button";
+        b.setAttribute("role", "radio"); b.setAttribute("aria-checked", "false");
+        b.innerHTML = '<span class="mark" aria-hidden="true">' + LETTERS[pos].toUpperCase() + "</span><span></span>";
+        b.lastChild.textContent = q.options[idx].text;
+        b.addEventListener("click", function () {
+          buttons.forEach(function (x) { x.setAttribute("aria-checked", "false"); });
+          b.setAttribute("aria-checked", "true");
+          answers[q.lesson] = idx;
+          update();
+        });
+        group.appendChild(b);
+        return b;
+      });
+      body.appendChild(group);
+      box.appendChild(body);
+      wrap.appendChild(box);
+    });
+    var foot = el("div", "lesson-foot");
+    foot.appendChild(count);
+    foot.appendChild(submit);
+    wrap.appendChild(foot);
+    update();
+    var shownAt = Date.now();
+    submit.addEventListener("click", function () { opts.onSubmit(answers, Date.now() - shownAt); });
+    return wrap;
+  }
+
+  function pageHead(kicker, title, goalLabel, goalText) {
+    var h = el("header", "lesson-head");
+    var hi = el("div", "lesson-head-inner");
+    hi.appendChild(el("p", "lesson-num", kicker));
+    hi.appendChild(el("h1", null, title));
+    var goal = el("p", "lesson-goal");
+    goal.appendChild(el("b", null, goalLabel));
+    goal.appendChild(document.createTextNode(goalText));
+    hi.appendChild(goal);
+    h.appendChild(hi);
+    return h;
+  }
+
+  function precheckPage() {
+    state.lesson = "precheck";
+    var frag = document.createDocumentFragment();
+    frag.appendChild(pageHead("Optional", "Pre-check", "How it works", "One question per lesson. Answer it correctly and you can skip that lesson. You won't see the answers until the final review, so it stays a fair test."));
+    var body = el("div", "lesson-body");
+    if (state.pre) {
+      body.appendChild(precheckResults());
+    } else {
+      var orders = {};
+      body.appendChild(questionSet(C.precheck, {
+        kind: "Pre-check", prefix: "pre", submitLabel: "See my results",
+        labelFor: function (q, i) { return "Question " + (i + 1) + " of " + C.precheck.length; },
+        orderFor: function (q) { return (orders[q.lesson] = shuffle(q.options.map(function (o, i) { return i; }))); },
+        onSubmit: function (answers, ms) {
+          state.pre = { answers: answers, correct: {} };
+          C.precheck.forEach(function (q) {
+            var best = q.options.findIndex(function (o) { return o.correct; });
+            var ok = answers[q.lesson] === best;
+            state.pre.correct[q.lesson] = ok;
+            if (ok) state.testedOut[q.lesson] = true;
+            SCORM.recordChoice("pre-" + q.lesson, LETTERS[answers[q.lesson]], LETTERS[best], ok ? "correct" : "wrong", Math.round(ms / C.precheck.length));
+          });
+          persist();
+          route();
+        }
+      }));
+    }
+    frag.appendChild(body);
+    return frag;
+  }
+
+  function precheckResults() {
+    var d = el("div", "pc-results");
+    var skip = C.lessons.filter(function (l) { return state.testedOut[l.id]; });
+    var take = C.lessons.filter(function (l) { return !state.testedOut[l.id]; });
+    d.appendChild(el("p", "lead", skip.length === C.lessons.length
+      ? "You tested out of every lesson. The capstone and final review are still yours to do."
+      : skip.length
+        ? "You tested out of " + skip.length + " of " + C.lessons.length + " lessons. Focus on the rest, and revisit any skipped lesson whenever you like."
+        : "No lessons skipped this time, which is exactly what the course is for. You'll see these questions again at the end."));
+    var grid = el("div", "pc-grid");
+    C.lessons.forEach(function (l, i) {
+      var t = state.testedOut[l.id];
+      var a = el("a", "pc-item " + (t ? "is-skip" : "is-take"));
+      a.href = "#/lesson/" + l.id;
+      a.appendChild(el("span", "pc-num", String(i + 1)));
+      a.appendChild(el("span", "pc-title", l.title));
+      a.appendChild(el("span", "pc-tag", t ? "Tested out" : "Recommended"));
+      grid.appendChild(a);
+    });
+    d.appendChild(grid);
+    d.appendChild(el("p", "note", "One question can't prove mastery, so skipped lessons stay open in the menu. The final review checks everything again."));
+    var actions = el("div", "lesson-foot");
+    var back = el("a", "btn btn-outline", "← Overview"); back.href = "#/";
+    actions.appendChild(back);
+    var go = el("a", "btn btn-primary", take.length ? "Start with " + take[0].title + " →" : "Go to the capstone →");
+    go.href = take.length ? "#/lesson/" + take[0].id : "#/capstone";
+    actions.appendChild(go);
+    d.appendChild(actions);
+    return d;
+  }
+
+  function capstonePage() {
+    state.lesson = "capstone";
+    var frag = document.createDocumentFragment();
+    frag.appendChild(pageHead("Capstone", "Put it together: " + C.capstone.title, "In this scenario", "Apply what you've learned across the course to help one struggling student, and fix the course so the next one doesn't slip."));
+    var body = el("div", "lesson-body");
+    C.capstone.intro.forEach(function (t, i) { body.appendChild(el("p", i === 0 ? "lead" : i === 1 ? "quote" : null, t)); });
+    body.appendChild(renderScenario(C.capstone));
+    var wrapEl = render.wrap(C.capstone.wrap);
+    wrapEl.hidden = !capstoneDone();
+    body.appendChild(wrapEl);
+    var foot = el("div", "lesson-foot");
+    var prev = el("a", "btn btn-outline", "← Previous"); prev.href = "#/lesson/" + C.lessons[C.lessons.length - 1].id;
+    foot.appendChild(prev);
+    var hint = el("span", "hint");
+    foot.appendChild(hint);
+    var next = el("a", "btn btn-primary", "Final review →"); next.href = "#/review";
+    foot.appendChild(next);
+    body.appendChild(foot);
+    var update = function () { wrapEl.hidden = !capstoneDone(); hint.textContent = capstoneDone() ? "✓ Capstone complete" : "Work through all six decisions"; };
+    update();
+    body.addEventListener("click", function () { setTimeout(update, 0); });
+    frag.appendChild(body);
+    return frag;
+  }
+
+  function reviewPage() {
+    state.lesson = "review";
+    var frag = document.createDocumentFragment();
+    frag.appendChild(pageHead("Final review", "Mixed review", "Why mixed", "Questions from every lesson, out of order. Pulling ideas back from earlier in the course is what makes them stick."));
+    var body = el("div", "lesson-body");
+    if (!state.review) state.review = { order: shuffle(C.precheck.map(function (q, i) { return i; })), optOrder: {}, done: false };
+    var qs = state.review.order.map(function (i) { return C.precheck[i]; });
+    C.precheck.forEach(function (q) {
+      if (!state.review.optOrder[q.lesson]) state.review.optOrder[q.lesson] = shuffle(q.options.map(function (o, i) { return i; }));
+    });
+    if (reviewDone()) {
+      body.appendChild(reviewResults(qs));
+    } else {
+      body.appendChild(questionSet(qs, {
+        kind: "Final review", prefix: "rev", submitLabel: "Check my answers",
+        labelFor: function (q) { var l = lessonById(q.lesson); return "From: " + l.title; },
+        orderFor: function (q) { return state.review.optOrder[q.lesson]; },
+        onSubmit: function (answers, ms) {
+          state.review.answers = answers;
+          state.review.correct = {};
+          C.precheck.forEach(function (q) {
+            var best = q.options.findIndex(function (o) { return o.correct; });
+            var ok = answers[q.lesson] === best;
+            state.review.correct[q.lesson] = ok;
+            SCORM.recordChoice("review-" + q.lesson, LETTERS[answers[q.lesson]], LETTERS[best], ok ? "correct" : "wrong", Math.round(ms / C.precheck.length));
+          });
+          state.review.done = true;
+          persist();
+          route();
+        }
+      }));
+    }
+    frag.appendChild(body);
+    return frag;
+  }
+
+  function reviewResults(qs) {
+    var d = el("div", "rv-results");
+    var n = reviewCorrect();
+    var stats = el("div", "rv-stats");
+    var add = function (v, k) { var x = el("div"); x.appendChild(el("b", null, v)); x.appendChild(el("span", null, k)); stats.appendChild(x); };
+    if (state.pre) {
+      var before = C.precheck.filter(function (q) { return state.pre.correct[q.lesson]; }).length;
+      add(before + " / " + C.precheck.length, "Pre-check");
+      add(n + " / " + C.precheck.length, "Final review");
+      add((n - before >= 0 ? "+" : "") + (n - before), "Change");
+    } else {
+      add(n + " / " + C.precheck.length, "Final review");
+    }
+    d.appendChild(stats);
+    qs.forEach(function (q) {
+      var ok = state.review.correct[q.lesson];
+      var best = q.options.findIndex(function (o) { return o.correct; });
+      var c = el("div", "rv-item " + (ok ? "good" : "bad"));
+      c.appendChild(el("p", "rv-from", lessonById(q.lesson).title));
+      c.appendChild(el("p", "rv-q", q.question));
+      if (!ok) c.appendChild(el("p", "rv-yours", "Your answer: " + q.options[state.review.answers[q.lesson]].text));
+      c.appendChild(el("p", "rv-best", (ok ? "✓ " : "Best answer: ") + q.options[best].text));
+      c.appendChild(el("p", "rv-why", q.explain));
+      if (!ok) { var a = el("a", "rv-link", "Revisit the lesson →"); a.href = "#/lesson/" + q.lesson; c.appendChild(a); }
+      d.appendChild(c);
+    });
+    var foot = el("div", "lesson-foot");
+    var prev = el("a", "btn btn-outline", "← Capstone"); prev.href = "#/capstone";
+    foot.appendChild(prev);
+    var fin = el("a", "btn btn-primary", "Finish course →"); fin.href = "#/finish";
+    foot.appendChild(fin);
+    d.appendChild(foot);
+    return d;
+  }
+
   function finishPage() {
     state.lesson = "finish";
     var s = el("section", "finish");
     var inner = el("div", "finish-inner");
-    var all = doneCount() === C.lessons.length;
-    var scenDone = scenarios.filter(function (x) { return state.scen[x.id] && state.scen[x.id].done; }).length;
+    var all = unitsDone() === TOTAL_UNITS;
+    // Scenarios in tested-out lessons aren't required, so they don't count against the learner.
+    var scenReq = scenarios.filter(function (x) { return !state.testedOut[x.lesson]; });
+    var scenDone = scenReq.filter(function (x) { return state.scen[x.id] && state.scen[x.id].done; }).length;
     inner.appendChild(el("p", "lesson-num", all ? "Course complete" : "Almost there"));
     inner.appendChild(el("h1", null, all ? "You're ready to teach online." : "A few activities left."));
     inner.appendChild(el("p", null, all
-      ? "You've worked through communication, context, outcomes, grading, engagement, quizzing, accessibility, and assignment design. Bring one change into your course this week, then add another."
-      : "Finish the remaining scenarios and knowledge checks to complete the course. Your progress is saved."));
+      ? "You've worked through communication, context, outcomes, grading, engagement, quizzing, accessibility, and assignment design, then put them together for Jordan. Bring one change into your course this week, then add another."
+      : "Finish the remaining lessons, the capstone, and the final review to complete the course. Your progress is saved."));
     var stats = el("div", "finish-stats");
-    [[doneCount() + " / " + C.lessons.length, "Lessons complete"], [score() + "%", "Knowledge checks right on the first try"], [scenDone + " / " + scenarios.length, "Scenarios completed"]].forEach(function (p) {
+    [[doneCount() + " / " + C.lessons.length, "Lessons complete"], [score() + "%", "Score: checks and final review"], [scenDone + " / " + scenReq.length, Object.keys(state.testedOut).length ? "Required scenarios, incl. capstone" : "Scenarios, incl. capstone"]].forEach(function (p) {
       var d = el("div"); d.appendChild(el("b", null, p[0])); d.appendChild(el("span", null, p[1])); stats.appendChild(d);
     });
     inner.appendChild(stats);
     var actions = el("div", "actions");
     if (!all) {
       var todo = C.lessons.find(function (l) { return !lessonDone(l); });
-      var a = el("a", "btn btn-light", "Pick up where you left off"); a.href = "#/lesson/" + todo.id; a.setAttribute("aria-label", "Go to " + todo.title); actions.appendChild(a);
+      var href = todo ? "#/lesson/" + todo.id : !capstoneDone() ? "#/capstone" : "#/review";
+      var label = todo ? todo.title : !capstoneDone() ? "the capstone" : "the final review";
+      var a = el("a", "btn btn-light", "Pick up where you left off"); a.href = href; a.setAttribute("aria-label", "Go to " + label); actions.appendChild(a);
     }
     var back = el("a", "btn btn-ghost-light", "Back to course overview"); back.href = "#/"; actions.appendChild(back);
     inner.appendChild(actions);
@@ -500,6 +773,15 @@
       var lesson = C.lessons.find(function (l) { return l.id === parts[1]; }) || C.lessons[0];
       main.appendChild(lessonPage(lesson));
       title = lesson.title;
+    } else if (parts[0] === "precheck") {
+      main.appendChild(precheckPage());
+      title = "Pre-check";
+    } else if (parts[0] === "capstone") {
+      main.appendChild(capstonePage());
+      title = "Capstone";
+    } else if (parts[0] === "review") {
+      main.appendChild(reviewPage());
+      title = "Final review";
     } else if (parts[0] === "finish") {
       main.appendChild(finishPage());
     } else {
@@ -523,7 +805,12 @@
     state.visited = saved.visited || {};
     state.checks = saved.checks || {};
     state.scen = saved.scen || {};
-    if (!location.hash && saved.lesson && saved.lesson !== "finish") location.hash = "#/lesson/" + saved.lesson;
+    state.testedOut = saved.testedOut || {};
+    state.pre = saved.pre || null;
+    state.review = saved.review || null;
+    if (!location.hash && saved.lesson && saved.lesson !== "finish") {
+      location.hash = /^(precheck|capstone|review)$/.test(saved.lesson) ? "#/" + saved.lesson : "#/lesson/" + saved.lesson;
+    }
   }
   window.addEventListener("hashchange", route);
   route();

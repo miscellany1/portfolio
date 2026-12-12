@@ -480,5 +480,169 @@ window.COURSE = {
         { type: "wrap", heading: "Assignments are learning opportunities.", text: "Variety, low-stakes practice, and strong feedback help students grow steadily and succeed." }
       ]
     }
-  ]
+  ],
+
+  // One diagnostic question per lesson. Used twice: as an optional pre-check (answer it right
+  // to test out of that lesson) and again, shuffled, as the mixed final review.
+  precheck: [
+    {
+      lesson: "announcements",
+      question: "It's Monday of week 4. What should this week's announcement include?",
+      options: [
+        { text: "This week's goals, upcoming due dates, and answers to questions students asked last week.", correct: true },
+        { text: "A full reminder of the course policies from the syllabus." },
+        { text: "A short motivational note and a link to the course homepage." },
+        { text: "Nothing new. Repeating information trains students to ignore announcements." }
+      ],
+      explain: "A weekly announcement works when it's predictable and practical: goals, deadlines, and the questions you've already been asked."
+    },
+    {
+      lesson: "context",
+      question: "A module page lists three readings and a quiz. What's the most useful thing to add?",
+      options: [
+        { text: "A short overview of what students will do, why it matters, and how it connects to the course outcomes.", correct: true },
+        { text: "Bolded due dates for every item." },
+        { text: "A longer list of optional readings for students who want more." },
+        { text: "A welcome video for the whole course." }
+      ],
+      explain: "Due dates answer when. Context answers what, why, and how it connects, which is what keeps a list of tasks from feeling like busywork."
+    },
+    {
+      lesson: "outcomes",
+      question: "Which learning outcome is measurable?",
+      options: [
+        { text: "Students will be able to calculate the break-even point for a small business from a cost sheet.", correct: true },
+        { text: "Students will understand break-even analysis." },
+        { text: "Students will appreciate the role of cost in business decisions." },
+        { text: "Students will be exposed to break-even analysis." }
+      ],
+      explain: "Calculate is something you can see and assess. Understand, appreciate, and be exposed to all happen inside a student's head."
+    },
+    {
+      lesson: "grading",
+      question: "Students keep asking how their final grade is calculated. What prevents the question?",
+      options: [
+        { text: "Weighted assignment groups set up in Canvas, so the gradebook shows the calculation.", correct: true },
+        { text: "A grading spreadsheet you share with students at midterm." },
+        { text: "Explaining the weights once in the first live session." },
+        { text: "Keeping grades hidden until the end of term to avoid confusion." }
+      ],
+      explain: "When the weights live in Canvas, students can see their standing any time. Anything outside Canvas goes stale or gets lost."
+    },
+    {
+      lesson: "engagement",
+      question: "Which discussion prompt is most likely to start a real conversation?",
+      options: [
+        { text: "Pick one strategy from this week's reading and explain how you'd adapt it for a classroom you know. Then reply to someone who chose a different one.", correct: true },
+        { text: "Summarize this week's reading in 250 words." },
+        { text: "What did you think of the reading?" },
+        { text: "List three key terms from the chapter and define them." }
+      ],
+      explain: "Asking students to apply an idea to their own context gives every post something different to respond to. Summaries and definitions all look the same."
+    },
+    {
+      lesson: "quizzing",
+      question: "What's the main reason to give frequent low-stakes quizzes?",
+      options: [
+        { text: "Retrieving information strengthens memory, and the results show you misconceptions early.", correct: true },
+        { text: "They make it easy to catch students who aren't doing the reading." },
+        { text: "They can replace the final exam." },
+        { text: "They raise course grades by adding easy points." }
+      ],
+      explain: "The act of retrieving is what builds memory, and quick results tell you what to reteach before it snowballs."
+    },
+    {
+      lesson: "accessibility",
+      question: "You upload a scanned PDF of a journal article and Ally gives it a low score. What's the most likely problem?",
+      options: [
+        { text: "It's a picture of text, so screen readers can't read it and it won't reflow on a phone.", correct: true },
+        { text: "The article is too long for students to finish." },
+        { text: "It needs a more descriptive file name." },
+        { text: "PDFs can't be accessible, so it has to become a Word document." }
+      ],
+      explain: "Scanned pages are images. A text-based version works with screen readers, search, and small screens."
+    },
+    {
+      lesson: "assignments",
+      question: "Which assignment is hardest to outsource or copy?",
+      options: [
+        { text: "A short recorded reflection applying this week's concept to a problem from the student's own job.", correct: true },
+        { text: "A 10-question multiple-choice quiz from the textbook bank." },
+        { text: "A one-page summary of the chapter." },
+        { text: "A definitions worksheet." }
+      ],
+      explain: "Authentic, personal tasks can't be answered by someone else, and they give students a reason to care."
+    }
+  ],
+
+  capstone: {
+    id: "sc-capstone",
+    title: "Jordan's week",
+    icon: "chat",
+    intro: [
+      "It's week 6 of your online course. Jordan, who was doing well, has missed two assignments and just emailed you:",
+      "“I'm honestly lost on what we're supposed to be doing this week. Also, is it too late to turn in the last assignment? Sorry.”",
+      "You have an hour before your next meeting. Each decision draws on a different lesson."
+    ],
+    steps: [
+      {
+        ref: "Lesson 1 · Announcements",
+        prompt: "Jordan's email suggests other students are lost too. What do you do first?",
+        options: [
+          { text: "Reply to Jordan personally, then post a short announcement clarifying this week's tasks for everyone.", tier: "best", feedback: "Jordan feels seen, and the announcement reaches the students who are confused but didn't email. Five minutes of writing heads off ten more emails." },
+          { text: "Post an announcement for the class without replying to Jordan directly.", tier: "partial", feedback: "The class gets clarity, but Jordan reached out and heard nothing personal back. A student who's slipping needs to know someone noticed." },
+          { text: "Reply to Jordan that everything is in the syllabus.", tier: "weak", feedback: "Technically true, and exactly the kind of reply that makes a struggling student stop asking." }
+        ]
+      },
+      {
+        ref: "Lesson 2 · Context",
+        prompt: "You open week 6's module. It's two readings, a discussion, and a quiz, with no overview. What do you add?",
+        options: [
+          { text: "Three sentences at the top: what students will do this week, why it matters, and how it connects to the course outcomes.", tier: "best", feedback: "Now “lost” has a fix. Students know the point of the week before they start clicking." },
+          { text: "A bolded list of this week's due dates.", tier: "partial", feedback: "Dates answer when, not what or why. Jordan will still wonder how the pieces fit together." },
+          { text: "Nothing. The items are clearly labeled already.", tier: "weak", feedback: "Labeled isn't the same as explained. The module that confused Jordan stays exactly as confusing." }
+        ]
+      },
+      {
+        ref: "Lesson 3 · Outcomes",
+        prompt: "The week 6 outcome reads: “Students will understand market segmentation.” How do you rewrite it?",
+        options: [
+          { text: "Students will be able to divide a sample customer list into segments and justify the criteria they used.", tier: "best", feedback: "Observable, measurable, and it tells Jordan exactly what this week's assignment is asking for." },
+          { text: "Students will learn the main types of market segmentation.", tier: "partial", feedback: "Closer, but learn is still invisible. How would Jordan, or you, know it happened?" },
+          { text: "Students will gain a deep appreciation of market segmentation.", tier: "weak", feedback: "More words, same problem. There's nothing here to assess or aim for." }
+        ]
+      },
+      {
+        ref: "Lesson 4 · Grading",
+        prompt: "Your syllabus allows one late submission per term without penalty. Jordan hasn't used it. What do you do about the missed assignment?",
+        options: [
+          { text: "Point Jordan to the late policy, extend the due date for Jordan in Canvas, and grade it in the Canvas gradebook.", tier: "best", feedback: "Fair, consistent with what every student was told, and Jordan can see their standing in Canvas the whole time." },
+          { text: "Accept the work by email and track the grade in your own spreadsheet.", tier: "partial", feedback: "Jordan gets the extension, but the grade lives outside Canvas, so their standing is invisible to them until you update it." },
+          { text: "Give Jordan extra time on everything for the rest of the term.", tier: "weak", feedback: "Kind, but it's a private rule other students don't get, and it doesn't fix what made Jordan fall behind." }
+        ]
+      },
+      {
+        ref: "Lesson 7 · Accessibility",
+        prompt: "Jordan mentions doing most coursework on a phone during a long commute. One of week 6's readings is a scanned PDF. What do you do?",
+        options: [
+          { text: "Check it in Ally and replace it with a text-based version that reflows on a phone and works with screen readers.", tier: "best", feedback: "Jordan can actually read it on the train now, and so can every other student on a small screen or using assistive tech." },
+          { text: "Suggest Jordan download it and zoom in.", tier: "partial", feedback: "It technically works, with a lot of pinching and scrolling. The barrier is still there for everyone." },
+          { text: "Leave it. Most students use laptops.", tier: "weak", feedback: "You just learned that at least one student doesn't. Accessibility problems are usually invisible until someone tells you." }
+        ]
+      },
+      {
+        ref: "Lessons 5 and 6 · Engagement and Quizzing",
+        prompt: "You want to catch the next student before they slip as far as Jordan did. What do you add to week 7?",
+        options: [
+          { text: "A short low-stakes quiz with instant feedback, plus a video discussion where students share one thing they're stuck on.", tier: "best", feedback: "Retrieval practice and a moment of presence. You'll see who's struggling in week 7, not week 9." },
+          { text: "A higher-stakes quiz to motivate everyone to keep up.", tier: "partial", feedback: "It raises the pressure without raising visibility. Students who are already behind just fall further." },
+          { text: "Nothing new. Jordan's situation was a one-off.", tier: "weak", feedback: "Jordan is the one who emailed. The quiet ones rarely do." }
+        ]
+      }
+    ],
+    wrap: {
+      heading: "You didn't just help Jordan. You fixed the course.",
+      text: "Clearer communication, context, outcomes, grading, access, and check-ins mean the next student who starts to slip gets caught early, often before they ever need to email you."
+    }
+  }
 };
