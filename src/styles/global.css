@@ -53,3 +53,15 @@ body {
 ::selection {
   background: color-mix(in srgb, var(--color-accent-gold) 40%, transparent);
 }
+
+/* Scroll reveal (see BaseLayout). Only sections that start below the fold get .reveal-pending,
+   so nothing above the fold ever waits on JS, and content stays visible without JS. */
+[data-reveal] {
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+[data-reveal].reveal-pending { opacity: 0; transform: translateY(20px); }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { transition: none; }
+  [data-reveal].reveal-pending { opacity: 1; transform: none; }
+}

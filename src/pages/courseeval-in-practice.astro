@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 
 type Rating = 1 | 2 | 3 | 4;
 const labels: Record<Rating, string> = {
@@ -189,7 +189,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Why -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Why Evaluate My Own Work</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -206,7 +206,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Framework -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">How the Framework Scores</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Each criterion gets one of four ratings. Category scores and the overall score are plain averages, and the overall score maps to a tier so stakeholders get a fast read before digging into the detail.
@@ -240,7 +240,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Results -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Evaluation</h2>
           <p class="text-text-secondary leading-relaxed mb-10 max-w-3xl">
             TeachReady landed at <strong class="text-text-primary">{overall.toFixed(2)}, Proficient</strong>. Nothing scored below Partially Meets, and nothing reached Exceeds. That's an honest picture of a solid course built fast: the structure and delivery hold up, and the gaps cluster in the places that take the most deliberate effort.
@@ -275,7 +275,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Pattern -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Pattern the Framework Surfaced</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -292,7 +292,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Revision plan -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Revision Plan</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Prioritized by impact against effort. The first three fixes close the model-what-you-teach gap and would move the course toward Exemplary on their own.
@@ -334,7 +334,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- Second audit -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">A Second Audit: The Conversation</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl mb-10">
             <p>
@@ -375,7 +375,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- What it says about the framework -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What This Taught Me About the Framework</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -392,7 +392,7 @@ const convoAfter = mean(convo.map((c) => c.after));
     <!-- CTA -->
     <section class="py-16 sm:py-20 bg-surface text-center">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">See Both Sides</h2>
           <p class="text-text-secondary mb-8 max-w-xl mx-auto">Walk through the framework yourself, or open the course it evaluated and check my scores.</p>
           <div class="flex flex-wrap justify-center gap-3">

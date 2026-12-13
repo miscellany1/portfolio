@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 import ScormLab from "../components/ScormLab.astro";
 
 const stats = [
@@ -106,7 +106,7 @@ const fixes = [
 
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Take both versions</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Switch between the original Rise course and the rebuild. While the rebuild runs, the console on the right acts as a stand-in LMS and shows every call it makes.
@@ -121,7 +121,7 @@ const fixes = [
 
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-8">Every audit finding, fixed</h2>
           <div class="rounded-2xl border border-border-subtle bg-surface-raised overflow-hidden shadow-sm">
             <div class="hidden sm:grid grid-cols-[9rem_1fr_1fr] gap-6 px-6 py-3 bg-surface-overlay/70 border-b border-border-subtle text-[11px] font-semibold uppercase tracking-widest text-text-secondary">
@@ -143,7 +143,7 @@ const fixes = [
 
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">The re-score</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Same rubric, same scale. TeachReady moved from <strong class="text-text-primary">{avg(1).toFixed(2)}</strong> to <strong class="text-text-primary">{avg(2).toFixed(2)}</strong>, just shy of Exemplary. The remaining gaps are honest ones: the lesson order, multiple-choice-only assessment, and captions on videos the course doesn't own.
@@ -174,7 +174,7 @@ const fixes = [
 
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Beyond the audit</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             The re-score left two honest gaps: one fixed path through the lessons, and assessment that never asked faculty to put it all together. So I kept going.
@@ -197,7 +197,7 @@ const fixes = [
 
     <section class="py-16 sm:py-20 bg-surface text-center border-t border-border-subtle">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Want to see it running in an LMS?</h2>
           <p class="text-text-secondary mb-8 leading-relaxed">
             I build custom SCORM packages like this for real courses. I'm happy to walk through the code, the tracking, or a live LMS demo.

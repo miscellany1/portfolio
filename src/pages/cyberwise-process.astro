@@ -4,7 +4,7 @@ import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
 import PullQuote from "../components/PullQuote.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 ---
 
 <BaseLayout
@@ -62,7 +62,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 1: The Problem I Was Solving -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Problem I Was Solving</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -88,7 +88,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 2: Instructional Design Approach -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Instructional Design Approach</h2>
 
           <h3 class="text-lg font-semibold text-text-primary mb-4">Bloom's Taxonomy Progression</h3>
@@ -160,7 +160,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 3: Game Design & Mechanics -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Game Design & Mechanics</h2>
 
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
@@ -232,7 +232,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 4: Simulation Design -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Simulation Design</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Each day uses a different simulated interface to deliver its scenarios. This prevents visual fatigue across five days of content and reinforces the idea that threats show up in different channels. The simulations use a dark slate theme to create the feeling of looking at a screen within the screen.
@@ -293,7 +293,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 5: Technical Architecture -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Technical Architecture</h2>
 
           <p class="text-text-secondary leading-relaxed mb-4 max-w-3xl">
@@ -352,7 +352,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 6: Real-World Grounding -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Real-World Grounding</h2>
           <p class="text-text-secondary leading-relaxed mb-6 max-w-3xl">
             Every feedback panel includes a real-world context section connecting the scenario to actual cybersecurity incidents. This grounds the training in reality and gives learners specific examples they can reference. Some of the incidents and frameworks woven into the content:
@@ -410,7 +410,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 7: Tools & Credits -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Tools & Credits</h2>
           <div class="overflow-x-auto">
             <table class="w-full max-w-2xl text-sm">
@@ -459,7 +459,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- Section 8: What I'd Do Differently -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I'd Do Differently</h2>
           <div class="space-y-4 max-w-3xl">
             <div class="border-l-2 border-accent-gold pl-4">
@@ -482,7 +482,7 @@ import SectionReveal from "../components/SectionReveal.tsx";
     <!-- CTA -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Try It Yourself</h2>
           <p class="text-text-secondary mb-8 max-w-xl mx-auto">Navigate your first week at NovaTech Industries. Can you spot the phishing emails, resist the social engineering, and make it to Friday with your security score intact?</p>
           <a

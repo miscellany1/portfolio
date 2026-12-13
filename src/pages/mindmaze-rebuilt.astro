@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 import PullQuote from "../components/PullQuote.astro";
 import ScormLab from "../components/ScormLab.astro";
 
@@ -118,7 +118,7 @@ const fixes = [
     <!-- The original -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Original</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -135,7 +135,7 @@ const fixes = [
     <!-- Audit -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I Found When I Played It Again</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             I went through it the way I'd review anyone else's course, and it didn't hold up as well as I remembered. Some of this is the design, and some of it is just mistakes I'd missed.
@@ -157,7 +157,7 @@ const fixes = [
     <!-- Redesign -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Redesign</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             I kept what worked: the market, the tone, the forgiving pace, and most of the original scenes. Everything about how learners prove what they know got rebuilt.
@@ -177,7 +177,7 @@ const fixes = [
     <!-- Play both -->
     <section id="play-both" class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Play Both Versions</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Switch between the rebuild and the original Twine game. While the rebuild runs, the panel on the right acts as a stand-in LMS and shows every SCORM call it makes. Try getting one wrong on purpose and watch what gets recorded.
@@ -193,7 +193,7 @@ const fixes = [
     <!-- What changed -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What Changed</h2>
           <div class="bg-surface-raised border border-border-subtle rounded-xl overflow-hidden shadow-sm">
             <div class="hidden sm:grid grid-cols-[11rem_1fr_1fr] gap-6 px-6 py-3 border-b border-border-subtle bg-surface-overlay/60 text-xs font-semibold uppercase tracking-wide text-text-secondary">
@@ -216,7 +216,7 @@ const fixes = [
     <!-- How it's built -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">How It's Built</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Same approach as my other SCORM rebuilds: no framework, no build step, and the content kept completely separate from the engine.
@@ -240,7 +240,7 @@ const fixes = [
     <!-- Reflection -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I Took Away</h2>
           <div class="text-text-secondary leading-relaxed space-y-6 max-w-3xl">
             <p>
@@ -257,7 +257,7 @@ const fixes = [
     <!-- CTA -->
     <section class="py-16 sm:py-20 bg-surface-overlay text-center">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Want to see it running in an LMS?</h2>
           <p class="text-text-secondary mb-8 max-w-xl mx-auto">I build custom SCORM packages like this for real courses. I'm happy to walk through the code, the tracking, or a live LMS demo.</p>
           <div class="flex flex-wrap justify-center gap-3">

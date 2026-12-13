@@ -4,7 +4,7 @@ import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
 import PullQuote from "../components/PullQuote.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 
 const imgBase = "/the-conversation/process_images";
 ---
@@ -71,7 +71,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 1: The Problem I Was Solving -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">The Problem I Was Solving</h2>
           <div class="text-text-secondary leading-relaxed space-y-4 max-w-3xl">
             <p>
@@ -108,7 +108,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 2: Instructional Design Approach -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Instructional Design Approach</h2>
 
           <h3 class="text-lg font-semibold text-text-primary mb-4">Learning Objectives</h3>
@@ -149,7 +149,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 3: Visual Design & Art Direction -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Visual Design & Art Direction</h2>
           <div class="text-text-secondary leading-relaxed space-y-4 max-w-3xl mb-10">
             <p>
@@ -178,7 +178,7 @@ const imgBase = "/the-conversation/process_images";
           </div>
         </SectionReveal>
 
-        <SectionReveal client:visible delay={0.15}>
+        <SectionReveal delay={0.15}>
           <div class="rounded-xl overflow-hidden p-6 sm:p-10" style="background:#1E3A5F">
             <p class="text-sm text-gray-300 mb-4 uppercase tracking-wider font-semibold">Final Character Design: Expression States</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
@@ -203,7 +203,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 4: AI-Assisted Asset Creation -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">AI-Assisted Asset Creation</h2>
           <p class="text-text-secondary leading-relaxed max-w-3xl mb-4">
             This is where the process gets interesting, and where I want to be transparent about what AI art generation actually looks like in practice.
@@ -214,7 +214,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Character Reference -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <h3 class="text-lg font-semibold text-text-primary mb-4">Character Design Workflow</h3>
           <div class="rounded-xl overflow-hidden p-6 sm:p-10 mb-10" style="background:#1E3A5F">
             <p class="text-sm text-gray-300 mb-4 uppercase tracking-wider font-semibold">Character Reference Sheet</p>
@@ -229,7 +229,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Workflow Steps -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <ol class="space-y-3 text-text-secondary leading-relaxed mb-10 max-w-3xl list-decimal list-inside">
             <li><strong class="text-text-primary">Reference sheet generation.</strong> Started with a detailed descriptive prompt establishing Yuki as a Japanese woman in her late 20s, long black hair, black-rimmed glasses. Early generations put her in a blazer, but I decided to switch to a dark knit sweater over a collared shirt. Still chic, but it felt more approachable and professional for the scenario's tone.</li>
             <li><strong class="text-text-primary">Face crop for consistency lock.</strong> Selected the strongest result and cropped to a tight face close-up. This becomes the anchor for all subsequent generations.</li>
@@ -240,7 +240,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Early Iterations Grid -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <h3 class="text-lg font-semibold text-text-primary mb-4">Early Iterations</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-3">
             {[1,5,3].map((n) => (
@@ -258,7 +258,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Anatomy Problem Callout -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <div class="flex flex-col lg:flex-row gap-8 items-start mb-10">
             <div class="lg:w-1/2">
               <h3 class="text-lg font-semibold text-text-primary mb-4">Prompt Engineering Lessons</h3>
@@ -292,7 +292,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Before → After Comparison -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <h3 class="text-lg font-semibold text-text-primary mb-6">The Funnel: From 140 to 4</h3>
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-6 items-center">
             <!-- Before -->
@@ -351,7 +351,7 @@ const imgBase = "/the-conversation/process_images";
         </SectionReveal>
 
         <!-- Background Assets -->
-        <SectionReveal client:visible delay={0.1}>
+        <SectionReveal delay={0.1}>
           <div class="mt-10">
             <h3 class="text-lg font-semibold text-text-primary mb-3">Background Assets</h3>
             <p class="text-text-secondary leading-relaxed max-w-3xl mb-6">
@@ -374,7 +374,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 5: Storyline Technical Build -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Storyline Technical Build</h2>
 
           <p class="text-text-secondary leading-relaxed mb-4 max-w-3xl">
@@ -424,7 +424,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 6: Deployment -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Deployment</h2>
           <ul class="space-y-3 text-text-secondary leading-relaxed max-w-3xl">
             <li class="flex items-start gap-2">
@@ -447,7 +447,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 7: Tools & Credits -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">Tools & Credits</h2>
           <div class="overflow-x-auto">
             <table class="w-full max-w-2xl text-sm">
@@ -492,7 +492,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- Section 8: What I'd Do Differently -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-6">What I'd Do Differently</h2>
           <div class="space-y-4 max-w-3xl">
             <div class="border-l-2 border-accent-gold pl-4">
@@ -515,7 +515,7 @@ const imgBase = "/the-conversation/process_images";
     <!-- CTA -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">See It in Action</h2>
           <p class="text-text-secondary mb-8 max-w-xl mx-auto">Experience the branching scenario yourself. Make the choices, see the consequences, and explore the debrief.</p>
           <a

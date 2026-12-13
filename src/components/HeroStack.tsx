@@ -64,7 +64,7 @@ export default function HeroStack({ items }: { items: Item[] }) {
                 width={960}
                 height={600}
                 className="w-full h-full object-cover object-top"
-                loading={i === 0 ? "eager" : "lazy"}
+                loading="lazy"
               />
               {isFront && (
                 <span className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/20 transition-colors">

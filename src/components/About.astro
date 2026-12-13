@@ -1,12 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import SectionReveal from "./SectionReveal.tsx";
+import SectionReveal from "./SectionReveal.astro";
 import headshot from "../assets/liam.jpeg";
 ---
 
 <section id="about" class="py-24">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <SectionReveal client:visible>
+    <SectionReveal>
       <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">About</p>
       <h2 class="text-3xl sm:text-4xl font-serif text-text-primary mb-10">A game designer's instincts, an instructional designer's rigor.</h2>
       <div

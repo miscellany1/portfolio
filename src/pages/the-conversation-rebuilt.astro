@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CaseStudyNav from "../components/CaseStudyNav.astro";
 import CaseStudyFooter from "../components/CaseStudyFooter.astro";
 import CaseStudyEnhance from "../components/CaseStudyEnhance.astro";
-import SectionReveal from "../components/SectionReveal.tsx";
+import SectionReveal from "../components/SectionReveal.astro";
 import ScormLab from "../components/ScormLab.astro";
 
 const stats = [
@@ -78,7 +78,7 @@ const bugs = [
     <!-- Live comparison -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">Play both versions</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Switch between the original and the rebuild. While the rebuild runs, the panel on the right acts as a stand-in LMS and shows every SCORM call the module makes, live.
@@ -95,7 +95,7 @@ const bugs = [
     <!-- What changed -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-8">What changed</h2>
           <div class="rounded-2xl border border-border-subtle bg-surface-raised overflow-hidden shadow-sm">
             <div class="hidden sm:grid grid-cols-[10rem_1fr_1fr] gap-6 px-6 py-3 bg-surface-overlay/70 border-b border-border-subtle text-[11px] font-semibold uppercase tracking-widest text-text-secondary">
@@ -118,7 +118,7 @@ const bugs = [
     <!-- Bugs -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">What the rebuild caught</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Storyline spreads logic across slide triggers, layers, and variables, where small slips are easy to miss. Moving everything into readable code surfaced three bugs in the original, and every one of them is fixed in the rebuild.
@@ -139,7 +139,7 @@ const bugs = [
     <!-- New in the rebuild -->
     <section class="py-16 sm:py-20 bg-surface-overlay">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">What the rebuild made possible</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Once the scenario was code instead of slides, the debrief stopped being a score screen and became the part where most of the learning happens. None of this would have been practical in Storyline.
@@ -164,7 +164,7 @@ const bugs = [
     <!-- How it's built -->
     <section class="py-16 sm:py-20 bg-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-3">How it's built</h2>
           <p class="text-text-secondary leading-relaxed mb-8 max-w-3xl">
             Three small files do all the work, with no framework and no build step. That keeps the package tiny and means any developer, or any designer comfortable with a text editor, can maintain it.
@@ -208,7 +208,7 @@ const bugs = [
     <!-- Download -->
     <section class="py-16 sm:py-20 bg-surface-overlay text-center">
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <SectionReveal client:visible>
+        <SectionReveal>
           <h2 class="font-serif text-2xl sm:text-3xl text-text-primary mb-4">Want to see it running in an LMS?</h2>
           <p class="text-text-secondary mb-8 leading-relaxed">
             I build custom SCORM packages like this for real courses. I'm happy to walk through the code, the tracking, or a live LMS demo.

@@ -9,8 +9,8 @@ const stackItems = projects
 
 <section class="relative overflow-hidden">
   <div class="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" aria-hidden="true">
-    <div class="absolute -top-40 -right-40 w-[38rem] h-[38rem] rounded-full bg-accent-gold/15 blur-3xl"></div>
-    <div class="absolute top-1/2 -left-48 w-[30rem] h-[30rem] rounded-full bg-accent/10 blur-3xl"></div>
+    <div class="hidden sm:block absolute -top-40 -right-40 w-[38rem] h-[38rem] rounded-full bg-accent-gold/15 blur-3xl"></div>
+    <div class="hidden sm:block absolute top-1/2 -left-48 w-[30rem] h-[30rem] rounded-full bg-accent/10 blur-3xl"></div>
     <div
       class="absolute inset-0 opacity-[0.035]"
       style="background-image: radial-gradient(circle at 1px 1px, var(--color-text-primary) 1px, transparent 0); background-size: 28px 28px;"
@@ -54,7 +54,7 @@ const stackItems = projects
     </div>
 
     <div class="reveal hidden lg:block" style="--d:200ms">
-      <HeroStack client:load items={stackItems} />
+      <HeroStack client:media="(min-width: 1024px)" items={stackItems} />
     </div>
   </div>
 </section>

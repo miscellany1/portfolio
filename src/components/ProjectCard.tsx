@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import type React from "react";
 import type { Project } from "../data/projects";
 
 const PlayIcon = () => (
@@ -114,15 +114,13 @@ export default function ProjectCard({
   );
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: featured ? 0 : (index % 3) * 0.08 }}
+    <article
+      data-reveal
+      style={featured ? undefined : ({ "--reveal-delay": `${(index % 3) * 0.08}s` } as React.CSSProperties)}
       className={
         featured
-          ? "group grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center bg-surface-raised border border-border-subtle rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-accent-gold/40 transition-all duration-300"
-          : "group flex flex-col h-full bg-surface-raised border border-border-subtle rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/30 transition-all duration-300"
+          ? "group grid gap-8 lg:gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center bg-surface-raised border border-border-subtle rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-accent-gold/40 transition-[box-shadow,border-color] duration-300"
+          : "group flex flex-col h-full bg-surface-raised border border-border-subtle rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-accent/30 transition-[box-shadow,border-color,translate] duration-300"
       }
     >
       {featured ? (
@@ -136,6 +134,6 @@ export default function ProjectCard({
           {body}
         </>
       )}
-    </motion.article>
+    </article>
   );
 }

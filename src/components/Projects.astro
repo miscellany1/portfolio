@@ -1,6 +1,6 @@
 ---
 import ProjectCard from "./ProjectCard.tsx";
-import SectionReveal from "./SectionReveal.tsx";
+import SectionReveal from "./SectionReveal.astro";
 import { projects } from "../data/projects";
 
 const featured = projects.filter((p) => p.featured);
@@ -9,7 +9,7 @@ const rest = projects.filter((p) => !p.featured);
 
 <section id="projects" class="py-24 bg-surface-overlay">
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <SectionReveal client:visible>
+    <SectionReveal>
       <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">Selected Work</p>
       <h2 class="text-3xl sm:text-4xl font-serif text-text-primary mb-3">
         Play it, don't just read about it.
@@ -21,13 +21,13 @@ const rest = projects.filter((p) => !p.featured);
     {featured.length > 0 && (
       <div class="grid gap-8 mb-8">
         {featured.map((project, i) => (
-          <ProjectCard client:visible project={project} index={i} featured reverse={i % 2 === 1} />
+          <ProjectCard project={project} index={i} featured reverse={i % 2 === 1} />
         ))}
       </div>
     )}
     <div class="grid gap-6 sm:grid-cols-2">
       {rest.map((project, i) => (
-        <ProjectCard client:visible project={project} index={i + featured.length} />
+        <ProjectCard project={project} index={i + featured.length} />
       ))}
     </div>
   </div>

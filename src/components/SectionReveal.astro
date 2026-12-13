@@ -1,0 +1,7 @@
+---
+// Scroll reveal with no framework JS. Content is visible by default (and without JS);
+// the script in BaseLayout only animates sections that start below the fold.
+interface Props { delay?: number }
+const { delay = 0 } = Astro.props;
+---
+<div data-reveal style={delay ? `--reveal-delay:${delay}s` : undefined}><slot /></div>
