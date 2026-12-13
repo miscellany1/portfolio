@@ -6,7 +6,7 @@
   <div data-cs-progress class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-gold"></div>
 </div>
 
-<div class="fixed bottom-5 right-5 z-[55]" data-cs-toc-root>
+<div class="fixed bottom-5 right-5 z-[55] transition-[opacity,translate] duration-300 opacity-0 translate-y-3 pointer-events-none" data-cs-toc-root>
   <div
     data-cs-toc-panel
     class="absolute bottom-14 right-0 w-72 max-h-[60vh] overflow-auto rounded-xl border border-border-subtle bg-surface-raised/95 backdrop-blur shadow-xl p-2 opacity-0 translate-y-2 pointer-events-none transition-all duration-200"
@@ -97,9 +97,20 @@
       if (current) current.textContent = idx >= 0 ? headings[idx].textContent || "Contents" : "Contents";
     };
 
+    // Keep the Contents button out of the way until the reader is past the hero,
+    // so it never sits on top of the stats on small screens.
+    const tocRoot = document.querySelector<HTMLElement>("[data-cs-toc-root]");
+    const showToc = () => {
+      const on = window.scrollY > window.innerHeight * 0.6;
+      tocRoot?.classList.toggle("opacity-0", !on);
+      tocRoot?.classList.toggle("translate-y-3", !on);
+      tocRoot?.classList.toggle("pointer-events-none", !on);
+      if (!on) setOpen(false);
+    };
     const tick = () => {
       onScroll();
       markActive();
+      showToc();
     };
     window.addEventListener("scroll", tick, { passive: true, signal });
     tick();

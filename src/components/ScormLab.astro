@@ -45,7 +45,15 @@ const { after, before, aspect = "aspect-[4/5] sm:aspect-[16/10]" } = Astro.props
   function initLab() {
     const root = document.querySelector<HTMLElement>("[data-lab]");
     if (!root) return;
-    const frame = root.querySelector<HTMLIFrameElement>("[data-lab-frame]")!;
+    let frame = root.querySelector<HTMLIFrameElement>("[data-lab-frame]")!;
+    // Swap in a fresh iframe instead of changing src, so loading a version doesn't
+    // add an entry to the browser history (otherwise Back would step through the iframe).
+    const load = (url: string) => {
+      const f = frame.cloneNode(false) as HTMLIFrameElement;
+      f.src = url;
+      frame.replaceWith(f);
+      frame = f;
+    };
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-version]"));
     const full = document.querySelector<HTMLAnchorElement>("[data-fullscreen]");
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-lms="${k}"]`)!;
@@ -136,13 +144,13 @@ const { after, before, aspect = "aspect-[4/5] sm:aspect-[16/10]" } = Astro.props
         t.classList.toggle("text-gray-300", !on);
       });
       ignore = true;
-      frame.src = "about:blank";
+      load("about:blank");
       if (full) full.href = srcs[v];
       setTimeout(() => {
         ignore = false;
         reset();
         setConn("waiting");
-        frame.src = srcs[v];
+        load(srcs[v]);
         if (v === "before") {
           log(root.dataset.beforeNote || "The original doesn't report to an LMS here, so this console stays quiet.", "text-amber-300");
           setTimeout(() => setConn("none"), 1500);
